@@ -57,3 +57,8 @@ export type Attendance = Prisma.AttendanceModel
  * 
  */
 export type Notification = Prisma.NotificationModel
+/**
+ * Model PasswordResetToken
+ * 
+ */
+export type PasswordResetToken = Prisma.PasswordResetTokenModel
