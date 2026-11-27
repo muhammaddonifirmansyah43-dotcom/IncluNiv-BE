@@ -129,14 +129,18 @@ model Attendance {
 }
 
 model Notification {
-  id        Int       @id @default(autoincrement())
-  userId    Int
-  title     String
-  body      String    @db.Text
-  readAt    DateTime?
-  createdAt DateTime  @default(now())
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  title       String
+  body        String    @db.Text
 
-  user      User      @relation(fields: [userId], references: [id])
+  type        String?   @db.VarChar(50)
+  referenceId Int?
+
+  readAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  user        User      @relation(fields: [userId], references: [id])
 
   @@index([userId, readAt])
 }
