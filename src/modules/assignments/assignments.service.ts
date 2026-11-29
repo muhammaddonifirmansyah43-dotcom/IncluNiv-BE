@@ -339,6 +339,94 @@ export async function getAssignmentsForMonitoring() {
   });
 }
 
+// Mengambil seluruh penugasan milik Mentor yang sedang login
+export async function getAssignmentsForMentor(userId: number) {
+  const mentor = await prisma.mentor.findUnique({
+    where: { userId },
+    select: {
+      id: true,
+    },
+  });
+
+  if (!mentor) {
+    throw new Error("Data pendamping tidak ditemukan");
+  }
+
+  return prisma.assignment.findMany({
+    where: {
+      mentorId: mentor.id,
+    },
+    include: {
+      student: {
+        select: {
+          id: true,
+          studentCode: true,
+          department: true,
+          user: {
+            select: {
+              id: true,
+              fullName: true,
+              photoUrl: true,
+            },
+          },
+        },
+      },
+    },
+    orderBy: {
+      startAt: "desc",
+    },
+  });
+}
+
+// Mengambil detail satu penugasan milik Mentor yang sedang login
+export async function getAssignmentDetailForMentor(
+  assignmentId: number,
+  userId: number
+) {
+  const mentor = await prisma.mentor.findUnique({
+    where: { userId },
+    select: {
+      id: true,
+    },
+  });
+
+  if (!mentor) {
+    throw new Error("Data pendamping tidak ditemukan");
+  }
+
+  return prisma.assignment.findFirst({
+    where: {
+      id: assignmentId,
+      mentorId: mentor.id,
+    },
+    include: {
+      student: {
+        select: {
+          id: true,
+          studentCode: true,
+          department: true,
+          disabilityType: true,
+          supportNeeds: true,
+          user: {
+            select: {
+              id: true,
+              fullName: true,
+              phoneNumber: true,
+              photoUrl: true,
+            },
+          },
+        },
+      },
+      attendance: true,
+      permissions: {
+        orderBy: {
+          createdAt: "desc",
+        },
+      },
+    },
+  });
+}
+
 // Mentor menerima penugasan miliknya sendiri
 export async function acceptAssignment(
   assignmentId: number,
