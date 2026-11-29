@@ -60,14 +60,25 @@ model mentor {
   permission  permission[]
 }
 
+
 model notification {
-  id        Int       @id @default(autoincrement())
-  userId    Int
-  title     String
-  body      String    @db.Text
-  readAt    DateTime?
-  createdAt DateTime  @default(now())
-  user      user      @relation(fields: [userId], references: [id], map: "Notification_userId_fkey")
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  title       String
+  body        String    @db.Text
+
+  // Metadata navigasi notifikasi Abi
+  type        String?   @db.VarChar(50)
+  referenceId Int?
+
+  readAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  user        user      @relation(
+    fields: [userId],
+    references: [id],
+    map: "Notification_userId_fkey"
+  )
 
   @@index([userId, readAt], map: "Notification_userId_readAt_idx")
 }
@@ -115,6 +126,7 @@ model user {
   student       student?
 }
 
+
 enum user_role {
   STUDENT
   MENTOR
@@ -134,3 +146,4 @@ enum permission_status {
   APPROVED
   REJECTED
 }
+

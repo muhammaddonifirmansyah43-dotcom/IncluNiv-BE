@@ -67,12 +67,12 @@ export type ModelName = (typeof ModelName)[keyof typeof ModelName]
  * Enums
  */
 
-export const TransactionIsolationLevel = {
+export const TransactionIsolationLevel = runtime.makeStrictEnum({
   ReadUncommitted: 'ReadUncommitted',
   ReadCommitted: 'ReadCommitted',
   RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
-} as const
+} as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
@@ -174,6 +174,8 @@ export const NotificationScalarFieldEnum = {
   userId: 'userId',
   title: 'title',
   body: 'body',
+  type: 'type',
+  referenceId: 'referenceId',
   readAt: 'readAt',
   createdAt: 'createdAt'
 } as const
@@ -260,7 +262,8 @@ export type AttendanceOrderByRelevanceFieldEnum = (typeof AttendanceOrderByRelev
 
 export const NotificationOrderByRelevanceFieldEnum = {
   title: 'title',
-  body: 'body'
+  body: 'body',
+  type: 'type'
 } as const
 
 export type NotificationOrderByRelevanceFieldEnum = (typeof NotificationOrderByRelevanceFieldEnum)[keyof typeof NotificationOrderByRelevanceFieldEnum]
