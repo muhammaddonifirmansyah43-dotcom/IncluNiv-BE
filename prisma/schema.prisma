@@ -134,6 +134,8 @@ model Notification {
   userId    Int
   title     String
   body      String    @db.Text
+  type        String?   @db.VarChar(50)
+  referenceId Int?
   readAt    DateTime?
   createdAt DateTime  @default(now())
 
