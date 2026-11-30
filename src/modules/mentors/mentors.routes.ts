@@ -1,7 +1,7 @@
 
 import { Router } from "express";
 import { UserRole } from "../../generated/prisma/client";
-import { authenticate, authorize } from "../../middleware/authGuard";
+import { authenticate, authorize } from "../../middleware/auth.middleware";
 
 import { getMyMentorProfile } from "./mentors.controller";
 

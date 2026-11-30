@@ -1,11 +1,11 @@
-﻿
+
 import { Request, Response } from "express";
 import { prisma } from "../../config/prisma";
 
 import {
   createPermission,
   getMentorPermissionHistory,
-  getPendingPermissions,
+  getAllPermissions,
 } from "./permissions.service";
 
 // Mengajukan izin sebagai pendamping
@@ -165,7 +165,7 @@ export async function getMentorPermissionHistoryController(
   }
 }
 
-// Admin memantau pengajuan izin yang menunggu pemrosesan
+// Admin memantau seluruh riwayat pengajuan izin
 export async function getPendingPermissionsController(
   req: Request,
   res: Response
@@ -178,7 +178,7 @@ export async function getPendingPermissionsController(
       });
     }
 
-    const permissions = await getPendingPermissions();
+    const permissions = await getAllPermissions();
 
     return res.status(200).json({
       success: true,
