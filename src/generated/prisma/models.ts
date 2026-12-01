@@ -8,12 +8,12 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/User.js'
-export type * from './models/Student.js'
-export type * from './models/Mentor.js'
-export type * from './models/ClassSchedule.js'
-export type * from './models/Assignment.js'
-export type * from './models/Permission.js'
-export type * from './models/Attendance.js'
-export type * from './models/Notification.js'
+export type * from './models/assignment.js'
+export type * from './models/attendance.js'
+export type * from './models/classschedule.js'
+export type * from './models/mentor.js'
+export type * from './models/notification.js'
+export type * from './models/permission.js'
+export type * from './models/student.js'
+export type * from './models/user.js'
 export type * from './commonInputTypes.js'

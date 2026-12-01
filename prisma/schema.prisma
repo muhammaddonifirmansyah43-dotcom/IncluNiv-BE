@@ -1,6 +1,7 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
 }
 
 datasource db {
@@ -60,25 +61,20 @@ model mentor {
   permission  permission[]
 }
 
-
 model notification {
-  id          Int       @id @default(autoincrement())
-  userId      Int
-  title       String
-  body        String    @db.Text
+  id     Int    @id @default(autoincrement())
+  userId Int
+  title  String
+  body   String @db.Text
 
   // Metadata navigasi notifikasi Abi
-  type        String?   @db.VarChar(50)
+  type        String? @db.VarChar(50)
   referenceId Int?
 
-  readAt      DateTime?
-  createdAt   DateTime  @default(now())
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
 
-  user        user      @relation(
-    fields: [userId],
-    references: [id],
-    map: "Notification_userId_fkey"
-  )
+  user user @relation(fields: [userId], references: [id], map: "Notification_userId_fkey")
 
   @@index([userId, readAt], map: "Notification_userId_readAt_idx")
 }
@@ -126,7 +122,6 @@ model user {
   student       student?
 }
 
-
 enum user_role {
   STUDENT
   MENTOR
@@ -146,4 +141,3 @@ enum permission_status {
   APPROVED
   REJECTED
 }
-

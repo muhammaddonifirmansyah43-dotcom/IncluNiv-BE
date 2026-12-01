@@ -1,3 +1,4 @@
+
 import { prisma } from "../../config/prisma";
 
 export interface CreateScheduleInput {
@@ -20,6 +21,10 @@ const scheduleSelect = {
   createdAt: true,
 } as const;
 
+// ==========================================
+// VALIDASI JADWAL KULIAH
+// ==========================================
+
 function validateSchedule(data: ScheduleInput) {
   if (!data.courseName || !data.courseName.trim()) {
     throw new Error("Nama mata kuliah wajib diisi");
@@ -30,7 +35,9 @@ function validateSchedule(data: ScheduleInput) {
     data.dayOfWeek < 0 ||
     data.dayOfWeek > 6
   ) {
-    throw new Error("Hari harus berupa angka 0 sampai 6 (Minggu sampai Sabtu)");
+    throw new Error(
+      "Hari harus berupa angka 0 sampai 6 (Minggu sampai Sabtu)"
+    );
   }
 
   const timePattern = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -55,21 +62,28 @@ function validateSchedule(data: ScheduleInput) {
   }
 }
 
+// ==========================================
+// CEK BENTROK JADWAL
+// ==========================================
+
 async function checkScheduleConflict(
   userId: number,
   data: ScheduleInput,
   excludeId?: number
 ) {
-  const conflict = await prisma.classSchedule.findFirst({
+  const conflict = await prisma.classschedule.findFirst({
     where: {
       userId,
       dayOfWeek: data.dayOfWeek,
+
       ...(excludeId !== undefined
         ? { id: { not: excludeId } }
         : {}),
+
       startTime: {
         lt: data.endTime,
       },
+
       endTime: {
         gt: data.startTime,
       },
@@ -77,18 +91,25 @@ async function checkScheduleConflict(
   });
 
   if (conflict) {
-    throw new Error("Jadwal kuliah bertabrakan dengan jadwal lain");
+    throw new Error(
+      "Jadwal kuliah bertabrakan dengan jadwal lain"
+    );
   }
 }
+
+// ==========================================
+// TAMBAH JADWAL KULIAH
+// ==========================================
 
 export async function createSchedule(
   userId: number,
   data: ScheduleInput
 ) {
   validateSchedule(data);
+
   await checkScheduleConflict(userId, data);
 
-  return prisma.classSchedule.create({
+  return prisma.classschedule.create({
     data: {
       userId,
       courseName: data.courseName.trim(),
@@ -101,9 +122,15 @@ export async function createSchedule(
   });
 }
 
+// ==========================================
+// AMBIL JADWAL MILIK PENGGUNA
+// ==========================================
+
 export async function getMySchedules(userId: number) {
-  return prisma.classSchedule.findMany({
-    where: { userId },
+  return prisma.classschedule.findMany({
+    where: {
+      userId,
+    },
     orderBy: [
       { dayOfWeek: "asc" },
       { startTime: "asc" },
@@ -112,38 +139,65 @@ export async function getMySchedules(userId: number) {
   });
 }
 
+// ==========================================
+// EDIT JADWAL KULIAH
+// ==========================================
+
 export async function updateSchedule(
   scheduleId: number,
   userId: number,
   data: Partial<ScheduleInput>
 ) {
-  const existingSchedule = await prisma.classSchedule.findFirst({
-    where: {
-      id: scheduleId,
-      userId,
-    },
-  });
+  // Pastikan jadwal ada dan milik pengguna.
+  const existingSchedule =
+    await prisma.classschedule.findFirst({
+      where: {
+        id: scheduleId,
+        userId,
+      },
+    });
 
   if (!existingSchedule) {
-    throw new Error("Jadwal tidak ditemukan atau bukan milik Anda");
+    throw new Error(
+      "Jadwal tidak ditemukan atau bukan milik Anda"
+    );
   }
 
+  // Gabungkan data lama dengan perubahan baru.
   const updatedData: ScheduleInput = {
-    courseName: data.courseName ?? existingSchedule.courseName,
-    dayOfWeek: data.dayOfWeek ?? existingSchedule.dayOfWeek,
-    startTime: data.startTime ?? existingSchedule.startTime,
-    endTime: data.endTime ?? existingSchedule.endTime,
+    courseName:
+      data.courseName ?? existingSchedule.courseName,
+
+    dayOfWeek:
+      data.dayOfWeek ?? existingSchedule.dayOfWeek,
+
+    startTime:
+      data.startTime ?? existingSchedule.startTime,
+
+    endTime:
+      data.endTime ?? existingSchedule.endTime,
+
     location:
       data.location !== undefined
         ? data.location
         : existingSchedule.location,
   };
 
+  // Validasi hasil perubahan.
   validateSchedule(updatedData);
-  await checkScheduleConflict(userId, updatedData, scheduleId);
 
-  return prisma.classSchedule.update({
-    where: { id: scheduleId },
+  // Periksa bentrok dengan jadwal lain,
+  // kecuali jadwal yang sedang diedit.
+  await checkScheduleConflict(
+    userId,
+    updatedData,
+    scheduleId
+  );
+
+  return prisma.classschedule.update({
+    where: {
+      id: scheduleId,
+    },
     data: {
       courseName: updatedData.courseName.trim(),
       dayOfWeek: updatedData.dayOfWeek,
@@ -155,23 +209,33 @@ export async function updateSchedule(
   });
 }
 
+// ==========================================
+// HAPUS JADWAL KULIAH
+// ==========================================
+
 export async function deleteSchedule(
   scheduleId: number,
   userId: number
 ) {
-  const existingSchedule = await prisma.classSchedule.findFirst({
-    where: {
-      id: scheduleId,
-      userId,
-    },
-  });
+  // Pastikan jadwal ada dan milik pengguna.
+  const existingSchedule =
+    await prisma.classschedule.findFirst({
+      where: {
+        id: scheduleId,
+        userId,
+      },
+    });
 
   if (!existingSchedule) {
-    throw new Error("Jadwal tidak ditemukan atau bukan milik Anda");
+    throw new Error(
+      "Jadwal tidak ditemukan atau bukan milik Anda"
+    );
   }
 
-  return prisma.classSchedule.delete({
-    where: { id: scheduleId },
+  return prisma.classschedule.delete({
+    where: {
+      id: scheduleId,
+    },
     select: scheduleSelect,
   });
 }

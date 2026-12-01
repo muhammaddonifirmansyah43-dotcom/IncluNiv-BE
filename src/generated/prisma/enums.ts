@@ -9,16 +9,16 @@
 * 🟢 You can import this file directly.
 */
 
-export const UserRole = {
+export const user_role = {
   STUDENT: 'STUDENT',
   MENTOR: 'MENTOR',
   ADMIN: 'ADMIN'
 } as const
 
-export type UserRole = (typeof UserRole)[keyof typeof UserRole]
+export type user_role = (typeof user_role)[keyof typeof user_role]
 
 
-export const AssignmentStatus = {
+export const assignment_status = {
   PENDING: 'PENDING',
   ACCEPTED: 'ACCEPTED',
   ONGOING: 'ONGOING',
@@ -26,13 +26,13 @@ export const AssignmentStatus = {
   CANCELLED: 'CANCELLED'
 } as const
 
-export type AssignmentStatus = (typeof AssignmentStatus)[keyof typeof AssignmentStatus]
+export type assignment_status = (typeof assignment_status)[keyof typeof assignment_status]
 
 
-export const PermissionStatus = {
+export const permission_status = {
   PENDING: 'PENDING',
   APPROVED: 'APPROVED',
   REJECTED: 'REJECTED'
 } as const
 
-export type PermissionStatus = (typeof PermissionStatus)[keyof typeof PermissionStatus]
+export type permission_status = (typeof permission_status)[keyof typeof permission_status]

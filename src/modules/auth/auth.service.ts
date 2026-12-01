@@ -77,26 +77,29 @@ export async function registerStudent(input: RegisterStudentInput) {
 
   const passwordHash = await bcrypt.hash(input.password, SALT_ROUNDS);
 
-  const user = await prisma.$transaction(async (tx) => {
-    return tx.user.create({
-      data: {
-        fullName: input.fullName,
-        email: input.email,
-        phoneNumber: input.phoneNumber,
-        passwordHash,
-        role: "STUDENT",
-        photoUrl: input.photoUrl,
-        student: {
-          create: {
-            studentCode: input.studentCode,
-            department: input.department,
-            disabilityType: input.disabilityType,
-            supportNeeds: input.supportNeeds,
-          },
+
+const user = await prisma.$transaction(async (tx) => {
+  return tx.user.create({
+    data: {
+      fullName: input.fullName,
+      email: input.email,
+      phoneNumber: input.phoneNumber,
+      passwordHash,
+      role: "STUDENT",
+      photoUrl: input.photoUrl,
+      updatedAt: new Date(),
+      student: {
+        create: {
+          studentCode: input.studentCode,
+          department: input.department,
+          disabilityType: input.disabilityType,
+          supportNeeds: input.supportNeeds,
         },
       },
-    });
+    },
   });
+});
+
 
   const token = generateToken({
     id: user.id,
@@ -139,24 +142,26 @@ export async function registerMentor(input: RegisterMentorInput) {
 
   const passwordHash = await bcrypt.hash(input.password, SALT_ROUNDS);
 
-  const user = await prisma.$transaction(async (tx) => {
-    return tx.user.create({
-      data: {
-        fullName: input.fullName,
-        email: input.email,
-        phoneNumber: input.phoneNumber,
-        passwordHash,
-        role: "MENTOR",
-        mentor: {
-          create: {
-            studentCode: input.studentCode,
-            department: input.department,
-            skills: input.skills,
-          },
+ 
+const user = await prisma.$transaction(async (tx) => {
+  return tx.user.create({
+    data: {
+      fullName: input.fullName,
+      email: input.email,
+      phoneNumber: input.phoneNumber,
+      passwordHash,
+      role: "MENTOR",
+      updatedAt: new Date(),
+      mentor: {
+        create: {
+          studentCode: input.studentCode,
+          department: input.department,
+          skills: input.skills,
         },
       },
-    });
+    },
   });
+});
 
   const token = generateToken({
     id: user.id,
