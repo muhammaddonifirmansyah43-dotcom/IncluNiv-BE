@@ -11,7 +11,10 @@ import {
 
 const router = Router();
 
-// Profil pendamping yang sedang login.
+// ==========================================
+// PROFIL PENDAMPING YANG SEDANG LOGIN
+// ==========================================
+
 router.get(
   "/me",
   authenticate,
@@ -19,13 +22,20 @@ router.get(
   getMyMentorProfile
 );
 
-// Jadwal kuliah pendamping.
+// ==========================================
+// MENAMBAHKAN JADWAL KULIAH PENDAMPING
+// ==========================================
+
 router.post(
   "/me/schedules",
   authenticate,
   authorize("MENTOR"),
   createScheduleController
 );
+
+// ==========================================
+// MENGAMBIL JADWAL KULIAH PENDAMPING
+// ==========================================
 
 router.get(
   "/me/schedules",

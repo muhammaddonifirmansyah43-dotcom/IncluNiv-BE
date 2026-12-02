@@ -7,13 +7,20 @@ import {
   login,
   registerMentor,
   registerStudent,
+  requestPasswordReset,
+  resetPassword,
 } from "./auth.service";
 
 import {
   loginSchema,
   mentorRegisterSchema,
   studentRegisterSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
 } from "./auth.validation";
+
+import { getAuthUser } from "../../middleware/authGuard";
+import { sendSuccess } from "../../utils/response";
 
 async function deleteUploadedPhoto(filename?: string) {
   if (!filename) return;
@@ -81,7 +88,6 @@ export async function registerMentorController(
   res: Response
 ) {
   try {
-    // Debug: periksa data yang diterima dari Postman
     const { password, confirmPassword, ...safeBody } = req.body ?? {};
 
     console.log("DATA REGISTER MENTOR:", {
@@ -167,4 +173,98 @@ export async function loginController(req: Request, res: Response) {
       message,
     });
   }
+}
+
+// Memproses permintaan lupa kata sandi.
+export async function forgotPasswordController(
+  req: Request,
+  res: Response
+) {
+  const validation = forgotPasswordSchema.safeParse(req.body);
+
+  if (!validation.success) {
+    return res.status(400).json({
+      success: false,
+      message: "Email tidak valid",
+      errors: validation.error.flatten().fieldErrors,
+    });
+  }
+
+  try {
+    const result = await requestPasswordReset(validation.data.email);
+
+    return res.status(200).json({
+      success: true,
+      message: result.message,
+    });
+  } catch (error) {
+    console.error("Gagal memproses permintaan reset kata sandi:", error);
+
+    return res.status(503).json({
+      success: false,
+      message:
+        "Permintaan reset kata sandi belum dapat diproses. Silakan coba lagi nanti.",
+    });
+  }
+}
+
+// Memproses pengaturan ulang kata sandi.
+export async function resetPasswordController(
+  req: Request,
+  res: Response
+) {
+  const validation = resetPasswordSchema.safeParse(req.body);
+
+  if (!validation.success) {
+    return res.status(400).json({
+      success: false,
+      message: "Data reset kata sandi tidak valid",
+      errors: validation.error.flatten().fieldErrors,
+    });
+  }
+
+  try {
+    const result = await resetPassword(
+      validation.data.token,
+      validation.data.newPassword
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: result.message,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Terjadi kesalahan";
+
+    if (
+      message === "Token reset tidak valid atau sudah kedaluwarsa"
+    ) {
+      return res.status(400).json({
+        success: false,
+        message,
+      });
+    }
+
+    console.error("Gagal memperbarui kata sandi:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Gagal memperbarui kata sandi. Silakan coba lagi.",
+    });
+  }
+}
+
+// Mengambil identitas pengguna yang sedang login.
+export async function getCurrentUserController(
+  req: Request,
+  res: Response
+) {
+  const user = getAuthUser(req);
+
+  return sendSuccess(
+    res,
+    user,
+    "Data pengguna berhasil diambil"
+  );
 }

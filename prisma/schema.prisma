@@ -1,3 +1,4 @@
+
 generator client {
   provider     = "prisma-client"
   output       = "../src/generated/prisma"
@@ -7,6 +8,10 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+// ==========================================
+// PENUGASAN PENDAMPINGAN
+// ==========================================
 
 model assignment {
   id               Int               @id @default(autoincrement())
@@ -19,22 +24,46 @@ model assignment {
   mentorAcceptedAt DateTime?
   createdAt        DateTime          @default(now())
   updatedAt        DateTime
-  mentor           mentor            @relation(fields: [mentorId], references: [id], map: "Assignment_mentorId_fkey")
-  student          student           @relation(fields: [studentId], references: [id], map: "Assignment_studentId_fkey")
-  attendance       attendance?
-  permission       permission[]
+
+  mentor mentor @relation(
+    fields: [mentorId],
+    references: [id],
+    map: "Assignment_mentorId_fkey"
+  )
+
+  student student @relation(
+    fields: [studentId],
+    references: [id],
+    map: "Assignment_studentId_fkey"
+  )
+
+  attendance attendance?
+  permission permission[]
 
   @@index([mentorId, startAt], map: "Assignment_mentorId_startAt_idx")
   @@index([studentId, startAt], map: "Assignment_studentId_startAt_idx")
 }
 
+// ==========================================
+// KONFIRMASI PELAKSANAAN
+// ==========================================
+
 model attendance {
-  id           Int        @id @default(autoincrement())
-  assignmentId Int        @unique(map: "Attendance_assignmentId_key")
-  confirmedAt  DateTime   @default(now())
-  notes        String?    @db.Text
-  assignment   assignment @relation(fields: [assignmentId], references: [id], map: "Attendance_assignmentId_fkey")
+  id           Int       @id @default(autoincrement())
+  assignmentId Int       @unique(map: "Attendance_assignmentId_key")
+  confirmedAt  DateTime  @default(now())
+  notes        String?   @db.Text
+
+  assignment assignment @relation(
+    fields: [assignmentId],
+    references: [id],
+    map: "Attendance_assignmentId_fkey"
+  )
 }
+
+// ==========================================
+// JADWAL KULIAH
+// ==========================================
 
 model classschedule {
   id         Int      @id @default(autoincrement())
@@ -45,39 +74,69 @@ model classschedule {
   endTime    String
   location   String?
   createdAt  DateTime @default(now())
-  user       user     @relation(fields: [userId], references: [id], map: "ClassSchedule_userId_fkey")
 
-  @@index([userId, dayOfWeek], map: "ClassSchedule_userId_dayOfWeek_idx")
+  user user @relation(
+    fields: [userId],
+    references: [id],
+    map: "ClassSchedule_userId_fkey"
+  )
+
+  @@index(
+    [userId, dayOfWeek],
+    map: "ClassSchedule_userId_dayOfWeek_idx"
+  )
 }
+
+// ==========================================
+// DATA PENDAMPING
+// ==========================================
 
 model mentor {
-  id          Int          @id @default(autoincrement())
-  userId      Int          @unique(map: "Mentor_userId_key")
-  studentCode String?      @unique(map: "Mentor_studentCode_key")
+  id          Int     @id @default(autoincrement())
+  userId      Int     @unique(map: "Mentor_userId_key")
+  studentCode String? @unique(map: "Mentor_studentCode_key")
   department  String?
-  skills      String?      @db.Text
-  assignment  assignment[]
-  user        user         @relation(fields: [userId], references: [id], map: "Mentor_userId_fkey")
-  permission  permission[]
+  skills      String? @db.Text
+
+  assignment assignment[]
+  permission permission[]
+
+  user user @relation(
+    fields: [userId],
+    references: [id],
+    map: "Mentor_userId_fkey"
+  )
 }
+
+// ==========================================
+// NOTIFIKASI
+// ==========================================
 
 model notification {
-  id     Int    @id @default(autoincrement())
-  userId Int
-  title  String
-  body   String @db.Text
-
-  // Metadata navigasi notifikasi Abi
-  type        String? @db.VarChar(50)
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  title       String
+  body        String    @db.Text
+  type        String?   @db.VarChar(50)
   referenceId Int?
+  readAt      DateTime?
+  createdAt   DateTime  @default(now())
 
-  readAt    DateTime?
-  createdAt DateTime  @default(now())
+  user user @relation(
+    fields: [userId],
+    references: [id],
+    map: "Notification_userId_fkey"
+  )
 
-  user user @relation(fields: [userId], references: [id], map: "Notification_userId_fkey")
-
-  @@index([userId, readAt], map: "Notification_userId_readAt_idx")
+  @@index(
+    [userId, readAt],
+    map: "Notification_userId_readAt_idx"
+  )
 }
+
+// ==========================================
+// PERIZINAN PENDAMPING
+// ==========================================
 
 model permission {
   id           Int               @id @default(autoincrement())
@@ -88,45 +147,103 @@ model permission {
   endAt        DateTime
   status       permission_status @default(PENDING)
   createdAt    DateTime          @default(now())
-  assignment   assignment?       @relation(fields: [assignmentId], references: [id], map: "Permission_assignmentId_fkey")
-  mentor       mentor            @relation(fields: [mentorId], references: [id], map: "Permission_mentorId_fkey")
+
+  assignment assignment? @relation(
+    fields: [assignmentId],
+    references: [id],
+    map: "Permission_assignmentId_fkey"
+  )
+
+  mentor mentor @relation(
+    fields: [mentorId],
+    references: [id],
+    map: "Permission_mentorId_fkey"
+  )
 
   @@index([assignmentId], map: "Permission_assignmentId_fkey")
   @@index([mentorId], map: "Permission_mentorId_fkey")
 }
 
+// ==========================================
+// DATA MAHASISWA
+// ==========================================
+
 model student {
-  id             Int          @id @default(autoincrement())
-  userId         Int          @unique(map: "Student_userId_key")
-  studentCode    String?      @unique(map: "Student_studentCode_key")
+  id             Int     @id @default(autoincrement())
+  userId         Int     @unique(map: "Student_userId_key")
+  studentCode    String? @unique(map: "Student_studentCode_key")
   department     String?
-  supportNeeds   String?      @db.Text
+  supportNeeds   String? @db.Text
   disabilityType String?
-  assignment     assignment[]
-  user           user         @relation(fields: [userId], references: [id], map: "Student_userId_fkey")
+
+  assignment assignment[]
+
+  user user @relation(
+    fields: [userId],
+    references: [id],
+    map: "Student_userId_fkey"
+  )
 }
 
+// ==========================================
+// AKUN PENGGUNA
+// ==========================================
+
 model user {
-  id            Int             @id @default(autoincrement())
+  id            Int       @id @default(autoincrement())
   fullName      String
-  email         String          @unique(map: "User_email_key")
+  email         String    @unique(map: "User_email_key")
   passwordHash  String
   role          user_role
   photoUrl      String?
-  createdAt     DateTime        @default(now())
+  createdAt     DateTime  @default(now())
   updatedAt     DateTime
   phoneNumber   String?
+
   classschedule classschedule[]
   mentor        mentor?
   notification  notification[]
   student       student?
+
+  // Relasi fitur Lupa Password dari main
+  passwordResetTokens PasswordResetToken[]
 }
+
+// ==========================================
+// RESET PASSWORD - FITUR TEMANMU
+// ==========================================
+
+model PasswordResetToken {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  tokenHash String    @unique @db.VarChar(64)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user user @relation(
+    fields: [userId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ==========================================
+// ENUM ROLE PENGGUNA
+// ==========================================
 
 enum user_role {
   STUDENT
   MENTOR
   ADMIN
 }
+
+// ==========================================
+// ENUM STATUS PENUGASAN
+// ==========================================
 
 enum assignment_status {
   PENDING
@@ -135,6 +252,10 @@ enum assignment_status {
   COMPLETED
   CANCELLED
 }
+
+// ==========================================
+// ENUM STATUS PERIZINAN
+// ==========================================
 
 enum permission_status {
   PENDING

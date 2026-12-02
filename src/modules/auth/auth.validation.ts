@@ -85,3 +85,35 @@ export const loginSchema = z.object({
     .string()
     .min(1, "Kata sandi wajib diisi"),
 });
+
+// Validasi permintaan lupa kata sandi
+export const forgotPasswordSchema = z.object({
+  email: z
+    .string()
+    .trim()
+    .email("Format email tidak valid"),
+});
+
+// Validasi pengaturan ulang kata sandi
+export const resetPasswordSchema = z
+  .object({
+    token: z
+      .string()
+      .trim()
+      .min(1, "Token reset kata sandi wajib diisi"),
+
+    newPassword: z
+      .string()
+      .min(8, "Kata sandi minimal 8 karakter"),
+
+    confirmPassword: z
+      .string()
+      .min(1, "Konfirmasi kata sandi wajib diisi"),
+  })
+  .refine(
+    (data) => data.newPassword === data.confirmPassword,
+    {
+      message: "Konfirmasi kata sandi tidak cocok",
+      path: ["confirmPassword"],
+    }
+  );
