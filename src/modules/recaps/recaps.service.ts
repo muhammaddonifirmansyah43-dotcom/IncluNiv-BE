@@ -159,7 +159,8 @@ export async function getAllVolunteerRecaps(
           photoUrl: true,
         },
       },
-      assignments: {
+
+      assignment: {
         where: {
           ...completedAssignmentFilter,
           startAt: {
@@ -167,6 +168,7 @@ export async function getAllVolunteerRecaps(
             lt: monthEnd,
           },
         },
+
         select: {
           startAt: true,
           endAt: true,
@@ -179,7 +181,8 @@ export async function getAllVolunteerRecaps(
   let totalWeekActivities = 0;
 
   const data = mentors.map((mentor) => {
-    const monthAssignments = mentor.assignments;
+
+    const monthAssignments = mentor.assignment;
 
     const selectedAssignments = monthAssignments.filter(
       (assignment) =>
@@ -191,6 +194,7 @@ export async function getAllVolunteerRecaps(
     totalWeekActivities += selectedAssignments.length;
 
     const totalMinutes = selectedAssignments.reduce(
+
       (sum, assignment) =>
         sum +
         calculateDurationMinutes(
@@ -253,7 +257,9 @@ export async function getVolunteerRecapById(
           photoUrl: true,
         },
       },
-      assignments: {
+
+      // Relasi sesuai schema Prisma
+      assignment: {
         where: completedAssignmentFilter,
         orderBy: {
           startAt: "desc",
@@ -289,7 +295,8 @@ export async function getVolunteerRecapById(
     return null;
   }
 
-  const activities = mentor.assignments.map(
+  // Mengolah daftar aktivitas pendamping.
+  const activities = mentor.assignment.map(
     (assignment) => {
       const durationMinutes = calculateDurationMinutes(
         assignment.startAt,
@@ -311,7 +318,8 @@ export async function getVolunteerRecapById(
     }
   );
 
-  const totalMinutes = mentor.assignments.reduce(
+  // Menghitung total durasi seluruh aktivitas.
+  const totalMinutes = mentor.assignment.reduce(
     (sum, assignment) =>
       sum +
       calculateDurationMinutes(

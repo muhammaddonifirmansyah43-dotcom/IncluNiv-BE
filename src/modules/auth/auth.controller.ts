@@ -118,15 +118,31 @@ export async function registerMentorController(
       message: "Registrasi pendamping berhasil",
       data: result,
     });
+  
   } catch (error) {
     const message =
-      error instanceof Error ? error.message : "Terjadi kesalahan";
+      error instanceof Error
+        ? error.message
+        : "Terjadi kesalahan";
 
-    return res.status(400).json({
+    if (message === "Email atau kata sandi salah") {
+      return res.status(401).json({
+        success: false,
+        message,
+      });
+    }
+
+    console.error(
+      "Login gagal karena masalah server:",
+      error
+    );
+
+    return res.status(500).json({
       success: false,
-      message,
+      message: "Gangguan pada server autentikasi. Coba lagi nanti.",
     });
   }
+
 }
 
 export async function loginController(req: Request, res: Response) {

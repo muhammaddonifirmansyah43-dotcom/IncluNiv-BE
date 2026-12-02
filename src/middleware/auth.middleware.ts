@@ -6,7 +6,7 @@ import type {
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import { prisma } from "../config/prisma";
 
-type UserRole = "STUDENT" | "MENTOR" | "ADMIN";
+export type UserRole = "STUDENT" | "MENTOR" | "ADMIN";
 
 interface AuthPayload {
   id: number;

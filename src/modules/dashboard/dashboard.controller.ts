@@ -97,7 +97,9 @@ export async function getCalendar(
       });
     }
 
-    const data = await dashboardService.getCalendar(month);
+  const data = await dashboardService.getCalendar(
+  typeof month === "string" ? month : undefined
+);
 
     return res.status(200).json({
       success: true,
