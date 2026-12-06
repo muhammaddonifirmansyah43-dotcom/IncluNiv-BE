@@ -220,7 +220,7 @@ export type UserGroupByOutputType = {
   _max: UserMaxAggregateOutputType | null
 }
 
-type GetUserGroupByPayload<T extends userGroupByArgs> = Prisma.PrismaPromise<
+export type GetUserGroupByPayload<T extends userGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<UserGroupByOutputType, T['by']> &
       {
@@ -252,6 +252,7 @@ export type userWhereInput = {
   mentor?: Prisma.XOR<Prisma.MentorNullableScalarRelationFilter, Prisma.mentorWhereInput> | null
   notification?: Prisma.NotificationListRelationFilter
   student?: Prisma.XOR<Prisma.StudentNullableScalarRelationFilter, Prisma.studentWhereInput> | null
+  passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
 }
 
 export type userOrderByWithRelationInput = {
@@ -268,6 +269,7 @@ export type userOrderByWithRelationInput = {
   mentor?: Prisma.mentorOrderByWithRelationInput
   notification?: Prisma.notificationOrderByRelationAggregateInput
   student?: Prisma.studentOrderByWithRelationInput
+  passwordResetTokens?: Prisma.PasswordResetTokenOrderByRelationAggregateInput
   _relevance?: Prisma.userOrderByRelevanceInput
 }
 
@@ -288,6 +290,7 @@ export type userWhereUniqueInput = Prisma.AtLeast<{
   mentor?: Prisma.XOR<Prisma.MentorNullableScalarRelationFilter, Prisma.mentorWhereInput> | null
   notification?: Prisma.NotificationListRelationFilter
   student?: Prisma.XOR<Prisma.StudentNullableScalarRelationFilter, Prisma.studentWhereInput> | null
+  passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
 }, "id" | "email">
 
 export type userOrderByWithAggregationInput = {
@@ -335,6 +338,7 @@ export type userCreateInput = {
   mentor?: Prisma.mentorCreateNestedOneWithoutUserInput
   notification?: Prisma.notificationCreateNestedManyWithoutUserInput
   student?: Prisma.studentCreateNestedOneWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateInput = {
@@ -351,6 +355,7 @@ export type userUncheckedCreateInput = {
   mentor?: Prisma.mentorUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.notificationUncheckedCreateNestedManyWithoutUserInput
   student?: Prisma.studentUncheckedCreateNestedOneWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userUpdateInput = {
@@ -366,6 +371,7 @@ export type userUpdateInput = {
   mentor?: Prisma.mentorUpdateOneWithoutUserNestedInput
   notification?: Prisma.notificationUpdateManyWithoutUserNestedInput
   student?: Prisma.studentUpdateOneWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateInput = {
@@ -382,6 +388,7 @@ export type userUncheckedUpdateInput = {
   mentor?: Prisma.mentorUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.notificationUncheckedUpdateManyWithoutUserNestedInput
   student?: Prisma.studentUncheckedUpdateOneWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateManyInput = {
@@ -534,6 +541,20 @@ export type Enumuser_roleFieldUpdateOperationsInput = {
   set?: $Enums.user_role
 }
 
+export type userCreateNestedOneWithoutPasswordResetTokensInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutPasswordResetTokensInput, Prisma.userUncheckedCreateWithoutPasswordResetTokensInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutPasswordResetTokensInput
+  connect?: Prisma.userWhereUniqueInput
+}
+
+export type userUpdateOneRequiredWithoutPasswordResetTokensNestedInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutPasswordResetTokensInput, Prisma.userUncheckedCreateWithoutPasswordResetTokensInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutPasswordResetTokensInput
+  upsert?: Prisma.userUpsertWithoutPasswordResetTokensInput
+  connect?: Prisma.userWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutPasswordResetTokensInput, Prisma.userUpdateWithoutPasswordResetTokensInput>, Prisma.userUncheckedUpdateWithoutPasswordResetTokensInput>
+}
+
 export type userCreateWithoutClassscheduleInput = {
   fullName: string
   email: string
@@ -546,6 +567,7 @@ export type userCreateWithoutClassscheduleInput = {
   mentor?: Prisma.mentorCreateNestedOneWithoutUserInput
   notification?: Prisma.notificationCreateNestedManyWithoutUserInput
   student?: Prisma.studentCreateNestedOneWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutClassscheduleInput = {
@@ -561,6 +583,7 @@ export type userUncheckedCreateWithoutClassscheduleInput = {
   mentor?: Prisma.mentorUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.notificationUncheckedCreateNestedManyWithoutUserInput
   student?: Prisma.studentUncheckedCreateNestedOneWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutClassscheduleInput = {
@@ -591,6 +614,7 @@ export type userUpdateWithoutClassscheduleInput = {
   mentor?: Prisma.mentorUpdateOneWithoutUserNestedInput
   notification?: Prisma.notificationUpdateManyWithoutUserNestedInput
   student?: Prisma.studentUpdateOneWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutClassscheduleInput = {
@@ -606,6 +630,7 @@ export type userUncheckedUpdateWithoutClassscheduleInput = {
   mentor?: Prisma.mentorUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.notificationUncheckedUpdateManyWithoutUserNestedInput
   student?: Prisma.studentUncheckedUpdateOneWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutMentorInput = {
@@ -620,6 +645,7 @@ export type userCreateWithoutMentorInput = {
   classschedule?: Prisma.classscheduleCreateNestedManyWithoutUserInput
   notification?: Prisma.notificationCreateNestedManyWithoutUserInput
   student?: Prisma.studentCreateNestedOneWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutMentorInput = {
@@ -635,6 +661,7 @@ export type userUncheckedCreateWithoutMentorInput = {
   classschedule?: Prisma.classscheduleUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.notificationUncheckedCreateNestedManyWithoutUserInput
   student?: Prisma.studentUncheckedCreateNestedOneWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutMentorInput = {
@@ -665,6 +692,7 @@ export type userUpdateWithoutMentorInput = {
   classschedule?: Prisma.classscheduleUpdateManyWithoutUserNestedInput
   notification?: Prisma.notificationUpdateManyWithoutUserNestedInput
   student?: Prisma.studentUpdateOneWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutMentorInput = {
@@ -680,6 +708,7 @@ export type userUncheckedUpdateWithoutMentorInput = {
   classschedule?: Prisma.classscheduleUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.notificationUncheckedUpdateManyWithoutUserNestedInput
   student?: Prisma.studentUncheckedUpdateOneWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutNotificationInput = {
@@ -694,6 +723,7 @@ export type userCreateWithoutNotificationInput = {
   classschedule?: Prisma.classscheduleCreateNestedManyWithoutUserInput
   mentor?: Prisma.mentorCreateNestedOneWithoutUserInput
   student?: Prisma.studentCreateNestedOneWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutNotificationInput = {
@@ -709,6 +739,7 @@ export type userUncheckedCreateWithoutNotificationInput = {
   classschedule?: Prisma.classscheduleUncheckedCreateNestedManyWithoutUserInput
   mentor?: Prisma.mentorUncheckedCreateNestedOneWithoutUserInput
   student?: Prisma.studentUncheckedCreateNestedOneWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutNotificationInput = {
@@ -739,6 +770,7 @@ export type userUpdateWithoutNotificationInput = {
   classschedule?: Prisma.classscheduleUpdateManyWithoutUserNestedInput
   mentor?: Prisma.mentorUpdateOneWithoutUserNestedInput
   student?: Prisma.studentUpdateOneWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutNotificationInput = {
@@ -754,6 +786,7 @@ export type userUncheckedUpdateWithoutNotificationInput = {
   classschedule?: Prisma.classscheduleUncheckedUpdateManyWithoutUserNestedInput
   mentor?: Prisma.mentorUncheckedUpdateOneWithoutUserNestedInput
   student?: Prisma.studentUncheckedUpdateOneWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutStudentInput = {
@@ -768,6 +801,7 @@ export type userCreateWithoutStudentInput = {
   classschedule?: Prisma.classscheduleCreateNestedManyWithoutUserInput
   mentor?: Prisma.mentorCreateNestedOneWithoutUserInput
   notification?: Prisma.notificationCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutStudentInput = {
@@ -783,6 +817,7 @@ export type userUncheckedCreateWithoutStudentInput = {
   classschedule?: Prisma.classscheduleUncheckedCreateNestedManyWithoutUserInput
   mentor?: Prisma.mentorUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.notificationUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutStudentInput = {
@@ -813,6 +848,7 @@ export type userUpdateWithoutStudentInput = {
   classschedule?: Prisma.classscheduleUpdateManyWithoutUserNestedInput
   mentor?: Prisma.mentorUpdateOneWithoutUserNestedInput
   notification?: Prisma.notificationUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutStudentInput = {
@@ -828,6 +864,85 @@ export type userUncheckedUpdateWithoutStudentInput = {
   classschedule?: Prisma.classscheduleUncheckedUpdateManyWithoutUserNestedInput
   mentor?: Prisma.mentorUncheckedUpdateOneWithoutUserNestedInput
   notification?: Prisma.notificationUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type userCreateWithoutPasswordResetTokensInput = {
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.user_role
+  photoUrl?: string | null
+  createdAt?: Date | string
+  updatedAt: Date | string
+  phoneNumber?: string | null
+  classschedule?: Prisma.classscheduleCreateNestedManyWithoutUserInput
+  mentor?: Prisma.mentorCreateNestedOneWithoutUserInput
+  notification?: Prisma.notificationCreateNestedManyWithoutUserInput
+  student?: Prisma.studentCreateNestedOneWithoutUserInput
+}
+
+export type userUncheckedCreateWithoutPasswordResetTokensInput = {
+  id?: number
+  fullName: string
+  email: string
+  passwordHash: string
+  role: $Enums.user_role
+  photoUrl?: string | null
+  createdAt?: Date | string
+  updatedAt: Date | string
+  phoneNumber?: string | null
+  classschedule?: Prisma.classscheduleUncheckedCreateNestedManyWithoutUserInput
+  mentor?: Prisma.mentorUncheckedCreateNestedOneWithoutUserInput
+  notification?: Prisma.notificationUncheckedCreateNestedManyWithoutUserInput
+  student?: Prisma.studentUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type userCreateOrConnectWithoutPasswordResetTokensInput = {
+  where: Prisma.userWhereUniqueInput
+  create: Prisma.XOR<Prisma.userCreateWithoutPasswordResetTokensInput, Prisma.userUncheckedCreateWithoutPasswordResetTokensInput>
+}
+
+export type userUpsertWithoutPasswordResetTokensInput = {
+  update: Prisma.XOR<Prisma.userUpdateWithoutPasswordResetTokensInput, Prisma.userUncheckedUpdateWithoutPasswordResetTokensInput>
+  create: Prisma.XOR<Prisma.userCreateWithoutPasswordResetTokensInput, Prisma.userUncheckedCreateWithoutPasswordResetTokensInput>
+  where?: Prisma.userWhereInput
+}
+
+export type userUpdateToOneWithWhereWithoutPasswordResetTokensInput = {
+  where?: Prisma.userWhereInput
+  data: Prisma.XOR<Prisma.userUpdateWithoutPasswordResetTokensInput, Prisma.userUncheckedUpdateWithoutPasswordResetTokensInput>
+}
+
+export type userUpdateWithoutPasswordResetTokensInput = {
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.Enumuser_roleFieldUpdateOperationsInput | $Enums.user_role
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  classschedule?: Prisma.classscheduleUpdateManyWithoutUserNestedInput
+  mentor?: Prisma.mentorUpdateOneWithoutUserNestedInput
+  notification?: Prisma.notificationUpdateManyWithoutUserNestedInput
+  student?: Prisma.studentUpdateOneWithoutUserNestedInput
+}
+
+export type userUncheckedUpdateWithoutPasswordResetTokensInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.Enumuser_roleFieldUpdateOperationsInput | $Enums.user_role
+  photoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  classschedule?: Prisma.classscheduleUncheckedUpdateManyWithoutUserNestedInput
+  mentor?: Prisma.mentorUncheckedUpdateOneWithoutUserNestedInput
+  notification?: Prisma.notificationUncheckedUpdateManyWithoutUserNestedInput
+  student?: Prisma.studentUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -838,11 +953,13 @@ export type userUncheckedUpdateWithoutStudentInput = {
 export type UserCountOutputType = {
   classschedule: number
   notification: number
+  passwordResetTokens: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   classschedule?: boolean | UserCountOutputTypeCountClassscheduleArgs
   notification?: boolean | UserCountOutputTypeCountNotificationArgs
+  passwordResetTokens?: boolean | UserCountOutputTypeCountPasswordResetTokensArgs
 }
 
 /**
@@ -891,6 +1008,7 @@ export type userSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   mentor?: boolean | Prisma.user$mentorArgs<ExtArgs>
   notification?: boolean | Prisma.user$notificationArgs<ExtArgs>
   student?: boolean | Prisma.user$studentArgs<ExtArgs>
+  passwordResetTokens?: boolean | Prisma.user$passwordResetTokensArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -914,6 +1032,7 @@ export type userInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   mentor?: boolean | Prisma.user$mentorArgs<ExtArgs>
   notification?: boolean | Prisma.user$notificationArgs<ExtArgs>
   student?: boolean | Prisma.user$studentArgs<ExtArgs>
+  passwordResetTokens?: boolean | Prisma.user$passwordResetTokensArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -924,6 +1043,7 @@ export type $userPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     mentor: Prisma.$mentorPayload<ExtArgs> | null
     notification: Prisma.$notificationPayload<ExtArgs>[]
     student: Prisma.$studentPayload<ExtArgs> | null
+    passwordResetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1279,6 +1399,7 @@ export interface Prisma__userClient<T, Null = never, ExtArgs extends runtime.Typ
   mentor<T extends Prisma.user$mentorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$mentorArgs<ExtArgs>>): Prisma.Prisma__mentorClient<runtime.Types.Result.GetResult<Prisma.$mentorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   notification<T extends Prisma.user$notificationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$notificationArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$notificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   student<T extends Prisma.user$studentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$studentArgs<ExtArgs>>): Prisma.Prisma__studentClient<runtime.Types.Result.GetResult<Prisma.$studentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  passwordResetTokens<T extends Prisma.user$passwordResetTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$passwordResetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1513,6 +1634,11 @@ export type userFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Skip the first `n` users.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of users.
+   */
   distinct?: Prisma.UserScalarFieldEnum | Prisma.UserScalarFieldEnum[]
 }
 
@@ -1743,6 +1869,30 @@ export type user$studentArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   include?: Prisma.studentInclude<ExtArgs> | null
   where?: Prisma.studentWhereInput
+}
+
+/**
+ * user.passwordResetTokens
+ */
+export type user$passwordResetTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PasswordResetToken
+   */
+  select?: Prisma.PasswordResetTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PasswordResetToken
+   */
+  omit?: Prisma.PasswordResetTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PasswordResetTokenInclude<ExtArgs> | null
+  where?: Prisma.PasswordResetTokenWhereInput
+  orderBy?: Prisma.PasswordResetTokenOrderByWithRelationInput | Prisma.PasswordResetTokenOrderByWithRelationInput[]
+  cursor?: Prisma.PasswordResetTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PasswordResetTokenScalarFieldEnum | Prisma.PasswordResetTokenScalarFieldEnum[]
 }
 
 /**

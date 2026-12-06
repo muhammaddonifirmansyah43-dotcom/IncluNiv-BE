@@ -86,12 +86,17 @@ export const loginSchema = z.object({
     .min(1, "Kata sandi wajib diisi"),
 });
 
+
 // Validasi permintaan lupa kata sandi
 export const forgotPasswordSchema = z.object({
   email: z
     .string()
     .trim()
     .email("Format email tidak valid"),
+
+  client: z
+    .enum(["web", "mobile"])
+    .default("web"),
 });
 
 // Validasi pengaturan ulang kata sandi

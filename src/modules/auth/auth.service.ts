@@ -223,11 +223,15 @@ export async function login(input: LoginInput) {
 }
 
 // Meminta reset kata sandi
-export async function requestPasswordReset(email: string) {
+export async function requestPasswordReset(
+  email: string,
+  client: "web" | "mobile" = "web"
+) {
   const user = await prisma.user.findUnique({
     where: { email },
   });
 
+  // Pesan dibuat sama untuk email terdaftar maupun tidak.
   const message =
     "Jika email terdaftar, tautan reset kata sandi akan dikirim.";
 
@@ -251,21 +255,41 @@ export async function requestPasswordReset(email: string) {
   });
 
   try {
-    const frontendUrl = process.env.FRONTEND_URL;
+    const baseUrl =
+      client === "mobile"
+        ? process.env.MOBILE_RESET_URL
+        : process.env.FRONTEND_URL;
 
-    if (!frontendUrl) {
-      throw new Error("FRONTEND_URL belum dikonfigurasi");
+    if (!baseUrl) {
+      throw new Error(
+        client === "mobile"
+          ? "MOBILE_RESET_URL belum dikonfigurasi"
+          : "FRONTEND_URL belum dikonfigurasi"
+      );
     }
 
-    const resetUrl = new URL("/reset-password", frontendUrl);
+    const resetUrl = new URL(
+      client === "mobile"
+        ? "/mobile-reset-password"
+        : "/reset-password",
+      baseUrl
+    );
+
     resetUrl.searchParams.set("token", rawToken);
 
-    await sendPasswordResetEmail(user.email, resetUrl.toString());
+    // Tetap menggunakan SMTP yang sama.
+    await sendPasswordResetEmail(
+      user.email,
+      resetUrl.toString()
+    );
 
+    // Hapus token reset lama setelah email berhasil dikirim.
     await prisma.passwordResetToken.deleteMany({
       where: {
         userId: user.id,
-        tokenHash: { not: tokenHash },
+        tokenHash: {
+          not: tokenHash,
+        },
       },
     });
 

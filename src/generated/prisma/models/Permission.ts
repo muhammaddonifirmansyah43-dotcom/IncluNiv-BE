@@ -221,7 +221,7 @@ export type PermissionGroupByOutputType = {
   _max: PermissionMaxAggregateOutputType | null
 }
 
-type GetPermissionGroupByPayload<T extends permissionGroupByArgs> = Prisma.PrismaPromise<
+export type GetPermissionGroupByPayload<T extends permissionGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<PermissionGroupByOutputType, T['by']> &
       {
@@ -1339,6 +1339,11 @@ export type permissionFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Skip the first `n` permissions.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of permissions.
+   */
   distinct?: Prisma.PermissionScalarFieldEnum | Prisma.PermissionScalarFieldEnum[]
 }
 
