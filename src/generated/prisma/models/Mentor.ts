@@ -196,7 +196,7 @@ export type MentorGroupByOutputType = {
   _max: MentorMaxAggregateOutputType | null
 }
 
-type GetMentorGroupByPayload<T extends mentorGroupByArgs> = Prisma.PrismaPromise<
+export type GetMentorGroupByPayload<T extends mentorGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<MentorGroupByOutputType, T['by']> &
       {
@@ -221,8 +221,8 @@ export type mentorWhereInput = {
   department?: Prisma.StringNullableFilter<"mentor"> | string | null
   skills?: Prisma.StringNullableFilter<"mentor"> | string | null
   assignment?: Prisma.AssignmentListRelationFilter
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
   permission?: Prisma.PermissionListRelationFilter
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }
 
 export type mentorOrderByWithRelationInput = {
@@ -232,8 +232,8 @@ export type mentorOrderByWithRelationInput = {
   department?: Prisma.SortOrderInput | Prisma.SortOrder
   skills?: Prisma.SortOrderInput | Prisma.SortOrder
   assignment?: Prisma.assignmentOrderByRelationAggregateInput
-  user?: Prisma.userOrderByWithRelationInput
   permission?: Prisma.permissionOrderByRelationAggregateInput
+  user?: Prisma.userOrderByWithRelationInput
   _relevance?: Prisma.mentorOrderByRelevanceInput
 }
 
@@ -247,8 +247,8 @@ export type mentorWhereUniqueInput = Prisma.AtLeast<{
   department?: Prisma.StringNullableFilter<"mentor"> | string | null
   skills?: Prisma.StringNullableFilter<"mentor"> | string | null
   assignment?: Prisma.AssignmentListRelationFilter
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
   permission?: Prisma.PermissionListRelationFilter
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }, "id" | "userId" | "studentCode">
 
 export type mentorOrderByWithAggregationInput = {
@@ -280,8 +280,8 @@ export type mentorCreateInput = {
   department?: string | null
   skills?: string | null
   assignment?: Prisma.assignmentCreateNestedManyWithoutMentorInput
-  user: Prisma.userCreateNestedOneWithoutMentorInput
   permission?: Prisma.permissionCreateNestedManyWithoutMentorInput
+  user: Prisma.userCreateNestedOneWithoutMentorInput
 }
 
 export type mentorUncheckedCreateInput = {
@@ -299,8 +299,8 @@ export type mentorUpdateInput = {
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignment?: Prisma.assignmentUpdateManyWithoutMentorNestedInput
-  user?: Prisma.userUpdateOneRequiredWithoutMentorNestedInput
   permission?: Prisma.permissionUpdateManyWithoutMentorNestedInput
+  user?: Prisma.userUpdateOneRequiredWithoutMentorNestedInput
 }
 
 export type mentorUncheckedUpdateInput = {
@@ -449,8 +449,8 @@ export type mentorCreateWithoutAssignmentInput = {
   studentCode?: string | null
   department?: string | null
   skills?: string | null
-  user: Prisma.userCreateNestedOneWithoutMentorInput
   permission?: Prisma.permissionCreateNestedManyWithoutMentorInput
+  user: Prisma.userCreateNestedOneWithoutMentorInput
 }
 
 export type mentorUncheckedCreateWithoutAssignmentInput = {
@@ -482,8 +482,8 @@ export type mentorUpdateWithoutAssignmentInput = {
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  user?: Prisma.userUpdateOneRequiredWithoutMentorNestedInput
   permission?: Prisma.permissionUpdateManyWithoutMentorNestedInput
+  user?: Prisma.userUpdateOneRequiredWithoutMentorNestedInput
 }
 
 export type mentorUncheckedUpdateWithoutAssignmentInput = {
@@ -642,8 +642,8 @@ export type mentorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   department?: boolean
   skills?: boolean
   assignment?: boolean | Prisma.mentor$assignmentArgs<ExtArgs>
-  user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   permission?: boolean | Prisma.mentor$permissionArgs<ExtArgs>
+  user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.MentorCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mentor"]>
 
@@ -660,8 +660,8 @@ export type mentorSelectScalar = {
 export type mentorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "studentCode" | "department" | "skills", ExtArgs["result"]["mentor"]>
 export type mentorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignment?: boolean | Prisma.mentor$assignmentArgs<ExtArgs>
-  user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   permission?: boolean | Prisma.mentor$permissionArgs<ExtArgs>
+  user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.MentorCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -669,8 +669,8 @@ export type $mentorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name: "mentor"
   objects: {
     assignment: Prisma.$assignmentPayload<ExtArgs>[]
-    user: Prisma.$userPayload<ExtArgs>
     permission: Prisma.$permissionPayload<ExtArgs>[]
+    user: Prisma.$userPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1019,8 +1019,8 @@ readonly fields: mentorFieldRefs;
 export interface Prisma__mentorClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   assignment<T extends Prisma.mentor$assignmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.mentor$assignmentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  user<T extends Prisma.userDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.userDefaultArgs<ExtArgs>>): Prisma.Prisma__userClient<runtime.Types.Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   permission<T extends Prisma.mentor$permissionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.mentor$permissionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$permissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  user<T extends Prisma.userDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.userDefaultArgs<ExtArgs>>): Prisma.Prisma__userClient<runtime.Types.Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1251,6 +1251,11 @@ export type mentorFindManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Skip the first `n` mentors.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of mentors.
+   */
   distinct?: Prisma.MentorScalarFieldEnum | Prisma.MentorScalarFieldEnum[]
 }
 

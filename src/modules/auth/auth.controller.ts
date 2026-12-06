@@ -180,7 +180,9 @@ export async function forgotPasswordController(
   req: Request,
   res: Response
 ) {
-  const validation = forgotPasswordSchema.safeParse(req.body);
+  const validation = forgotPasswordSchema.safeParse(
+    req.body
+  );
 
   if (!validation.success) {
     return res.status(400).json({
@@ -191,14 +193,20 @@ export async function forgotPasswordController(
   }
 
   try {
-    const result = await requestPasswordReset(validation.data.email);
+    const result = await requestPasswordReset(
+      validation.data.email,
+      validation.data.client
+    );
 
     return res.status(200).json({
       success: true,
       message: result.message,
     });
   } catch (error) {
-    console.error("Gagal memproses permintaan reset kata sandi:", error);
+    console.error(
+      "Gagal memproses permintaan reset kata sandi:",
+      error
+    );
 
     return res.status(503).json({
       success: false,

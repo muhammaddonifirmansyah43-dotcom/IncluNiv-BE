@@ -26,7 +26,9 @@ export * from "./enums.js"
  * Type-safe database client for TypeScript
  * @example
  * ```
- * const prisma = new PrismaClient()
+ * const prisma = new PrismaClient({
+ *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+ * })
  * // Fetch zero or more Assignments
  * const assignments = await prisma.assignment.findMany()
  * ```
@@ -77,7 +79,6 @@ export type student = Prisma.studentModel
  * 
  */
 export type user = Prisma.userModel
-
 /**
  * Model PasswordResetToken
  * 

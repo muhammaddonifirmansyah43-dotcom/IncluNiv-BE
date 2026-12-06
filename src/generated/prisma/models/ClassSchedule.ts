@@ -221,7 +221,7 @@ export type ClassscheduleGroupByOutputType = {
   _max: ClassscheduleMaxAggregateOutputType | null
 }
 
-type GetClassscheduleGroupByPayload<T extends classscheduleGroupByArgs> = Prisma.PrismaPromise<
+export type GetClassscheduleGroupByPayload<T extends classscheduleGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<ClassscheduleGroupByOutputType, T['by']> &
       {
@@ -1207,6 +1207,11 @@ export type classscheduleFindManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Skip the first `n` classschedules.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of classschedules.
+   */
   distinct?: Prisma.ClassscheduleScalarFieldEnum | Prisma.ClassscheduleScalarFieldEnum[]
 }
 

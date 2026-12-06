@@ -56,12 +56,9 @@ export type student = Prisma.studentModel
  * Model user
  * 
  */
-
 export type user = Prisma.userModel
-
 /**
  * Model PasswordResetToken
- *
+ * 
  */
 export type PasswordResetToken = Prisma.PasswordResetTokenModel
-

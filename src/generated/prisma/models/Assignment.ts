@@ -235,7 +235,7 @@ export type AssignmentGroupByOutputType = {
   _max: AssignmentMaxAggregateOutputType | null
 }
 
-type GetAssignmentGroupByPayload<T extends assignmentGroupByArgs> = Prisma.PrismaPromise<
+export type GetAssignmentGroupByPayload<T extends assignmentGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<AssignmentGroupByOutputType, T['by']> &
       {
@@ -1686,6 +1686,11 @@ export type assignmentFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Skip the first `n` assignments.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of assignments.
+   */
   distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
 }
 
