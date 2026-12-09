@@ -1,10 +1,9 @@
-﻿import { Router } from "express";
+﻿
+import { Router } from "express";
 
 import {
   createScheduleController,
   getMySchedulesController,
-  updateScheduleController,
-  deleteScheduleController,
 } from "./schedules.controller";
 
 import {
@@ -16,29 +15,18 @@ const router = Router();
 
 router.use(authenticateToken);
 
-// Jadwal kuliah dapat dikelola mahasiswa dan pendamping
+// Mahasiswa dan pendamping dapat menambahkan jadwal.
 router.post(
   "/",
   authorizeRole("STUDENT", "MENTOR"),
   createScheduleController
 );
 
+// Mahasiswa dan pendamping hanya dapat melihat jadwal miliknya.
 router.get(
   "/my-schedules",
   authorizeRole("STUDENT", "MENTOR"),
   getMySchedulesController
-);
-
-router.put(
-  "/:id",
-  authorizeRole("STUDENT", "MENTOR"),
-  updateScheduleController
-);
-
-router.delete(
-  "/:id",
-  authorizeRole("STUDENT", "MENTOR"),
-  deleteScheduleController
 );
 
 export default router;

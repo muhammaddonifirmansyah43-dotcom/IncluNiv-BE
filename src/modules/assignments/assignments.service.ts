@@ -1,4 +1,3 @@
-
 import { prisma } from "../../config/prisma";
 
 // Menghitung kecocokan kebutuhan mahasiswa dengan keterampilan mentor
@@ -246,7 +245,6 @@ export async function getEligibleMentorsForStudent(
     );
   });
 
-  // Jika mahasiswa memiliki jadwal kuliah yang bertabrakan
   if (studentScheduleConflict) {
     return {
       student: {
@@ -259,10 +257,8 @@ export async function getEligibleMentorsForStudent(
     };
   }
 
-  // Mengambil seluruh mentor
   const mentors = await getMentorsForAssignment();
 
-  // Memeriksa ketersediaan dan kecocokan keterampilan mentor
   const candidates = await Promise.all(
     mentors.map(async (mentor) => {
       const availability = await getMentorAvailability(
@@ -286,8 +282,6 @@ export async function getEligibleMentorsForStudent(
     })
   );
 
-  // Hanya mentor tersedia yang menjadi kandidat,
-  // kemudian diurutkan berdasarkan kecocokan keterampilan tertinggi
   const eligibleCandidates = candidates
     .filter((candidate) => candidate.available)
     .sort(
@@ -301,8 +295,86 @@ export async function getEligibleMentorsForStudent(
       supportNeeds: student.supportNeeds,
     },
     candidates: eligibleCandidates,
-    reason: "Pemeriksaan ketersediaan dan kecocokan keterampilan mentor selesai",
+    reason:
+      "Pemeriksaan ketersediaan dan kecocokan keterampilan mentor selesai",
   };
+}
+
+// Mengambil penugasan milik mahasiswa atau pendamping yang login
+export async function getMyAssignments(
+  userId: number,
+  role: "STUDENT" | "MENTOR"
+) {
+  const includeDetails = {
+    student: {
+      include: {
+        user: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            phoneNumber: true,
+            photoUrl: true,
+          },
+        },
+      },
+    },
+    mentor: {
+      include: {
+        user: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            phoneNumber: true,
+            photoUrl: true,
+          },
+        },
+      },
+    },
+    attendance: true,
+    permissions: true,
+  };
+
+  if (role === "STUDENT") {
+    const student = await prisma.student.findUnique({
+      where: { userId },
+      select: { id: true },
+    });
+
+    if (!student) {
+      throw new Error("Data mahasiswa atau pendamping tidak ditemukan");
+    }
+
+    return prisma.assignment.findMany({
+      where: {
+        studentId: student.id,
+      },
+      include: includeDetails,
+      orderBy: {
+        startAt: "asc",
+      },
+    });
+  }
+
+  const mentor = await prisma.mentor.findUnique({
+    where: { userId },
+    select: { id: true },
+  });
+
+  if (!mentor) {
+    throw new Error("Data mahasiswa atau pendamping tidak ditemukan");
+  }
+
+  return prisma.assignment.findMany({
+    where: {
+      mentorId: mentor.id,
+    },
+    include: includeDetails,
+    orderBy: {
+      startAt: "asc",
+    },
+  });
 }
 
 export async function getAssignmentsForMonitoring() {

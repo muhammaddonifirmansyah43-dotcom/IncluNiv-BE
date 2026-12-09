@@ -118,3 +118,61 @@ export async function getMentorDetailById(mentorId: number) {
   }
   return mapMentorRow(mentor);
 }
+
+export async function updateMentorProfile(
+  userId: number,
+  data: {
+    email: string;
+    phoneNumber: string;
+    skills: string;
+    photoUrl?: string;
+  }
+) {
+  const existingUser = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { id: true },
+  });
+
+  if (!existingUser) {
+    throw new AppError(404, "Pengguna tidak ditemukan");
+  }
+
+  const existingMentor = await prisma.mentor.findUnique({
+    where: { userId },
+    select: { id: true },
+  });
+
+  if (!existingMentor) {
+    throw new AppError(404, "Profil pendamping tidak ditemukan");
+  }
+
+  const emailOwner = await prisma.user.findUnique({
+    where: { email: data.email },
+    select: { id: true },
+  });
+
+  if (emailOwner && emailOwner.id !== userId) {
+    throw new AppError(409, "Email sudah digunakan akun lain");
+  }
+
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: userId },
+      data: {
+        email: data.email,
+        phoneNumber: data.phoneNumber,
+        ...(data.photoUrl !== undefined
+          ? { photoUrl: data.photoUrl }
+          : {}),
+      },
+    }),
+    prisma.mentor.update({
+      where: { userId },
+      data: {
+        skills: data.skills,
+      },
+    }),
+  ]);
+
+  return getMentorProfileByUserId(userId);
+}

@@ -1,7 +1,7 @@
-﻿
-import { Router } from "express";
+﻿import { Router } from "express";
 import {
   getAssignmentsForMonitoringController,
+  getMyAssignmentsController,
   acceptAssignmentController,
 } from "./assignments.controller";
 import {
@@ -13,7 +13,14 @@ const router = Router();
 
 router.use(authenticateToken);
 
-// Monitoring penugasan khusus admin
+// Penugasan milik akun mahasiswa atau pendamping yang sedang login
+router.get(
+  "/my",
+  authorizeRole("STUDENT", "MENTOR"),
+  getMyAssignmentsController
+);
+
+// Monitoring seluruh penugasan khusus admin
 router.get(
   "/monitoring",
   authorizeRole("ADMIN"),

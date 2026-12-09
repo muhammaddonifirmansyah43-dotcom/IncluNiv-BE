@@ -1,18 +1,54 @@
+
 import { Request, Response } from "express";
 import { getAuthUser } from "../../middleware/authGuard";
 import { sendSuccess } from "../../utils/response";
 import { AppError } from "../../utils/appError";
 import { parsePagination } from "../../utils/pagination";
+
 import {
   getMentorProfileByUserId,
   listMentors,
   getMentorDetailById,
+  updateMentorProfile,
 } from "./mentors.service";
+
+import { mentorProfileUpdateSchema } from "./mentors.validation";
 
 export async function getMyMentorProfile(req: Request, res: Response) {
   const authUser = getAuthUser(req);
   const profile = await getMentorProfileByUserId(authUser.id);
   return sendSuccess(res, profile, "Profil pendamping berhasil diambil");
+}
+
+export async function updateMyMentorProfile(
+  req: Request,
+  res: Response
+) {
+  const authUser = getAuthUser(req);
+
+  const validation = mentorProfileUpdateSchema.safeParse(req.body);
+
+  if (!validation.success) {
+    throw new AppError(400, "Data profil tidak valid");
+  }
+
+  const photoUrl = req.file
+    ? `/uploads/profiles/${req.file.filename}`
+    : undefined;
+
+  const profile = await updateMentorProfile(
+    authUser.id,
+    {
+      ...validation.data,
+      photoUrl,
+    }
+  );
+
+  return sendSuccess(
+    res,
+    profile,
+    "Profil pendamping berhasil diperbarui"
+  );
 }
 
 export async function adminListMentors(req: Request, res: Response) {
