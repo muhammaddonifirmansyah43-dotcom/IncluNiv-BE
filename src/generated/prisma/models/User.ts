@@ -332,7 +332,7 @@ export type userCreateInput = {
   role: $Enums.user_role
   photoUrl?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   phoneNumber?: string | null
   classschedule?: Prisma.classscheduleCreateNestedManyWithoutUserInput
   mentor?: Prisma.mentorCreateNestedOneWithoutUserInput
@@ -349,7 +349,7 @@ export type userUncheckedCreateInput = {
   role: $Enums.user_role
   photoUrl?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   phoneNumber?: string | null
   classschedule?: Prisma.classscheduleUncheckedCreateNestedManyWithoutUserInput
   mentor?: Prisma.mentorUncheckedCreateNestedOneWithoutUserInput
@@ -399,7 +399,7 @@ export type userCreateManyInput = {
   role: $Enums.user_role
   photoUrl?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   phoneNumber?: string | null
 }
 
@@ -562,7 +562,7 @@ export type userCreateWithoutClassscheduleInput = {
   role: $Enums.user_role
   photoUrl?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   phoneNumber?: string | null
   mentor?: Prisma.mentorCreateNestedOneWithoutUserInput
   notification?: Prisma.notificationCreateNestedManyWithoutUserInput
@@ -578,7 +578,7 @@ export type userUncheckedCreateWithoutClassscheduleInput = {
   role: $Enums.user_role
   photoUrl?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   phoneNumber?: string | null
   mentor?: Prisma.mentorUncheckedCreateNestedOneWithoutUserInput
   notification?: Prisma.notificationUncheckedCreateNestedManyWithoutUserInput
@@ -640,7 +640,7 @@ export type userCreateWithoutMentorInput = {
   role: $Enums.user_role
   photoUrl?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   phoneNumber?: string | null
   classschedule?: Prisma.classscheduleCreateNestedManyWithoutUserInput
   notification?: Prisma.notificationCreateNestedManyWithoutUserInput
@@ -656,7 +656,7 @@ export type userUncheckedCreateWithoutMentorInput = {
   role: $Enums.user_role
   photoUrl?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   phoneNumber?: string | null
   classschedule?: Prisma.classscheduleUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.notificationUncheckedCreateNestedManyWithoutUserInput
@@ -718,7 +718,7 @@ export type userCreateWithoutNotificationInput = {
   role: $Enums.user_role
   photoUrl?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   phoneNumber?: string | null
   classschedule?: Prisma.classscheduleCreateNestedManyWithoutUserInput
   mentor?: Prisma.mentorCreateNestedOneWithoutUserInput
@@ -734,7 +734,7 @@ export type userUncheckedCreateWithoutNotificationInput = {
   role: $Enums.user_role
   photoUrl?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   phoneNumber?: string | null
   classschedule?: Prisma.classscheduleUncheckedCreateNestedManyWithoutUserInput
   mentor?: Prisma.mentorUncheckedCreateNestedOneWithoutUserInput
@@ -796,7 +796,7 @@ export type userCreateWithoutStudentInput = {
   role: $Enums.user_role
   photoUrl?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   phoneNumber?: string | null
   classschedule?: Prisma.classscheduleCreateNestedManyWithoutUserInput
   mentor?: Prisma.mentorCreateNestedOneWithoutUserInput
@@ -812,7 +812,7 @@ export type userUncheckedCreateWithoutStudentInput = {
   role: $Enums.user_role
   photoUrl?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   phoneNumber?: string | null
   classschedule?: Prisma.classscheduleUncheckedCreateNestedManyWithoutUserInput
   mentor?: Prisma.mentorUncheckedCreateNestedOneWithoutUserInput
@@ -874,7 +874,7 @@ export type userCreateWithoutPasswordResetTokensInput = {
   role: $Enums.user_role
   photoUrl?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   phoneNumber?: string | null
   classschedule?: Prisma.classscheduleCreateNestedManyWithoutUserInput
   mentor?: Prisma.mentorCreateNestedOneWithoutUserInput
@@ -890,7 +890,7 @@ export type userUncheckedCreateWithoutPasswordResetTokensInput = {
   role: $Enums.user_role
   photoUrl?: string | null
   createdAt?: Date | string
-  updatedAt: Date | string
+  updatedAt?: Date | string
   phoneNumber?: string | null
   classschedule?: Prisma.classscheduleUncheckedCreateNestedManyWithoutUserInput
   mentor?: Prisma.mentorUncheckedCreateNestedOneWithoutUserInput

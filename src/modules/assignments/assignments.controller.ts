@@ -1,4 +1,4 @@
-﻿
+
 import { Request, Response } from "express";
 import {
   getAssignmentsForMonitoring,
@@ -158,7 +158,8 @@ export async function acceptAssignmentController(
       message === "Penugasan tidak ditemukan atau bukan milik Anda"
         ? 404
         : message === "Penugasan tidak dapat diterima karena sudah diproses" ||
-            message === "Penugasan sudah diproses oleh permintaan lain"
+            message === "Penugasan sudah diproses oleh permintaan lain" ||
+            message === "Batas waktu persetujuan pendampingan telah berakhir"
           ? 409
           : 500;
 

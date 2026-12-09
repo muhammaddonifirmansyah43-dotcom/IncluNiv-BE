@@ -23,7 +23,8 @@ export const assignment_status = {
   ACCEPTED: 'ACCEPTED',
   ONGOING: 'ONGOING',
   COMPLETED: 'COMPLETED',
-  CANCELLED: 'CANCELLED'
+  CANCELLED: 'CANCELLED',
+  UNFULFILLED: 'UNFULFILLED'
 } as const
 
 export type assignment_status = (typeof assignment_status)[keyof typeof assignment_status]
@@ -32,7 +33,28 @@ export type assignment_status = (typeof assignment_status)[keyof typeof assignme
 export const permission_status = {
   PENDING: 'PENDING',
   APPROVED: 'APPROVED',
-  REJECTED: 'REJECTED'
+  APPROVED_NO_REPLACEMENT: 'APPROVED_NO_REPLACEMENT'
 } as const
 
 export type permission_status = (typeof permission_status)[keyof typeof permission_status]
+
+
+export const permission_process_status = {
+  CHECKING: 'CHECKING',
+  SEARCHING: 'SEARCHING',
+  FINALIZING: 'FINALIZING',
+  COMPLETED: 'COMPLETED',
+  NO_REPLACEMENT: 'NO_REPLACEMENT'
+} as const
+
+export type permission_process_status = (typeof permission_process_status)[keyof typeof permission_process_status]
+
+
+export const replacement_attempt_status = {
+  OFFERED: 'OFFERED',
+  DECLINED: 'DECLINED',
+  ACCEPTED: 'ACCEPTED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type replacement_attempt_status = (typeof replacement_attempt_status)[keyof typeof replacement_attempt_status]

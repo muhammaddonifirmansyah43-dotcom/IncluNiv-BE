@@ -222,6 +222,7 @@ export type mentorWhereInput = {
   skills?: Prisma.StringNullableFilter<"mentor"> | string | null
   assignment?: Prisma.AssignmentListRelationFilter
   permission?: Prisma.PermissionListRelationFilter
+  replacementAttempts?: Prisma.ReplacementattemptListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }
 
@@ -233,6 +234,7 @@ export type mentorOrderByWithRelationInput = {
   skills?: Prisma.SortOrderInput | Prisma.SortOrder
   assignment?: Prisma.assignmentOrderByRelationAggregateInput
   permission?: Prisma.permissionOrderByRelationAggregateInput
+  replacementAttempts?: Prisma.replacementattemptOrderByRelationAggregateInput
   user?: Prisma.userOrderByWithRelationInput
   _relevance?: Prisma.mentorOrderByRelevanceInput
 }
@@ -248,6 +250,7 @@ export type mentorWhereUniqueInput = Prisma.AtLeast<{
   skills?: Prisma.StringNullableFilter<"mentor"> | string | null
   assignment?: Prisma.AssignmentListRelationFilter
   permission?: Prisma.PermissionListRelationFilter
+  replacementAttempts?: Prisma.ReplacementattemptListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }, "id" | "userId" | "studentCode">
 
@@ -281,6 +284,7 @@ export type mentorCreateInput = {
   skills?: string | null
   assignment?: Prisma.assignmentCreateNestedManyWithoutMentorInput
   permission?: Prisma.permissionCreateNestedManyWithoutMentorInput
+  replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutMentorInput
   user: Prisma.userCreateNestedOneWithoutMentorInput
 }
 
@@ -292,6 +296,7 @@ export type mentorUncheckedCreateInput = {
   skills?: string | null
   assignment?: Prisma.assignmentUncheckedCreateNestedManyWithoutMentorInput
   permission?: Prisma.permissionUncheckedCreateNestedManyWithoutMentorInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type mentorUpdateInput = {
@@ -300,6 +305,7 @@ export type mentorUpdateInput = {
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignment?: Prisma.assignmentUpdateManyWithoutMentorNestedInput
   permission?: Prisma.permissionUpdateManyWithoutMentorNestedInput
+  replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutMentorNestedInput
   user?: Prisma.userUpdateOneRequiredWithoutMentorNestedInput
 }
 
@@ -311,6 +317,7 @@ export type mentorUncheckedUpdateInput = {
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignment?: Prisma.assignmentUncheckedUpdateManyWithoutMentorNestedInput
   permission?: Prisma.permissionUncheckedUpdateManyWithoutMentorNestedInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type mentorCreateManyInput = {
@@ -335,9 +342,9 @@ export type mentorUncheckedUpdateManyInput = {
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
-export type MentorScalarRelationFilter = {
-  is?: Prisma.mentorWhereInput
-  isNot?: Prisma.mentorWhereInput
+export type MentorNullableScalarRelationFilter = {
+  is?: Prisma.mentorWhereInput | null
+  isNot?: Prisma.mentorWhereInput | null
 }
 
 export type mentorOrderByRelevanceInput = {
@@ -380,9 +387,9 @@ export type mentorSumOrderByAggregateInput = {
   userId?: Prisma.SortOrder
 }
 
-export type MentorNullableScalarRelationFilter = {
-  is?: Prisma.mentorWhereInput | null
-  isNot?: Prisma.mentorWhereInput | null
+export type MentorScalarRelationFilter = {
+  is?: Prisma.mentorWhereInput
+  isNot?: Prisma.mentorWhereInput
 }
 
 export type mentorCreateNestedOneWithoutAssignmentInput = {
@@ -391,10 +398,12 @@ export type mentorCreateNestedOneWithoutAssignmentInput = {
   connect?: Prisma.mentorWhereUniqueInput
 }
 
-export type mentorUpdateOneRequiredWithoutAssignmentNestedInput = {
+export type mentorUpdateOneWithoutAssignmentNestedInput = {
   create?: Prisma.XOR<Prisma.mentorCreateWithoutAssignmentInput, Prisma.mentorUncheckedCreateWithoutAssignmentInput>
   connectOrCreate?: Prisma.mentorCreateOrConnectWithoutAssignmentInput
   upsert?: Prisma.mentorUpsertWithoutAssignmentInput
+  disconnect?: Prisma.mentorWhereInput | boolean
+  delete?: Prisma.mentorWhereInput | boolean
   connect?: Prisma.mentorWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.mentorUpdateToOneWithWhereWithoutAssignmentInput, Prisma.mentorUpdateWithoutAssignmentInput>, Prisma.mentorUncheckedUpdateWithoutAssignmentInput>
 }
@@ -445,11 +454,26 @@ export type mentorUncheckedUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.mentorUpdateToOneWithWhereWithoutUserInput, Prisma.mentorUpdateWithoutUserInput>, Prisma.mentorUncheckedUpdateWithoutUserInput>
 }
 
+export type mentorCreateNestedOneWithoutReplacementAttemptsInput = {
+  create?: Prisma.XOR<Prisma.mentorCreateWithoutReplacementAttemptsInput, Prisma.mentorUncheckedCreateWithoutReplacementAttemptsInput>
+  connectOrCreate?: Prisma.mentorCreateOrConnectWithoutReplacementAttemptsInput
+  connect?: Prisma.mentorWhereUniqueInput
+}
+
+export type mentorUpdateOneRequiredWithoutReplacementAttemptsNestedInput = {
+  create?: Prisma.XOR<Prisma.mentorCreateWithoutReplacementAttemptsInput, Prisma.mentorUncheckedCreateWithoutReplacementAttemptsInput>
+  connectOrCreate?: Prisma.mentorCreateOrConnectWithoutReplacementAttemptsInput
+  upsert?: Prisma.mentorUpsertWithoutReplacementAttemptsInput
+  connect?: Prisma.mentorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.mentorUpdateToOneWithWhereWithoutReplacementAttemptsInput, Prisma.mentorUpdateWithoutReplacementAttemptsInput>, Prisma.mentorUncheckedUpdateWithoutReplacementAttemptsInput>
+}
+
 export type mentorCreateWithoutAssignmentInput = {
   studentCode?: string | null
   department?: string | null
   skills?: string | null
   permission?: Prisma.permissionCreateNestedManyWithoutMentorInput
+  replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutMentorInput
   user: Prisma.userCreateNestedOneWithoutMentorInput
 }
 
@@ -460,6 +484,7 @@ export type mentorUncheckedCreateWithoutAssignmentInput = {
   department?: string | null
   skills?: string | null
   permission?: Prisma.permissionUncheckedCreateNestedManyWithoutMentorInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type mentorCreateOrConnectWithoutAssignmentInput = {
@@ -483,6 +508,7 @@ export type mentorUpdateWithoutAssignmentInput = {
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   permission?: Prisma.permissionUpdateManyWithoutMentorNestedInput
+  replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutMentorNestedInput
   user?: Prisma.userUpdateOneRequiredWithoutMentorNestedInput
 }
 
@@ -493,6 +519,7 @@ export type mentorUncheckedUpdateWithoutAssignmentInput = {
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   permission?: Prisma.permissionUncheckedUpdateManyWithoutMentorNestedInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type mentorCreateWithoutPermissionInput = {
@@ -500,6 +527,7 @@ export type mentorCreateWithoutPermissionInput = {
   department?: string | null
   skills?: string | null
   assignment?: Prisma.assignmentCreateNestedManyWithoutMentorInput
+  replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutMentorInput
   user: Prisma.userCreateNestedOneWithoutMentorInput
 }
 
@@ -510,6 +538,7 @@ export type mentorUncheckedCreateWithoutPermissionInput = {
   department?: string | null
   skills?: string | null
   assignment?: Prisma.assignmentUncheckedCreateNestedManyWithoutMentorInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type mentorCreateOrConnectWithoutPermissionInput = {
@@ -533,6 +562,7 @@ export type mentorUpdateWithoutPermissionInput = {
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignment?: Prisma.assignmentUpdateManyWithoutMentorNestedInput
+  replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutMentorNestedInput
   user?: Prisma.userUpdateOneRequiredWithoutMentorNestedInput
 }
 
@@ -543,6 +573,7 @@ export type mentorUncheckedUpdateWithoutPermissionInput = {
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignment?: Prisma.assignmentUncheckedUpdateManyWithoutMentorNestedInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 export type mentorCreateWithoutUserInput = {
@@ -551,6 +582,7 @@ export type mentorCreateWithoutUserInput = {
   skills?: string | null
   assignment?: Prisma.assignmentCreateNestedManyWithoutMentorInput
   permission?: Prisma.permissionCreateNestedManyWithoutMentorInput
+  replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutMentorInput
 }
 
 export type mentorUncheckedCreateWithoutUserInput = {
@@ -560,6 +592,7 @@ export type mentorUncheckedCreateWithoutUserInput = {
   skills?: string | null
   assignment?: Prisma.assignmentUncheckedCreateNestedManyWithoutMentorInput
   permission?: Prisma.permissionUncheckedCreateNestedManyWithoutMentorInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutMentorInput
 }
 
 export type mentorCreateOrConnectWithoutUserInput = {
@@ -584,10 +617,66 @@ export type mentorUpdateWithoutUserInput = {
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignment?: Prisma.assignmentUpdateManyWithoutMentorNestedInput
   permission?: Prisma.permissionUpdateManyWithoutMentorNestedInput
+  replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutMentorNestedInput
 }
 
 export type mentorUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.assignmentUncheckedUpdateManyWithoutMentorNestedInput
+  permission?: Prisma.permissionUncheckedUpdateManyWithoutMentorNestedInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutMentorNestedInput
+}
+
+export type mentorCreateWithoutReplacementAttemptsInput = {
+  studentCode?: string | null
+  department?: string | null
+  skills?: string | null
+  assignment?: Prisma.assignmentCreateNestedManyWithoutMentorInput
+  permission?: Prisma.permissionCreateNestedManyWithoutMentorInput
+  user: Prisma.userCreateNestedOneWithoutMentorInput
+}
+
+export type mentorUncheckedCreateWithoutReplacementAttemptsInput = {
+  id?: number
+  userId: number
+  studentCode?: string | null
+  department?: string | null
+  skills?: string | null
+  assignment?: Prisma.assignmentUncheckedCreateNestedManyWithoutMentorInput
+  permission?: Prisma.permissionUncheckedCreateNestedManyWithoutMentorInput
+}
+
+export type mentorCreateOrConnectWithoutReplacementAttemptsInput = {
+  where: Prisma.mentorWhereUniqueInput
+  create: Prisma.XOR<Prisma.mentorCreateWithoutReplacementAttemptsInput, Prisma.mentorUncheckedCreateWithoutReplacementAttemptsInput>
+}
+
+export type mentorUpsertWithoutReplacementAttemptsInput = {
+  update: Prisma.XOR<Prisma.mentorUpdateWithoutReplacementAttemptsInput, Prisma.mentorUncheckedUpdateWithoutReplacementAttemptsInput>
+  create: Prisma.XOR<Prisma.mentorCreateWithoutReplacementAttemptsInput, Prisma.mentorUncheckedCreateWithoutReplacementAttemptsInput>
+  where?: Prisma.mentorWhereInput
+}
+
+export type mentorUpdateToOneWithWhereWithoutReplacementAttemptsInput = {
+  where?: Prisma.mentorWhereInput
+  data: Prisma.XOR<Prisma.mentorUpdateWithoutReplacementAttemptsInput, Prisma.mentorUncheckedUpdateWithoutReplacementAttemptsInput>
+}
+
+export type mentorUpdateWithoutReplacementAttemptsInput = {
+  studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.assignmentUpdateManyWithoutMentorNestedInput
+  permission?: Prisma.permissionUpdateManyWithoutMentorNestedInput
+  user?: Prisma.userUpdateOneRequiredWithoutMentorNestedInput
+}
+
+export type mentorUncheckedUpdateWithoutReplacementAttemptsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -603,11 +692,13 @@ export type mentorUncheckedUpdateWithoutUserInput = {
 export type MentorCountOutputType = {
   assignment: number
   permission: number
+  replacementAttempts: number
 }
 
 export type MentorCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignment?: boolean | MentorCountOutputTypeCountAssignmentArgs
   permission?: boolean | MentorCountOutputTypeCountPermissionArgs
+  replacementAttempts?: boolean | MentorCountOutputTypeCountReplacementAttemptsArgs
 }
 
 /**
@@ -634,6 +725,13 @@ export type MentorCountOutputTypeCountPermissionArgs<ExtArgs extends runtime.Typ
   where?: Prisma.permissionWhereInput
 }
 
+/**
+ * MentorCountOutputType without action
+ */
+export type MentorCountOutputTypeCountReplacementAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.replacementattemptWhereInput
+}
+
 
 export type mentorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -643,6 +741,7 @@ export type mentorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   skills?: boolean
   assignment?: boolean | Prisma.mentor$assignmentArgs<ExtArgs>
   permission?: boolean | Prisma.mentor$permissionArgs<ExtArgs>
+  replacementAttempts?: boolean | Prisma.mentor$replacementAttemptsArgs<ExtArgs>
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.MentorCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mentor"]>
@@ -661,6 +760,7 @@ export type mentorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type mentorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignment?: boolean | Prisma.mentor$assignmentArgs<ExtArgs>
   permission?: boolean | Prisma.mentor$permissionArgs<ExtArgs>
+  replacementAttempts?: boolean | Prisma.mentor$replacementAttemptsArgs<ExtArgs>
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.MentorCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -670,6 +770,7 @@ export type $mentorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     assignment: Prisma.$assignmentPayload<ExtArgs>[]
     permission: Prisma.$permissionPayload<ExtArgs>[]
+    replacementAttempts: Prisma.$replacementattemptPayload<ExtArgs>[]
     user: Prisma.$userPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1020,6 +1121,7 @@ export interface Prisma__mentorClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   assignment<T extends Prisma.mentor$assignmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.mentor$assignmentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   permission<T extends Prisma.mentor$permissionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.mentor$permissionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$permissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  replacementAttempts<T extends Prisma.mentor$replacementAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.mentor$replacementAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$replacementattemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.userDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.userDefaultArgs<ExtArgs>>): Prisma.Prisma__userClient<runtime.Types.Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1448,6 +1550,30 @@ export type mentor$permissionArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.PermissionScalarFieldEnum | Prisma.PermissionScalarFieldEnum[]
+}
+
+/**
+ * mentor.replacementAttempts
+ */
+export type mentor$replacementAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the replacementattempt
+   */
+  select?: Prisma.replacementattemptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the replacementattempt
+   */
+  omit?: Prisma.replacementattemptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.replacementattemptInclude<ExtArgs> | null
+  where?: Prisma.replacementattemptWhereInput
+  orderBy?: Prisma.replacementattemptOrderByWithRelationInput | Prisma.replacementattemptOrderByWithRelationInput[]
+  cursor?: Prisma.replacementattemptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReplacementattemptScalarFieldEnum | Prisma.ReplacementattemptScalarFieldEnum[]
 }
 
 /**

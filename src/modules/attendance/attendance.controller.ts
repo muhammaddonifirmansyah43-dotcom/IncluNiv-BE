@@ -1,4 +1,4 @@
-
+﻿
 import type { Request, Response } from "express";
 import {
   confirmAttendance,
@@ -7,6 +7,10 @@ import {
   getAttendanceHistoryById,
   getStudentAttendanceHistory,
 } from "./attendance.service";
+import {
+  beginAttendanceConfirmation,
+  endAttendanceConfirmation,
+} from "./attendance-confirmation.registry";
 
 // =====================================================
 // 1. KONFIRMASI KEHADIRAN OLEH MENTOR
@@ -16,6 +20,8 @@ export async function confirmAttendanceController(
   req: Request,
   res: Response
 ) {
+  const requestReceivedAt = new Date();
+  let registeredAssignmentId: number | null = null;
   try {
     if (!req.user || req.user.role !== "MENTOR") {
       return res.status(403).json({
@@ -52,10 +58,14 @@ export async function confirmAttendanceController(
       });
     }
 
+    beginAttendanceConfirmation(assignmentId);
+    registeredAssignmentId = assignmentId;
+
     const result = await confirmAttendance(
       assignmentId,
       req.user.userId,
-      notes
+      notes,
+      requestReceivedAt
     );
 
     return res.status(201).json({
@@ -73,7 +83,8 @@ export async function confirmAttendanceController(
         ? 404
         : message === "Konfirmasi kehadiran sudah dilakukan" ||
             message === "Penugasan belum diterima atau sudah diselesaikan" ||
-            message === "Status penugasan telah berubah, silakan coba lagi"
+            message === "Status penugasan telah berubah, silakan coba lagi" ||
+            message === "Batas waktu konfirmasi kehadiran telah berakhir"
           ? 409
           : 500;
 
@@ -81,6 +92,10 @@ export async function confirmAttendanceController(
       success: false,
       message,
     });
+  } finally {
+    if (registeredAssignmentId !== null) {
+      endAttendanceConfirmation(registeredAssignmentId);
+    }
   }
 }
 
@@ -240,3 +255,4 @@ export const getMyMentorAttendance = async (
 
 export const getMentorAttendanceHistoryController =
   getMyMentorAttendance;
+
