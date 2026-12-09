@@ -196,7 +196,7 @@ export type MentorGroupByOutputType = {
   _max: MentorMaxAggregateOutputType | null
 }
 
-export type GetMentorGroupByPayload<T extends mentorGroupByArgs> = Prisma.PrismaPromise<
+export type GetMentorGroupByPayload<T extends MentorGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<MentorGroupByOutputType, T['by']> &
       {
@@ -1356,7 +1356,7 @@ export type mentorFindManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
    * 
-   * Filter by unique combinations of mentors.
+   * Filter by unique combinations of Mentors.
    */
   distinct?: Prisma.MentorScalarFieldEnum | Prisma.MentorScalarFieldEnum[]
 }

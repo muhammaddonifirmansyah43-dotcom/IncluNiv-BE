@@ -1,4 +1,3 @@
-
 import { prisma } from "../../config/prisma";
 import { Prisma } from "../../generated/prisma/client";
 import { createNotification } from "../notifications/notifications.service";
@@ -192,6 +191,7 @@ export async function getEligibleMentorsForStudent(permissionId: number) {
     throw new Error("Assignment sudah tidak dapat diproses");
   }
 
+
   const student = assignment.student;
 
   const attemptedMentorIds = permission.replacementAttempts.map(
@@ -241,6 +241,83 @@ export async function getEligibleMentorsForStudent(permissionId: number) {
     reason: "Pemeriksaan ketersediaan kandidat selesai",
   };
 }
+
+// Mengambil penugasan milik mahasiswa atau pendamping yang login
+export async function getMyAssignments(
+  userId: number,
+  role: "STUDENT" | "MENTOR"
+) {
+  const includeDetails = {
+    student: {
+      include: {
+        user: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            phoneNumber: true,
+            photoUrl: true,
+          },
+        },
+      },
+    },
+    mentor: {
+      include: {
+        user: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            phoneNumber: true,
+            photoUrl: true,
+          },
+        },
+      },
+    },
+    attendance: true,
+  };
+
+  if (role === "STUDENT") {
+    const student = await prisma.student.findUnique({
+      where: { userId },
+      select: { id: true },
+    });
+
+    if (!student) {
+      throw new Error("Data mahasiswa atau pendamping tidak ditemukan");
+    }
+
+    return prisma.assignment.findMany({
+      where: {
+        studentId: student.id,
+      },
+      include: includeDetails,
+      orderBy: {
+        startAt: "asc",
+      },
+    });
+  }
+
+  const mentor = await prisma.mentor.findUnique({
+    where: { userId },
+    select: { id: true },
+  });
+
+  if (!mentor) {
+    throw new Error("Data mahasiswa atau pendamping tidak ditemukan");
+  }
+
+  return prisma.assignment.findMany({
+    where: {
+      mentorId: mentor.id,
+    },
+    include: includeDetails,
+    orderBy: {
+      startAt: "asc",
+    },
+  });
+}
+
 export async function getAssignmentsForMonitoring() {
   return prisma.assignment.findMany({
     include: {
@@ -747,6 +824,7 @@ export async function transferAssignmentToReplacement(
   }, {
     isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
   });
+
 }
 
 // Memilih satu Pendamping secara acak dari kandidat yang tersedia.
@@ -760,4 +838,5 @@ export function selectRandomEligibleMentor<T>(
   const randomIndex = Math.floor(Math.random() * candidates.length);
 
   return candidates[randomIndex];
+}
 }
