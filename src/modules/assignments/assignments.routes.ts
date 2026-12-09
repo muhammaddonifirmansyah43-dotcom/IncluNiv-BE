@@ -20,7 +20,14 @@ router.get(
   getMyAssignmentsController
 );
 
-// Monitoring seluruh penugasan khusus admin
+// Detail penugasan milik Mentor yang sedang login
+router.get(
+  "/my/:id",
+  authorizeRole("MENTOR"),
+  getMyAssignmentDetailController
+);
+
+// Monitoring penugasan khusus admin
 router.get(
   "/monitoring",
   authorizeRole("ADMIN"),

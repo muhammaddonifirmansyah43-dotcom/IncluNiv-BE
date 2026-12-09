@@ -7,6 +7,8 @@ const notificationSelect = {
   id: true,
   title: true,
   body: true,
+  type: true,
+  referenceId: true,
   readAt: true,
   createdAt: true,
 } as const;

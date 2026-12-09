@@ -1,6 +1,5 @@
 
 import { Router } from "express";
-import { UserRole } from "../../generated/prisma/client";
 import { authenticate, authorize } from "../../middleware/authGuard";
 
 import {
@@ -18,11 +17,14 @@ import {
 
 const router = Router();
 
-// Profil pendamping yang sedang login.
+// ==========================================
+// PROFIL PENDAMPING YANG SEDANG LOGIN
+// ==========================================
+
 router.get(
   "/me",
   authenticate,
-  authorize(UserRole.MENTOR),
+  authorize("MENTOR"),
   getMyMentorProfile
 );
 
@@ -39,14 +41,18 @@ router.put(
 router.post(
   "/me/schedules",
   authenticate,
-  authorize(UserRole.MENTOR),
+  authorize("MENTOR"),
   createScheduleController
 );
+
+// ==========================================
+// MENGAMBIL JADWAL KULIAH PENDAMPING
+// ==========================================
 
 router.get(
   "/me/schedules",
   authenticate,
-  authorize(UserRole.MENTOR),
+  authorize("MENTOR"),
   getMySchedulesController
 );
 

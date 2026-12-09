@@ -1,6 +1,9 @@
 import { prisma } from "../../config/prisma";
 
-// Menghitung kecocokan kebutuhan mahasiswa dengan keterampilan mentor
+// ==========================================
+// MENGHITUNG KECOCOKAN KETERAMPILAN MENTOR
+// ==========================================
+
 function calculateSkillMatch(
   supportNeeds: string | null,
   mentorSkills: string | null
@@ -26,16 +29,29 @@ function calculateSkillMatch(
       .toLowerCase()
       .replace(/[^a-z0-9\s]/g, " ")
       .split(/\s+/)
-      .filter((word) => word.length > 1 && !stopWords.has(word));
+      .filter(
+        (word) =>
+          word.length > 1 &&
+          !stopWords.has(word)
+      );
 
-  const needs = [...new Set(tokenize(supportNeeds ?? ""))];
-  const skills = new Set(tokenize(mentorSkills ?? ""));
+  const needs = [
+    ...new Set(tokenize(supportNeeds ?? "")),
+  ];
 
-  const matchedSkills = needs.filter((skill) => skills.has(skill));
+  const skills = new Set(
+    tokenize(mentorSkills ?? "")
+  );
+
+  const matchedSkills = needs.filter(
+    (skill) => skills.has(skill)
+  );
 
   const score =
     needs.length > 0
-      ? Math.round((matchedSkills.length / needs.length) * 100)
+      ? Math.round(
+          (matchedSkills.length / needs.length) * 100
+        )
       : 0;
 
   return {
@@ -43,6 +59,10 @@ function calculateSkillMatch(
     matchedSkills,
   };
 }
+
+// ==========================================
+// MENGAMBIL DATA MAHASISWA UNTUK PENUGASAN
+// ==========================================
 
 export async function getStudentsForAssignment() {
   return prisma.student.findMany({
@@ -59,6 +79,10 @@ export async function getStudentsForAssignment() {
   });
 }
 
+// ==========================================
+// MENGAMBIL DATA PENDAMPING UNTUK PENUGASAN
+// ==========================================
+
 export async function getMentorsForAssignment() {
   return prisma.mentor.findMany({
     include: {
@@ -74,25 +98,35 @@ export async function getMentorsForAssignment() {
   });
 }
 
+// ==========================================
+// CEK KETERSEDIAAN PENDAMPING
+// ==========================================
+
 export async function getMentorAvailability(
   mentorId: number,
   startAt: Date,
   endAt: Date
 ) {
+  // Validasi rentang waktu
   if (
     Number.isNaN(startAt.getTime()) ||
     Number.isNaN(endAt.getTime()) ||
     startAt >= endAt
   ) {
-    throw new Error("Rentang waktu pendampingan tidak valid");
+    throw new Error(
+      "Rentang waktu pendampingan tidak valid"
+    );
   }
 
+  // Mengambil data pendamping beserta jadwal kuliah
   const mentor = await prisma.mentor.findUnique({
-    where: { id: mentorId },
+    where: {
+      id: mentorId,
+    },
     include: {
       user: {
         include: {
-          classSchedules: true,
+          classschedule: true,
         },
       },
     },
@@ -104,20 +138,31 @@ export async function getMentorAvailability(
 
   const dayOfWeek = startAt.getDay();
 
-  const classScheduleConflict =
-    mentor.user.classSchedules.some((schedule) => {
+  const requestedStart =
+    startAt.getHours() * 60 +
+    startAt.getMinutes();
+
+  const requestedEnd =
+    endAt.getHours() * 60 +
+    endAt.getMinutes();
+
+  // ========================================
+  // CEK BENTROK DENGAN JADWAL KULIAH
+  // ========================================
+
+  const classscheduleConflict =
+    mentor.user.classschedule.some((schedule) => {
       if (schedule.dayOfWeek !== dayOfWeek) {
         return false;
       }
 
-      const requestedStart =
-        startAt.getHours() * 60 + startAt.getMinutes();
+      const classStart = schedule.startTime
+        .split(":")
+        .map(Number);
 
-      const requestedEnd =
-        endAt.getHours() * 60 + endAt.getMinutes();
-
-      const classStart = schedule.startTime.split(":").map(Number);
-      const classEnd = schedule.endTime.split(":").map(Number);
+      const classEnd = schedule.endTime
+        .split(":")
+        .map(Number);
 
       const classStartMinutes =
         classStart[0] * 60 + classStart[1];
@@ -131,70 +176,111 @@ export async function getMentorAvailability(
       );
     });
 
-  if (classScheduleConflict) {
+  if (classscheduleConflict) {
     return {
       available: false,
-      reason: "Pendamping memiliki jadwal kuliah pada waktu tersebut",
+      reason:
+        "Pendamping memiliki jadwal kuliah pada waktu tersebut",
     };
   }
 
-  const assignmentConflict = await prisma.assignment.findFirst({
-    where: {
-      mentorId,
-      status: {
-        in: ["PENDING", "ACCEPTED", "ONGOING"],
+  // ========================================
+  // CEK BENTROK DENGAN PENUGASAN LAIN
+  // ========================================
+
+  const assignmentConflict =
+    await prisma.assignment.findFirst({
+      where: {
+        mentorId,
+        status: {
+          in: [
+            "PENDING",
+            "ACCEPTED",
+            "ONGOING",
+          ],
+        },
+        startAt: {
+          lt: endAt,
+        },
+        endAt: {
+          gt: startAt,
+        },
       },
-      startAt: { lt: endAt },
-      endAt: { gt: startAt },
-    },
-  });
+    });
 
   if (assignmentConflict) {
     return {
       available: false,
-      reason: "Pendamping memiliki penugasan lain pada waktu tersebut",
+      reason:
+        "Pendamping memiliki penugasan lain pada waktu tersebut",
     };
   }
 
-  const permissionConflict = await prisma.permission.findFirst({
-    where: {
-      mentorId,
-      status: {
-        in: ["PENDING", "APPROVED"],
+  // ========================================
+  // CEK BENTROK DENGAN PENGAJUAN IZIN
+  // ========================================
+
+  const permissionConflict =
+    await prisma.permission.findFirst({
+      where: {
+        mentorId,
+        status: {
+          in: [
+            "PENDING",
+            "APPROVED",
+          ],
+        },
+        startAt: {
+          lt: endAt,
+        },
+        endAt: {
+          gt: startAt,
+        },
       },
-      startAt: { lt: endAt },
-      endAt: { gt: startAt },
-    },
-  });
+    });
 
   if (permissionConflict) {
     return {
       available: false,
-      reason: "Pendamping memiliki pengajuan izin pada waktu tersebut",
+      reason:
+        "Pendamping memiliki pengajuan izin pada waktu tersebut",
     };
   }
 
+  // Jika tidak ada jadwal yang bertabrakan
   return {
     available: true,
-    reason: "Pendamping tersedia pada waktu tersebut",
+    reason:
+      "Pendamping tersedia pada waktu tersebut",
   };
 }
+
+// ==========================================
+// MENCARI PENDAMPING YANG SESUAI
+// DENGAN KEBUTUHAN MAHASISWA
+// ==========================================
 
 export async function getEligibleMentorsForStudent(
   studentId: number,
   startAt: Date,
   endAt: Date
 ) {
+  // Validasi waktu pendampingan
   if (
     Number.isNaN(startAt.getTime()) ||
     Number.isNaN(endAt.getTime()) ||
     startAt >= endAt
   ) {
-    throw new Error("Rentang waktu pendampingan tidak valid");
+    throw new Error(
+      "Rentang waktu pendampingan tidak valid"
+    );
   }
 
+  // Mengambil data mahasiswa
   const student = await prisma.student.findUnique({
-    where: { id: studentId },
+    where: {
+      id: studentId,
+    },
     include: {
       user: {
         select: {
@@ -209,41 +295,56 @@ export async function getEligibleMentorsForStudent(
     throw new Error("Mahasiswa tidak ditemukan");
   }
 
-  // Mengambil jadwal kuliah mahasiswa
-  const studentSchedules = await prisma.classSchedule.findMany({
-    where: {
-      userId: student.userId,
-    },
-  });
+  // ========================================
+  // MENGAMBIL JADWAL KULIAH MAHASISWA
+  // ========================================
 
-  // Memeriksa bentrok jadwal kuliah mahasiswa
+  const studentSchedules =
+    await prisma.classschedule.findMany({
+      where: {
+        userId: student.userId,
+      },
+    });
+
   const dayOfWeek = startAt.getDay();
 
   const requestedStart =
-    startAt.getHours() * 60 + startAt.getMinutes();
+    startAt.getHours() * 60 +
+    startAt.getMinutes();
 
   const requestedEnd =
-    endAt.getHours() * 60 + endAt.getMinutes();
+    endAt.getHours() * 60 +
+    endAt.getMinutes();
 
-  const studentScheduleConflict = studentSchedules.some((schedule) => {
-    if (schedule.dayOfWeek !== dayOfWeek) {
-      return false;
-    }
+  // ========================================
+  // CEK BENTROK JADWAL MAHASISWA
+  // ========================================
 
-    const classStart = schedule.startTime.split(":").map(Number);
-    const classEnd = schedule.endTime.split(":").map(Number);
+  const studentScheduleConflict =
+    studentSchedules.some((schedule) => {
+      if (schedule.dayOfWeek !== dayOfWeek) {
+        return false;
+      }
 
-    const classStartMinutes =
-      classStart[0] * 60 + classStart[1];
+      const classStart = schedule.startTime
+        .split(":")
+        .map(Number);
 
-    const classEndMinutes =
-      classEnd[0] * 60 + classEnd[1];
+      const classEnd = schedule.endTime
+        .split(":")
+        .map(Number);
 
-    return (
-      requestedStart < classEndMinutes &&
-      requestedEnd > classStartMinutes
-    );
-  });
+      const classStartMinutes =
+        classStart[0] * 60 + classStart[1];
+
+      const classEndMinutes =
+        classEnd[0] * 60 + classEnd[1];
+
+      return (
+        requestedStart < classEndMinutes &&
+        requestedEnd > classStartMinutes
+      );
+    });
 
   if (studentScheduleConflict) {
     return {
@@ -253,7 +354,8 @@ export async function getEligibleMentorsForStudent(
         supportNeeds: student.supportNeeds,
       },
       candidates: [],
-      reason: "Mahasiswa memiliki jadwal kuliah pada waktu tersebut",
+      reason:
+        "Mahasiswa memiliki jadwal kuliah pada waktu tersebut",
     };
   }
 
@@ -261,11 +363,12 @@ export async function getEligibleMentorsForStudent(
 
   const candidates = await Promise.all(
     mentors.map(async (mentor) => {
-      const availability = await getMentorAvailability(
-        mentor.id,
-        startAt,
-        endAt
-      );
+      const availability =
+        await getMentorAvailability(
+          mentor.id,
+          startAt,
+          endAt
+        );
 
       const skillMatch = calculateSkillMatch(
         student.supportNeeds,
@@ -283,9 +386,13 @@ export async function getEligibleMentorsForStudent(
   );
 
   const eligibleCandidates = candidates
-    .filter((candidate) => candidate.available)
+    .filter(
+      (candidate) => candidate.available
+    )
     .sort(
-      (a, b) => b.skillMatchScore - a.skillMatchScore
+      (a, b) =>
+        b.skillMatchScore -
+        a.skillMatchScore
     );
 
   return {
@@ -391,6 +498,7 @@ export async function getAssignmentsForMonitoring() {
           },
         },
       },
+
       mentor: {
         include: {
           user: {
@@ -402,8 +510,55 @@ export async function getAssignmentsForMonitoring() {
           },
         },
       },
+
       attendance: true,
-      permissions: true,
+
+      // Relasi sesuai schema Prisma
+      permission: true,
+    },
+
+    orderBy: {
+      startAt: "desc",
+    },
+  });
+}
+
+
+  // ==========================================
+  // DAFTAR PENUGASAN MILIK PENDAMPING
+  // ==========================================
+
+export async function getAssignmentsForMentor(userId: number) {
+  const mentor = await prisma.mentor.findUnique({
+    where: { userId },
+    select: {
+      id: true,
+    },
+  });
+
+  if (!mentor) {
+    throw new Error("Data pendamping tidak ditemukan");
+  }
+
+  return prisma.assignment.findMany({
+    where: {
+      mentorId: mentor.id,
+    },
+    include: {
+      student: {
+        select: {
+          id: true,
+          studentCode: true,
+          department: true,
+          user: {
+            select: {
+              id: true,
+              fullName: true,
+              photoUrl: true,
+            },
+          },
+        },
+      },
     },
     orderBy: {
       startAt: "desc",
@@ -411,51 +566,126 @@ export async function getAssignmentsForMonitoring() {
   });
 }
 
-// Mentor menerima penugasan miliknya sendiri
-export async function acceptAssignment(
+// ==========================================
+// DETAIL PENUGASAN MILIK PENDAMPING
+// ==========================================
+
+export async function getAssignmentDetailForMentor(
   assignmentId: number,
   userId: number
 ) {
   const mentor = await prisma.mentor.findUnique({
     where: { userId },
+    select: {
+      id: true,
+    },
   });
 
   if (!mentor) {
     throw new Error("Data pendamping tidak ditemukan");
   }
 
-  const assignment = await prisma.assignment.findFirst({
+  return prisma.assignment.findFirst({
     where: {
       id: assignmentId,
       mentorId: mentor.id,
     },
+    include: {
+      student: {
+        select: {
+          id: true,
+          studentCode: true,
+          department: true,
+          disabilityType: true,
+          supportNeeds: true,
+          user: {
+            select: {
+              id: true,
+              fullName: true,
+              phoneNumber: true,
+              photoUrl: true,
+            },
+          },
+        },
+      },
+      attendance: true,
+      permission: {
+        orderBy: {
+          createdAt: "desc",
+        },
+      },
+    },
+  });
+}
+
+// ==========================================
+// PENDAMPING MENERIMA PENUGASAN
+// ==========================================
+
+
+export async function acceptAssignment(
+  assignmentId: number,
+  userId: number
+) {
+  // Mengambil data mentor berdasarkan user login
+  const mentor = await prisma.mentor.findUnique({
+    where: {
+      userId,
+    },
   });
 
+  if (!mentor) {
+    throw new Error(
+      "Data pendamping tidak ditemukan"
+    );
+  }
+
+  // Pastikan penugasan milik mentor tersebut
+  const assignment =
+    await prisma.assignment.findFirst({
+      where: {
+        id: assignmentId,
+        mentorId: mentor.id,
+      },
+    });
+
   if (!assignment) {
-    throw new Error("Penugasan tidak ditemukan atau bukan milik Anda");
+    throw new Error(
+      "Penugasan tidak ditemukan atau bukan milik Anda"
+    );
   }
 
   if (assignment.status !== "PENDING") {
-    throw new Error("Penugasan tidak dapat diterima karena sudah diproses");
+    throw new Error(
+      "Penugasan tidak dapat diterima karena sudah diproses"
+    );
   }
 
-  const result = await prisma.assignment.updateMany({
-    where: {
-      id: assignmentId,
-      mentorId: mentor.id,
-      status: "PENDING",
-    },
-    data: {
-      status: "ACCEPTED",
-      mentorAcceptedAt: new Date(),
-    },
-  });
+  // Mengubah status penugasan menjadi ACCEPTED
+  const result =
+    await prisma.assignment.updateMany({
+      where: {
+        id: assignmentId,
+        mentorId: mentor.id,
+        status: "PENDING",
+      },
+      data: {
+        status: "ACCEPTED",
+        mentorAcceptedAt: new Date(),
+        updatedAt: new Date(),
+      },
+    });
 
   if (result.count === 0) {
-    throw new Error("Penugasan sudah diproses oleh permintaan lain");
+    throw new Error(
+      "Penugasan sudah diproses oleh permintaan lain"
+    );
   }
 
+  // Mengembalikan data terbaru
   return prisma.assignment.findUnique({
-    where: { id: assignmentId },
+    where: {
+      id: assignmentId,
+    },
   });
 }

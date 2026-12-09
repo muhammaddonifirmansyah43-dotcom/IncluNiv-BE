@@ -51,14 +51,15 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  User: 'User',
-  Student: 'Student',
-  Mentor: 'Mentor',
-  ClassSchedule: 'ClassSchedule',
-  Assignment: 'Assignment',
-  Permission: 'Permission',
-  Attendance: 'Attendance',
-  Notification: 'Notification'
+  assignment: 'assignment',
+  attendance: 'attendance',
+  classschedule: 'classschedule',
+  mentor: 'mentor',
+  notification: 'notification',
+  permission: 'permission',
+  student: 'student',
+  user: 'user',
+  PasswordResetToken: 'PasswordResetToken'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -77,58 +78,6 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const UserScalarFieldEnum = {
-  id: 'id',
-  fullName: 'fullName',
-  email: 'email',
-  phoneNumber: 'phoneNumber',
-  passwordHash: 'passwordHash',
-  role: 'role',
-  photoUrl: 'photoUrl',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
-
-
-export const StudentScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  studentCode: 'studentCode',
-  department: 'department',
-  disabilityType: 'disabilityType',
-  supportNeeds: 'supportNeeds'
-} as const
-
-export type StudentScalarFieldEnum = (typeof StudentScalarFieldEnum)[keyof typeof StudentScalarFieldEnum]
-
-
-export const MentorScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  studentCode: 'studentCode',
-  department: 'department',
-  skills: 'skills'
-} as const
-
-export type MentorScalarFieldEnum = (typeof MentorScalarFieldEnum)[keyof typeof MentorScalarFieldEnum]
-
-
-export const ClassScheduleScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  courseName: 'courseName',
-  dayOfWeek: 'dayOfWeek',
-  startTime: 'startTime',
-  endTime: 'endTime',
-  location: 'location',
-  createdAt: 'createdAt'
-} as const
-
-export type ClassScheduleScalarFieldEnum = (typeof ClassScheduleScalarFieldEnum)[keyof typeof ClassScheduleScalarFieldEnum]
-
-
 export const AssignmentScalarFieldEnum = {
   id: 'id',
   studentId: 'studentId',
@@ -145,6 +94,55 @@ export const AssignmentScalarFieldEnum = {
 export type AssignmentScalarFieldEnum = (typeof AssignmentScalarFieldEnum)[keyof typeof AssignmentScalarFieldEnum]
 
 
+export const AttendanceScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  confirmedAt: 'confirmedAt',
+  notes: 'notes'
+} as const
+
+export type AttendanceScalarFieldEnum = (typeof AttendanceScalarFieldEnum)[keyof typeof AttendanceScalarFieldEnum]
+
+
+export const ClassscheduleScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  courseName: 'courseName',
+  dayOfWeek: 'dayOfWeek',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  location: 'location',
+  createdAt: 'createdAt'
+} as const
+
+export type ClassscheduleScalarFieldEnum = (typeof ClassscheduleScalarFieldEnum)[keyof typeof ClassscheduleScalarFieldEnum]
+
+
+export const MentorScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  studentCode: 'studentCode',
+  department: 'department',
+  skills: 'skills'
+} as const
+
+export type MentorScalarFieldEnum = (typeof MentorScalarFieldEnum)[keyof typeof MentorScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  body: 'body',
+  type: 'type',
+  referenceId: 'referenceId',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
 export const PermissionScalarFieldEnum = {
   id: 'id',
   mentorId: 'mentorId',
@@ -159,26 +157,43 @@ export const PermissionScalarFieldEnum = {
 export type PermissionScalarFieldEnum = (typeof PermissionScalarFieldEnum)[keyof typeof PermissionScalarFieldEnum]
 
 
-export const AttendanceScalarFieldEnum = {
-  id: 'id',
-  assignmentId: 'assignmentId',
-  confirmedAt: 'confirmedAt',
-  notes: 'notes'
-} as const
-
-export type AttendanceScalarFieldEnum = (typeof AttendanceScalarFieldEnum)[keyof typeof AttendanceScalarFieldEnum]
-
-
-export const NotificationScalarFieldEnum = {
+export const StudentScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  title: 'title',
-  body: 'body',
-  readAt: 'readAt',
+  studentCode: 'studentCode',
+  department: 'department',
+  supportNeeds: 'supportNeeds',
+  disabilityType: 'disabilityType'
+} as const
+
+export type StudentScalarFieldEnum = (typeof StudentScalarFieldEnum)[keyof typeof StudentScalarFieldEnum]
+
+
+export const UserScalarFieldEnum = {
+  id: 'id',
+  fullName: 'fullName',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  role: 'role',
+  photoUrl: 'photoUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  phoneNumber: 'phoneNumber'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const PasswordResetTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
   createdAt: 'createdAt'
 } as const
 
-export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -197,71 +212,79 @@ export const NullsOrder = {
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
-export const UserOrderByRelevanceFieldEnum = {
-  fullName: 'fullName',
-  email: 'email',
-  phoneNumber: 'phoneNumber',
-  passwordHash: 'passwordHash',
-  photoUrl: 'photoUrl'
+export const assignmentOrderByRelevanceFieldEnum = {
+  location: 'location'
 } as const
 
-export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
+export type assignmentOrderByRelevanceFieldEnum = (typeof assignmentOrderByRelevanceFieldEnum)[keyof typeof assignmentOrderByRelevanceFieldEnum]
 
 
-export const StudentOrderByRelevanceFieldEnum = {
-  studentCode: 'studentCode',
-  department: 'department',
-  disabilityType: 'disabilityType',
-  supportNeeds: 'supportNeeds'
+export const attendanceOrderByRelevanceFieldEnum = {
+  notes: 'notes'
 } as const
 
-export type StudentOrderByRelevanceFieldEnum = (typeof StudentOrderByRelevanceFieldEnum)[keyof typeof StudentOrderByRelevanceFieldEnum]
+export type attendanceOrderByRelevanceFieldEnum = (typeof attendanceOrderByRelevanceFieldEnum)[keyof typeof attendanceOrderByRelevanceFieldEnum]
 
 
-export const MentorOrderByRelevanceFieldEnum = {
-  studentCode: 'studentCode',
-  department: 'department',
-  skills: 'skills'
-} as const
-
-export type MentorOrderByRelevanceFieldEnum = (typeof MentorOrderByRelevanceFieldEnum)[keyof typeof MentorOrderByRelevanceFieldEnum]
-
-
-export const ClassScheduleOrderByRelevanceFieldEnum = {
+export const classscheduleOrderByRelevanceFieldEnum = {
   courseName: 'courseName',
   startTime: 'startTime',
   endTime: 'endTime',
   location: 'location'
 } as const
 
-export type ClassScheduleOrderByRelevanceFieldEnum = (typeof ClassScheduleOrderByRelevanceFieldEnum)[keyof typeof ClassScheduleOrderByRelevanceFieldEnum]
+export type classscheduleOrderByRelevanceFieldEnum = (typeof classscheduleOrderByRelevanceFieldEnum)[keyof typeof classscheduleOrderByRelevanceFieldEnum]
 
 
-export const AssignmentOrderByRelevanceFieldEnum = {
-  location: 'location'
+export const mentorOrderByRelevanceFieldEnum = {
+  studentCode: 'studentCode',
+  department: 'department',
+  skills: 'skills'
 } as const
 
-export type AssignmentOrderByRelevanceFieldEnum = (typeof AssignmentOrderByRelevanceFieldEnum)[keyof typeof AssignmentOrderByRelevanceFieldEnum]
+export type mentorOrderByRelevanceFieldEnum = (typeof mentorOrderByRelevanceFieldEnum)[keyof typeof mentorOrderByRelevanceFieldEnum]
 
 
-export const PermissionOrderByRelevanceFieldEnum = {
+export const notificationOrderByRelevanceFieldEnum = {
+  title: 'title',
+  body: 'body',
+  type: 'type'
+} as const
+
+export type notificationOrderByRelevanceFieldEnum = (typeof notificationOrderByRelevanceFieldEnum)[keyof typeof notificationOrderByRelevanceFieldEnum]
+
+
+export const permissionOrderByRelevanceFieldEnum = {
   reason: 'reason'
 } as const
 
-export type PermissionOrderByRelevanceFieldEnum = (typeof PermissionOrderByRelevanceFieldEnum)[keyof typeof PermissionOrderByRelevanceFieldEnum]
+export type permissionOrderByRelevanceFieldEnum = (typeof permissionOrderByRelevanceFieldEnum)[keyof typeof permissionOrderByRelevanceFieldEnum]
 
 
-export const AttendanceOrderByRelevanceFieldEnum = {
-  notes: 'notes'
+export const studentOrderByRelevanceFieldEnum = {
+  studentCode: 'studentCode',
+  department: 'department',
+  supportNeeds: 'supportNeeds',
+  disabilityType: 'disabilityType'
 } as const
 
-export type AttendanceOrderByRelevanceFieldEnum = (typeof AttendanceOrderByRelevanceFieldEnum)[keyof typeof AttendanceOrderByRelevanceFieldEnum]
+export type studentOrderByRelevanceFieldEnum = (typeof studentOrderByRelevanceFieldEnum)[keyof typeof studentOrderByRelevanceFieldEnum]
 
 
-export const NotificationOrderByRelevanceFieldEnum = {
-  title: 'title',
-  body: 'body'
+export const userOrderByRelevanceFieldEnum = {
+  fullName: 'fullName',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  photoUrl: 'photoUrl',
+  phoneNumber: 'phoneNumber'
 } as const
 
-export type NotificationOrderByRelevanceFieldEnum = (typeof NotificationOrderByRelevanceFieldEnum)[keyof typeof NotificationOrderByRelevanceFieldEnum]
+export type userOrderByRelevanceFieldEnum = (typeof userOrderByRelevanceFieldEnum)[keyof typeof userOrderByRelevanceFieldEnum]
+
+
+export const PasswordResetTokenOrderByRelevanceFieldEnum = {
+  tokenHash: 'tokenHash'
+} as const
+
+export type PasswordResetTokenOrderByRelevanceFieldEnum = (typeof PasswordResetTokenOrderByRelevanceFieldEnum)[keyof typeof PasswordResetTokenOrderByRelevanceFieldEnum]
 

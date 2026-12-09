@@ -4,7 +4,7 @@
 // biome-ignore-all lint: generated file
 // @ts-nocheck 
 /*
- * This file exports the `Mentor` model and its related types.
+ * This file exports the `mentor` model and its related types.
  *
  * 🟢 You can import this file directly.
  */
@@ -13,10 +13,10 @@ import type * as $Enums from "../enums.js"
 import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
- * Model Mentor
+ * Model mentor
  * 
  */
-export type MentorModel = runtime.Types.Result.DefaultSelection<Prisma.$MentorPayload>
+export type mentorModel = runtime.Types.Result.DefaultSelection<Prisma.$mentorPayload>
 
 export type AggregateMentor = {
   _count: MentorCountAggregateOutputType | null
@@ -99,37 +99,37 @@ export type MentorCountAggregateInputType = {
 
 export type MentorAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Filter which Mentor to aggregate.
+   * Filter which mentor to aggregate.
    */
-  where?: Prisma.MentorWhereInput
+  where?: Prisma.mentorWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
    * 
-   * Determine the order of Mentors to fetch.
+   * Determine the order of mentors to fetch.
    */
-  orderBy?: Prisma.MentorOrderByWithRelationInput | Prisma.MentorOrderByWithRelationInput[]
+  orderBy?: Prisma.mentorOrderByWithRelationInput | Prisma.mentorOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
    * 
    * Sets the start position
    */
-  cursor?: Prisma.MentorWhereUniqueInput
+  cursor?: Prisma.mentorWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Mentors from the position of the cursor.
+   * Take `±n` mentors from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Skip the first `n` Mentors.
+   * Skip the first `n` mentors.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Count returned Mentors
+   * Count returned mentors
   **/
   _count?: true | MentorCountAggregateInputType
   /**
@@ -169,11 +169,11 @@ export type GetMentorAggregateType<T extends MentorAggregateArgs> = {
 
 
 
-export type MentorGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.MentorWhereInput
-  orderBy?: Prisma.MentorOrderByWithAggregationInput | Prisma.MentorOrderByWithAggregationInput[]
+export type mentorGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.mentorWhereInput
+  orderBy?: Prisma.mentorOrderByWithAggregationInput | Prisma.mentorOrderByWithAggregationInput[]
   by: Prisma.MentorScalarFieldEnum[] | Prisma.MentorScalarFieldEnum
-  having?: Prisma.MentorScalarWhereWithAggregatesInput
+  having?: Prisma.mentorScalarWhereWithAggregatesInput
   take?: number
   skip?: number
   _count?: MentorCountAggregateInputType | true
@@ -211,109 +211,109 @@ export type GetMentorGroupByPayload<T extends MentorGroupByArgs> = Prisma.Prisma
 
 
 
-export type MentorWhereInput = {
-  AND?: Prisma.MentorWhereInput | Prisma.MentorWhereInput[]
-  OR?: Prisma.MentorWhereInput[]
-  NOT?: Prisma.MentorWhereInput | Prisma.MentorWhereInput[]
-  id?: Prisma.IntFilter<"Mentor"> | number
-  userId?: Prisma.IntFilter<"Mentor"> | number
-  studentCode?: Prisma.StringNullableFilter<"Mentor"> | string | null
-  department?: Prisma.StringNullableFilter<"Mentor"> | string | null
-  skills?: Prisma.StringNullableFilter<"Mentor"> | string | null
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  assignments?: Prisma.AssignmentListRelationFilter
-  permissions?: Prisma.PermissionListRelationFilter
+export type mentorWhereInput = {
+  AND?: Prisma.mentorWhereInput | Prisma.mentorWhereInput[]
+  OR?: Prisma.mentorWhereInput[]
+  NOT?: Prisma.mentorWhereInput | Prisma.mentorWhereInput[]
+  id?: Prisma.IntFilter<"mentor"> | number
+  userId?: Prisma.IntFilter<"mentor"> | number
+  studentCode?: Prisma.StringNullableFilter<"mentor"> | string | null
+  department?: Prisma.StringNullableFilter<"mentor"> | string | null
+  skills?: Prisma.StringNullableFilter<"mentor"> | string | null
+  assignment?: Prisma.AssignmentListRelationFilter
+  permission?: Prisma.PermissionListRelationFilter
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }
 
-export type MentorOrderByWithRelationInput = {
+export type mentorOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   studentCode?: Prisma.SortOrderInput | Prisma.SortOrder
   department?: Prisma.SortOrderInput | Prisma.SortOrder
   skills?: Prisma.SortOrderInput | Prisma.SortOrder
-  user?: Prisma.UserOrderByWithRelationInput
-  assignments?: Prisma.AssignmentOrderByRelationAggregateInput
-  permissions?: Prisma.PermissionOrderByRelationAggregateInput
-  _relevance?: Prisma.MentorOrderByRelevanceInput
+  assignment?: Prisma.assignmentOrderByRelationAggregateInput
+  permission?: Prisma.permissionOrderByRelationAggregateInput
+  user?: Prisma.userOrderByWithRelationInput
+  _relevance?: Prisma.mentorOrderByRelevanceInput
 }
 
-export type MentorWhereUniqueInput = Prisma.AtLeast<{
+export type mentorWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   userId?: number
   studentCode?: string
-  AND?: Prisma.MentorWhereInput | Prisma.MentorWhereInput[]
-  OR?: Prisma.MentorWhereInput[]
-  NOT?: Prisma.MentorWhereInput | Prisma.MentorWhereInput[]
-  department?: Prisma.StringNullableFilter<"Mentor"> | string | null
-  skills?: Prisma.StringNullableFilter<"Mentor"> | string | null
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  assignments?: Prisma.AssignmentListRelationFilter
-  permissions?: Prisma.PermissionListRelationFilter
+  AND?: Prisma.mentorWhereInput | Prisma.mentorWhereInput[]
+  OR?: Prisma.mentorWhereInput[]
+  NOT?: Prisma.mentorWhereInput | Prisma.mentorWhereInput[]
+  department?: Prisma.StringNullableFilter<"mentor"> | string | null
+  skills?: Prisma.StringNullableFilter<"mentor"> | string | null
+  assignment?: Prisma.AssignmentListRelationFilter
+  permission?: Prisma.PermissionListRelationFilter
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }, "id" | "userId" | "studentCode">
 
-export type MentorOrderByWithAggregationInput = {
+export type mentorOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   studentCode?: Prisma.SortOrderInput | Prisma.SortOrder
   department?: Prisma.SortOrderInput | Prisma.SortOrder
   skills?: Prisma.SortOrderInput | Prisma.SortOrder
-  _count?: Prisma.MentorCountOrderByAggregateInput
-  _avg?: Prisma.MentorAvgOrderByAggregateInput
-  _max?: Prisma.MentorMaxOrderByAggregateInput
-  _min?: Prisma.MentorMinOrderByAggregateInput
-  _sum?: Prisma.MentorSumOrderByAggregateInput
+  _count?: Prisma.mentorCountOrderByAggregateInput
+  _avg?: Prisma.mentorAvgOrderByAggregateInput
+  _max?: Prisma.mentorMaxOrderByAggregateInput
+  _min?: Prisma.mentorMinOrderByAggregateInput
+  _sum?: Prisma.mentorSumOrderByAggregateInput
 }
 
-export type MentorScalarWhereWithAggregatesInput = {
-  AND?: Prisma.MentorScalarWhereWithAggregatesInput | Prisma.MentorScalarWhereWithAggregatesInput[]
-  OR?: Prisma.MentorScalarWhereWithAggregatesInput[]
-  NOT?: Prisma.MentorScalarWhereWithAggregatesInput | Prisma.MentorScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Mentor"> | number
-  userId?: Prisma.IntWithAggregatesFilter<"Mentor"> | number
-  studentCode?: Prisma.StringNullableWithAggregatesFilter<"Mentor"> | string | null
-  department?: Prisma.StringNullableWithAggregatesFilter<"Mentor"> | string | null
-  skills?: Prisma.StringNullableWithAggregatesFilter<"Mentor"> | string | null
+export type mentorScalarWhereWithAggregatesInput = {
+  AND?: Prisma.mentorScalarWhereWithAggregatesInput | Prisma.mentorScalarWhereWithAggregatesInput[]
+  OR?: Prisma.mentorScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.mentorScalarWhereWithAggregatesInput | Prisma.mentorScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter<"mentor"> | number
+  userId?: Prisma.IntWithAggregatesFilter<"mentor"> | number
+  studentCode?: Prisma.StringNullableWithAggregatesFilter<"mentor"> | string | null
+  department?: Prisma.StringNullableWithAggregatesFilter<"mentor"> | string | null
+  skills?: Prisma.StringNullableWithAggregatesFilter<"mentor"> | string | null
 }
 
-export type MentorCreateInput = {
+export type mentorCreateInput = {
   studentCode?: string | null
   department?: string | null
   skills?: string | null
-  user: Prisma.UserCreateNestedOneWithoutMentorInput
-  assignments?: Prisma.AssignmentCreateNestedManyWithoutMentorInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutMentorInput
+  assignment?: Prisma.assignmentCreateNestedManyWithoutMentorInput
+  permission?: Prisma.permissionCreateNestedManyWithoutMentorInput
+  user: Prisma.userCreateNestedOneWithoutMentorInput
 }
 
-export type MentorUncheckedCreateInput = {
+export type mentorUncheckedCreateInput = {
   id?: number
   userId: number
   studentCode?: string | null
   department?: string | null
   skills?: string | null
-  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutMentorInput
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutMentorInput
+  assignment?: Prisma.assignmentUncheckedCreateNestedManyWithoutMentorInput
+  permission?: Prisma.permissionUncheckedCreateNestedManyWithoutMentorInput
 }
 
-export type MentorUpdateInput = {
+export type mentorUpdateInput = {
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  user?: Prisma.UserUpdateOneRequiredWithoutMentorNestedInput
-  assignments?: Prisma.AssignmentUpdateManyWithoutMentorNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutMentorNestedInput
+  assignment?: Prisma.assignmentUpdateManyWithoutMentorNestedInput
+  permission?: Prisma.permissionUpdateManyWithoutMentorNestedInput
+  user?: Prisma.userUpdateOneRequiredWithoutMentorNestedInput
 }
 
-export type MentorUncheckedUpdateInput = {
+export type mentorUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutMentorNestedInput
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutMentorNestedInput
+  assignment?: Prisma.assignmentUncheckedUpdateManyWithoutMentorNestedInput
+  permission?: Prisma.permissionUncheckedUpdateManyWithoutMentorNestedInput
 }
 
-export type MentorCreateManyInput = {
+export type mentorCreateManyInput = {
   id?: number
   userId: number
   studentCode?: string | null
@@ -321,13 +321,13 @@ export type MentorCreateManyInput = {
   skills?: string | null
 }
 
-export type MentorUpdateManyMutationInput = {
+export type mentorUpdateManyMutationInput = {
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
-export type MentorUncheckedUpdateManyInput = {
+export type mentorUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -335,18 +335,18 @@ export type MentorUncheckedUpdateManyInput = {
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
-export type MentorNullableScalarRelationFilter = {
-  is?: Prisma.MentorWhereInput | null
-  isNot?: Prisma.MentorWhereInput | null
+export type MentorScalarRelationFilter = {
+  is?: Prisma.mentorWhereInput
+  isNot?: Prisma.mentorWhereInput
 }
 
-export type MentorOrderByRelevanceInput = {
-  fields: Prisma.MentorOrderByRelevanceFieldEnum | Prisma.MentorOrderByRelevanceFieldEnum[]
+export type mentorOrderByRelevanceInput = {
+  fields: Prisma.mentorOrderByRelevanceFieldEnum | Prisma.mentorOrderByRelevanceFieldEnum[]
   sort: Prisma.SortOrder
   search: string
 }
 
-export type MentorCountOrderByAggregateInput = {
+export type mentorCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   studentCode?: Prisma.SortOrder
@@ -354,20 +354,12 @@ export type MentorCountOrderByAggregateInput = {
   skills?: Prisma.SortOrder
 }
 
-export type MentorAvgOrderByAggregateInput = {
+export type mentorAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
 }
 
-export type MentorMaxOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  studentCode?: Prisma.SortOrder
-  department?: Prisma.SortOrder
-  skills?: Prisma.SortOrder
-}
-
-export type MentorMinOrderByAggregateInput = {
+export type mentorMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   studentCode?: Prisma.SortOrder
@@ -375,224 +367,232 @@ export type MentorMinOrderByAggregateInput = {
   skills?: Prisma.SortOrder
 }
 
-export type MentorSumOrderByAggregateInput = {
+export type mentorMinOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  studentCode?: Prisma.SortOrder
+  department?: Prisma.SortOrder
+  skills?: Prisma.SortOrder
+}
+
+export type mentorSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
 }
 
-export type MentorScalarRelationFilter = {
-  is?: Prisma.MentorWhereInput
-  isNot?: Prisma.MentorWhereInput
+export type MentorNullableScalarRelationFilter = {
+  is?: Prisma.mentorWhereInput | null
+  isNot?: Prisma.mentorWhereInput | null
 }
 
-export type MentorCreateNestedOneWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.MentorCreateWithoutUserInput, Prisma.MentorUncheckedCreateWithoutUserInput>
-  connectOrCreate?: Prisma.MentorCreateOrConnectWithoutUserInput
-  connect?: Prisma.MentorWhereUniqueInput
+export type mentorCreateNestedOneWithoutAssignmentInput = {
+  create?: Prisma.XOR<Prisma.mentorCreateWithoutAssignmentInput, Prisma.mentorUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.mentorCreateOrConnectWithoutAssignmentInput
+  connect?: Prisma.mentorWhereUniqueInput
 }
 
-export type MentorUncheckedCreateNestedOneWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.MentorCreateWithoutUserInput, Prisma.MentorUncheckedCreateWithoutUserInput>
-  connectOrCreate?: Prisma.MentorCreateOrConnectWithoutUserInput
-  connect?: Prisma.MentorWhereUniqueInput
+export type mentorUpdateOneRequiredWithoutAssignmentNestedInput = {
+  create?: Prisma.XOR<Prisma.mentorCreateWithoutAssignmentInput, Prisma.mentorUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.mentorCreateOrConnectWithoutAssignmentInput
+  upsert?: Prisma.mentorUpsertWithoutAssignmentInput
+  connect?: Prisma.mentorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.mentorUpdateToOneWithWhereWithoutAssignmentInput, Prisma.mentorUpdateWithoutAssignmentInput>, Prisma.mentorUncheckedUpdateWithoutAssignmentInput>
 }
 
-export type MentorUpdateOneWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.MentorCreateWithoutUserInput, Prisma.MentorUncheckedCreateWithoutUserInput>
-  connectOrCreate?: Prisma.MentorCreateOrConnectWithoutUserInput
-  upsert?: Prisma.MentorUpsertWithoutUserInput
-  disconnect?: Prisma.MentorWhereInput | boolean
-  delete?: Prisma.MentorWhereInput | boolean
-  connect?: Prisma.MentorWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MentorUpdateToOneWithWhereWithoutUserInput, Prisma.MentorUpdateWithoutUserInput>, Prisma.MentorUncheckedUpdateWithoutUserInput>
+export type mentorCreateNestedOneWithoutPermissionInput = {
+  create?: Prisma.XOR<Prisma.mentorCreateWithoutPermissionInput, Prisma.mentorUncheckedCreateWithoutPermissionInput>
+  connectOrCreate?: Prisma.mentorCreateOrConnectWithoutPermissionInput
+  connect?: Prisma.mentorWhereUniqueInput
 }
 
-export type MentorUncheckedUpdateOneWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.MentorCreateWithoutUserInput, Prisma.MentorUncheckedCreateWithoutUserInput>
-  connectOrCreate?: Prisma.MentorCreateOrConnectWithoutUserInput
-  upsert?: Prisma.MentorUpsertWithoutUserInput
-  disconnect?: Prisma.MentorWhereInput | boolean
-  delete?: Prisma.MentorWhereInput | boolean
-  connect?: Prisma.MentorWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MentorUpdateToOneWithWhereWithoutUserInput, Prisma.MentorUpdateWithoutUserInput>, Prisma.MentorUncheckedUpdateWithoutUserInput>
+export type mentorUpdateOneRequiredWithoutPermissionNestedInput = {
+  create?: Prisma.XOR<Prisma.mentorCreateWithoutPermissionInput, Prisma.mentorUncheckedCreateWithoutPermissionInput>
+  connectOrCreate?: Prisma.mentorCreateOrConnectWithoutPermissionInput
+  upsert?: Prisma.mentorUpsertWithoutPermissionInput
+  connect?: Prisma.mentorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.mentorUpdateToOneWithWhereWithoutPermissionInput, Prisma.mentorUpdateWithoutPermissionInput>, Prisma.mentorUncheckedUpdateWithoutPermissionInput>
 }
 
-export type MentorCreateNestedOneWithoutAssignmentsInput = {
-  create?: Prisma.XOR<Prisma.MentorCreateWithoutAssignmentsInput, Prisma.MentorUncheckedCreateWithoutAssignmentsInput>
-  connectOrCreate?: Prisma.MentorCreateOrConnectWithoutAssignmentsInput
-  connect?: Prisma.MentorWhereUniqueInput
+export type mentorCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.mentorCreateWithoutUserInput, Prisma.mentorUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.mentorCreateOrConnectWithoutUserInput
+  connect?: Prisma.mentorWhereUniqueInput
 }
 
-export type MentorUpdateOneRequiredWithoutAssignmentsNestedInput = {
-  create?: Prisma.XOR<Prisma.MentorCreateWithoutAssignmentsInput, Prisma.MentorUncheckedCreateWithoutAssignmentsInput>
-  connectOrCreate?: Prisma.MentorCreateOrConnectWithoutAssignmentsInput
-  upsert?: Prisma.MentorUpsertWithoutAssignmentsInput
-  connect?: Prisma.MentorWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MentorUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.MentorUpdateWithoutAssignmentsInput>, Prisma.MentorUncheckedUpdateWithoutAssignmentsInput>
+export type mentorUncheckedCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.mentorCreateWithoutUserInput, Prisma.mentorUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.mentorCreateOrConnectWithoutUserInput
+  connect?: Prisma.mentorWhereUniqueInput
 }
 
-export type MentorCreateNestedOneWithoutPermissionsInput = {
-  create?: Prisma.XOR<Prisma.MentorCreateWithoutPermissionsInput, Prisma.MentorUncheckedCreateWithoutPermissionsInput>
-  connectOrCreate?: Prisma.MentorCreateOrConnectWithoutPermissionsInput
-  connect?: Prisma.MentorWhereUniqueInput
+export type mentorUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.mentorCreateWithoutUserInput, Prisma.mentorUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.mentorCreateOrConnectWithoutUserInput
+  upsert?: Prisma.mentorUpsertWithoutUserInput
+  disconnect?: Prisma.mentorWhereInput | boolean
+  delete?: Prisma.mentorWhereInput | boolean
+  connect?: Prisma.mentorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.mentorUpdateToOneWithWhereWithoutUserInput, Prisma.mentorUpdateWithoutUserInput>, Prisma.mentorUncheckedUpdateWithoutUserInput>
 }
 
-export type MentorUpdateOneRequiredWithoutPermissionsNestedInput = {
-  create?: Prisma.XOR<Prisma.MentorCreateWithoutPermissionsInput, Prisma.MentorUncheckedCreateWithoutPermissionsInput>
-  connectOrCreate?: Prisma.MentorCreateOrConnectWithoutPermissionsInput
-  upsert?: Prisma.MentorUpsertWithoutPermissionsInput
-  connect?: Prisma.MentorWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.MentorUpdateToOneWithWhereWithoutPermissionsInput, Prisma.MentorUpdateWithoutPermissionsInput>, Prisma.MentorUncheckedUpdateWithoutPermissionsInput>
+export type mentorUncheckedUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.mentorCreateWithoutUserInput, Prisma.mentorUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.mentorCreateOrConnectWithoutUserInput
+  upsert?: Prisma.mentorUpsertWithoutUserInput
+  disconnect?: Prisma.mentorWhereInput | boolean
+  delete?: Prisma.mentorWhereInput | boolean
+  connect?: Prisma.mentorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.mentorUpdateToOneWithWhereWithoutUserInput, Prisma.mentorUpdateWithoutUserInput>, Prisma.mentorUncheckedUpdateWithoutUserInput>
 }
 
-export type MentorCreateWithoutUserInput = {
+export type mentorCreateWithoutAssignmentInput = {
   studentCode?: string | null
   department?: string | null
   skills?: string | null
-  assignments?: Prisma.AssignmentCreateNestedManyWithoutMentorInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutMentorInput
+  permission?: Prisma.permissionCreateNestedManyWithoutMentorInput
+  user: Prisma.userCreateNestedOneWithoutMentorInput
 }
 
-export type MentorUncheckedCreateWithoutUserInput = {
-  id?: number
-  studentCode?: string | null
-  department?: string | null
-  skills?: string | null
-  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutMentorInput
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutMentorInput
-}
-
-export type MentorCreateOrConnectWithoutUserInput = {
-  where: Prisma.MentorWhereUniqueInput
-  create: Prisma.XOR<Prisma.MentorCreateWithoutUserInput, Prisma.MentorUncheckedCreateWithoutUserInput>
-}
-
-export type MentorUpsertWithoutUserInput = {
-  update: Prisma.XOR<Prisma.MentorUpdateWithoutUserInput, Prisma.MentorUncheckedUpdateWithoutUserInput>
-  create: Prisma.XOR<Prisma.MentorCreateWithoutUserInput, Prisma.MentorUncheckedCreateWithoutUserInput>
-  where?: Prisma.MentorWhereInput
-}
-
-export type MentorUpdateToOneWithWhereWithoutUserInput = {
-  where?: Prisma.MentorWhereInput
-  data: Prisma.XOR<Prisma.MentorUpdateWithoutUserInput, Prisma.MentorUncheckedUpdateWithoutUserInput>
-}
-
-export type MentorUpdateWithoutUserInput = {
-  studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignments?: Prisma.AssignmentUpdateManyWithoutMentorNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutMentorNestedInput
-}
-
-export type MentorUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutMentorNestedInput
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutMentorNestedInput
-}
-
-export type MentorCreateWithoutAssignmentsInput = {
-  studentCode?: string | null
-  department?: string | null
-  skills?: string | null
-  user: Prisma.UserCreateNestedOneWithoutMentorInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutMentorInput
-}
-
-export type MentorUncheckedCreateWithoutAssignmentsInput = {
+export type mentorUncheckedCreateWithoutAssignmentInput = {
   id?: number
   userId: number
   studentCode?: string | null
   department?: string | null
   skills?: string | null
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutMentorInput
+  permission?: Prisma.permissionUncheckedCreateNestedManyWithoutMentorInput
 }
 
-export type MentorCreateOrConnectWithoutAssignmentsInput = {
-  where: Prisma.MentorWhereUniqueInput
-  create: Prisma.XOR<Prisma.MentorCreateWithoutAssignmentsInput, Prisma.MentorUncheckedCreateWithoutAssignmentsInput>
+export type mentorCreateOrConnectWithoutAssignmentInput = {
+  where: Prisma.mentorWhereUniqueInput
+  create: Prisma.XOR<Prisma.mentorCreateWithoutAssignmentInput, Prisma.mentorUncheckedCreateWithoutAssignmentInput>
 }
 
-export type MentorUpsertWithoutAssignmentsInput = {
-  update: Prisma.XOR<Prisma.MentorUpdateWithoutAssignmentsInput, Prisma.MentorUncheckedUpdateWithoutAssignmentsInput>
-  create: Prisma.XOR<Prisma.MentorCreateWithoutAssignmentsInput, Prisma.MentorUncheckedCreateWithoutAssignmentsInput>
-  where?: Prisma.MentorWhereInput
+export type mentorUpsertWithoutAssignmentInput = {
+  update: Prisma.XOR<Prisma.mentorUpdateWithoutAssignmentInput, Prisma.mentorUncheckedUpdateWithoutAssignmentInput>
+  create: Prisma.XOR<Prisma.mentorCreateWithoutAssignmentInput, Prisma.mentorUncheckedCreateWithoutAssignmentInput>
+  where?: Prisma.mentorWhereInput
 }
 
-export type MentorUpdateToOneWithWhereWithoutAssignmentsInput = {
-  where?: Prisma.MentorWhereInput
-  data: Prisma.XOR<Prisma.MentorUpdateWithoutAssignmentsInput, Prisma.MentorUncheckedUpdateWithoutAssignmentsInput>
+export type mentorUpdateToOneWithWhereWithoutAssignmentInput = {
+  where?: Prisma.mentorWhereInput
+  data: Prisma.XOR<Prisma.mentorUpdateWithoutAssignmentInput, Prisma.mentorUncheckedUpdateWithoutAssignmentInput>
 }
 
-export type MentorUpdateWithoutAssignmentsInput = {
+export type mentorUpdateWithoutAssignmentInput = {
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  user?: Prisma.UserUpdateOneRequiredWithoutMentorNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutMentorNestedInput
+  permission?: Prisma.permissionUpdateManyWithoutMentorNestedInput
+  user?: Prisma.userUpdateOneRequiredWithoutMentorNestedInput
 }
 
-export type MentorUncheckedUpdateWithoutAssignmentsInput = {
+export type mentorUncheckedUpdateWithoutAssignmentInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutMentorNestedInput
+  permission?: Prisma.permissionUncheckedUpdateManyWithoutMentorNestedInput
 }
 
-export type MentorCreateWithoutPermissionsInput = {
+export type mentorCreateWithoutPermissionInput = {
   studentCode?: string | null
   department?: string | null
   skills?: string | null
-  user: Prisma.UserCreateNestedOneWithoutMentorInput
-  assignments?: Prisma.AssignmentCreateNestedManyWithoutMentorInput
+  assignment?: Prisma.assignmentCreateNestedManyWithoutMentorInput
+  user: Prisma.userCreateNestedOneWithoutMentorInput
 }
 
-export type MentorUncheckedCreateWithoutPermissionsInput = {
+export type mentorUncheckedCreateWithoutPermissionInput = {
   id?: number
   userId: number
   studentCode?: string | null
   department?: string | null
   skills?: string | null
-  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutMentorInput
+  assignment?: Prisma.assignmentUncheckedCreateNestedManyWithoutMentorInput
 }
 
-export type MentorCreateOrConnectWithoutPermissionsInput = {
-  where: Prisma.MentorWhereUniqueInput
-  create: Prisma.XOR<Prisma.MentorCreateWithoutPermissionsInput, Prisma.MentorUncheckedCreateWithoutPermissionsInput>
+export type mentorCreateOrConnectWithoutPermissionInput = {
+  where: Prisma.mentorWhereUniqueInput
+  create: Prisma.XOR<Prisma.mentorCreateWithoutPermissionInput, Prisma.mentorUncheckedCreateWithoutPermissionInput>
 }
 
-export type MentorUpsertWithoutPermissionsInput = {
-  update: Prisma.XOR<Prisma.MentorUpdateWithoutPermissionsInput, Prisma.MentorUncheckedUpdateWithoutPermissionsInput>
-  create: Prisma.XOR<Prisma.MentorCreateWithoutPermissionsInput, Prisma.MentorUncheckedCreateWithoutPermissionsInput>
-  where?: Prisma.MentorWhereInput
+export type mentorUpsertWithoutPermissionInput = {
+  update: Prisma.XOR<Prisma.mentorUpdateWithoutPermissionInput, Prisma.mentorUncheckedUpdateWithoutPermissionInput>
+  create: Prisma.XOR<Prisma.mentorCreateWithoutPermissionInput, Prisma.mentorUncheckedCreateWithoutPermissionInput>
+  where?: Prisma.mentorWhereInput
 }
 
-export type MentorUpdateToOneWithWhereWithoutPermissionsInput = {
-  where?: Prisma.MentorWhereInput
-  data: Prisma.XOR<Prisma.MentorUpdateWithoutPermissionsInput, Prisma.MentorUncheckedUpdateWithoutPermissionsInput>
+export type mentorUpdateToOneWithWhereWithoutPermissionInput = {
+  where?: Prisma.mentorWhereInput
+  data: Prisma.XOR<Prisma.mentorUpdateWithoutPermissionInput, Prisma.mentorUncheckedUpdateWithoutPermissionInput>
 }
 
-export type MentorUpdateWithoutPermissionsInput = {
+export type mentorUpdateWithoutPermissionInput = {
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  user?: Prisma.UserUpdateOneRequiredWithoutMentorNestedInput
-  assignments?: Prisma.AssignmentUpdateManyWithoutMentorNestedInput
+  assignment?: Prisma.assignmentUpdateManyWithoutMentorNestedInput
+  user?: Prisma.userUpdateOneRequiredWithoutMentorNestedInput
 }
 
-export type MentorUncheckedUpdateWithoutPermissionsInput = {
+export type mentorUncheckedUpdateWithoutPermissionInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutMentorNestedInput
+  assignment?: Prisma.assignmentUncheckedUpdateManyWithoutMentorNestedInput
+}
+
+export type mentorCreateWithoutUserInput = {
+  studentCode?: string | null
+  department?: string | null
+  skills?: string | null
+  assignment?: Prisma.assignmentCreateNestedManyWithoutMentorInput
+  permission?: Prisma.permissionCreateNestedManyWithoutMentorInput
+}
+
+export type mentorUncheckedCreateWithoutUserInput = {
+  id?: number
+  studentCode?: string | null
+  department?: string | null
+  skills?: string | null
+  assignment?: Prisma.assignmentUncheckedCreateNestedManyWithoutMentorInput
+  permission?: Prisma.permissionUncheckedCreateNestedManyWithoutMentorInput
+}
+
+export type mentorCreateOrConnectWithoutUserInput = {
+  where: Prisma.mentorWhereUniqueInput
+  create: Prisma.XOR<Prisma.mentorCreateWithoutUserInput, Prisma.mentorUncheckedCreateWithoutUserInput>
+}
+
+export type mentorUpsertWithoutUserInput = {
+  update: Prisma.XOR<Prisma.mentorUpdateWithoutUserInput, Prisma.mentorUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.mentorCreateWithoutUserInput, Prisma.mentorUncheckedCreateWithoutUserInput>
+  where?: Prisma.mentorWhereInput
+}
+
+export type mentorUpdateToOneWithWhereWithoutUserInput = {
+  where?: Prisma.mentorWhereInput
+  data: Prisma.XOR<Prisma.mentorUpdateWithoutUserInput, Prisma.mentorUncheckedUpdateWithoutUserInput>
+}
+
+export type mentorUpdateWithoutUserInput = {
+  studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.assignmentUpdateManyWithoutMentorNestedInput
+  permission?: Prisma.permissionUpdateManyWithoutMentorNestedInput
+}
+
+export type mentorUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skills?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.assignmentUncheckedUpdateManyWithoutMentorNestedInput
+  permission?: Prisma.permissionUncheckedUpdateManyWithoutMentorNestedInput
 }
 
 
@@ -601,13 +601,13 @@ export type MentorUncheckedUpdateWithoutPermissionsInput = {
  */
 
 export type MentorCountOutputType = {
-  assignments: number
-  permissions: number
+  assignment: number
+  permission: number
 }
 
 export type MentorCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  assignments?: boolean | MentorCountOutputTypeCountAssignmentsArgs
-  permissions?: boolean | MentorCountOutputTypeCountPermissionsArgs
+  assignment?: boolean | MentorCountOutputTypeCountAssignmentArgs
+  permission?: boolean | MentorCountOutputTypeCountPermissionArgs
 }
 
 /**
@@ -623,33 +623,33 @@ export type MentorCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
 /**
  * MentorCountOutputType without action
  */
-export type MentorCountOutputTypeCountAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AssignmentWhereInput
+export type MentorCountOutputTypeCountAssignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.assignmentWhereInput
 }
 
 /**
  * MentorCountOutputType without action
  */
-export type MentorCountOutputTypeCountPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PermissionWhereInput
+export type MentorCountOutputTypeCountPermissionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.permissionWhereInput
 }
 
 
-export type MentorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+export type mentorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   studentCode?: boolean
   department?: boolean
   skills?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  assignments?: boolean | Prisma.Mentor$assignmentsArgs<ExtArgs>
-  permissions?: boolean | Prisma.Mentor$permissionsArgs<ExtArgs>
+  assignment?: boolean | Prisma.mentor$assignmentArgs<ExtArgs>
+  permission?: boolean | Prisma.mentor$permissionArgs<ExtArgs>
+  user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.MentorCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mentor"]>
 
 
 
-export type MentorSelectScalar = {
+export type mentorSelectScalar = {
   id?: boolean
   userId?: boolean
   studentCode?: boolean
@@ -657,20 +657,20 @@ export type MentorSelectScalar = {
   skills?: boolean
 }
 
-export type MentorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "studentCode" | "department" | "skills", ExtArgs["result"]["mentor"]>
-export type MentorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  assignments?: boolean | Prisma.Mentor$assignmentsArgs<ExtArgs>
-  permissions?: boolean | Prisma.Mentor$permissionsArgs<ExtArgs>
+export type mentorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "studentCode" | "department" | "skills", ExtArgs["result"]["mentor"]>
+export type mentorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  assignment?: boolean | Prisma.mentor$assignmentArgs<ExtArgs>
+  permission?: boolean | Prisma.mentor$permissionArgs<ExtArgs>
+  user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.MentorCountOutputTypeDefaultArgs<ExtArgs>
 }
 
-export type $MentorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  name: "Mentor"
+export type $mentorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  name: "mentor"
   objects: {
-    user: Prisma.$UserPayload<ExtArgs>
-    assignments: Prisma.$AssignmentPayload<ExtArgs>[]
-    permissions: Prisma.$PermissionPayload<ExtArgs>[]
+    assignment: Prisma.$assignmentPayload<ExtArgs>[]
+    permission: Prisma.$permissionPayload<ExtArgs>[]
+    user: Prisma.$userPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -682,18 +682,18 @@ export type $MentorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   composites: {}
 }
 
-export type MentorGetPayload<S extends boolean | null | undefined | MentorDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$MentorPayload, S>
+export type mentorGetPayload<S extends boolean | null | undefined | mentorDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$mentorPayload, S>
 
-export type MentorCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
-  Omit<MentorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+export type mentorCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
+  Omit<mentorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
     select?: MentorCountAggregateInputType | true
   }
 
-export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-  [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Mentor'], meta: { name: 'Mentor' } }
+export interface mentorDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+  [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['mentor'], meta: { name: 'mentor' } }
   /**
    * Find zero or one Mentor that matches the filter.
-   * @param {MentorFindUniqueArgs} args - Arguments to find a Mentor
+   * @param {mentorFindUniqueArgs} args - Arguments to find a Mentor
    * @example
    * // Get one Mentor
    * const mentor = await prisma.mentor.findUnique({
@@ -702,12 +702,12 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   }
    * })
    */
-  findUnique<T extends MentorFindUniqueArgs>(args: Prisma.SelectSubset<T, MentorFindUniqueArgs<ExtArgs>>): Prisma.Prisma__MentorClient<runtime.Types.Result.GetResult<Prisma.$MentorPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  findUnique<T extends mentorFindUniqueArgs>(args: Prisma.SelectSubset<T, mentorFindUniqueArgs<ExtArgs>>): Prisma.Prisma__mentorClient<runtime.Types.Result.GetResult<Prisma.$mentorPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find one Mentor that matches the filter or throw an error with `error.code='P2025'`
    * if no matches were found.
-   * @param {MentorFindUniqueOrThrowArgs} args - Arguments to find a Mentor
+   * @param {mentorFindUniqueOrThrowArgs} args - Arguments to find a Mentor
    * @example
    * // Get one Mentor
    * const mentor = await prisma.mentor.findUniqueOrThrow({
@@ -716,13 +716,13 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   }
    * })
    */
-  findUniqueOrThrow<T extends MentorFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, MentorFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__MentorClient<runtime.Types.Result.GetResult<Prisma.$MentorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  findUniqueOrThrow<T extends mentorFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, mentorFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__mentorClient<runtime.Types.Result.GetResult<Prisma.$mentorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find the first Mentor that matches the filter.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {MentorFindFirstArgs} args - Arguments to find a Mentor
+   * @param {mentorFindFirstArgs} args - Arguments to find a Mentor
    * @example
    * // Get one Mentor
    * const mentor = await prisma.mentor.findFirst({
@@ -731,14 +731,14 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   }
    * })
    */
-  findFirst<T extends MentorFindFirstArgs>(args?: Prisma.SelectSubset<T, MentorFindFirstArgs<ExtArgs>>): Prisma.Prisma__MentorClient<runtime.Types.Result.GetResult<Prisma.$MentorPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  findFirst<T extends mentorFindFirstArgs>(args?: Prisma.SelectSubset<T, mentorFindFirstArgs<ExtArgs>>): Prisma.Prisma__mentorClient<runtime.Types.Result.GetResult<Prisma.$mentorPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find the first Mentor that matches the filter or
    * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {MentorFindFirstOrThrowArgs} args - Arguments to find a Mentor
+   * @param {mentorFindFirstOrThrowArgs} args - Arguments to find a Mentor
    * @example
    * // Get one Mentor
    * const mentor = await prisma.mentor.findFirstOrThrow({
@@ -747,13 +747,13 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   }
    * })
    */
-  findFirstOrThrow<T extends MentorFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, MentorFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__MentorClient<runtime.Types.Result.GetResult<Prisma.$MentorPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  findFirstOrThrow<T extends mentorFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, mentorFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__mentorClient<runtime.Types.Result.GetResult<Prisma.$mentorPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find zero or more Mentors that matches the filter.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {MentorFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @param {mentorFindManyArgs} args - Arguments to filter and select certain fields only.
    * @example
    * // Get all Mentors
    * const mentors = await prisma.mentor.findMany()
@@ -765,11 +765,11 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * const mentorWithIdOnly = await prisma.mentor.findMany({ select: { id: true } })
    * 
    */
-  findMany<T extends MentorFindManyArgs>(args?: Prisma.SelectSubset<T, MentorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MentorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+  findMany<T extends mentorFindManyArgs>(args?: Prisma.SelectSubset<T, mentorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$mentorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
   /**
    * Create a Mentor.
-   * @param {MentorCreateArgs} args - Arguments to create a Mentor.
+   * @param {mentorCreateArgs} args - Arguments to create a Mentor.
    * @example
    * // Create one Mentor
    * const Mentor = await prisma.mentor.create({
@@ -779,11 +779,11 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * })
    * 
    */
-  create<T extends MentorCreateArgs>(args: Prisma.SelectSubset<T, MentorCreateArgs<ExtArgs>>): Prisma.Prisma__MentorClient<runtime.Types.Result.GetResult<Prisma.$MentorPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  create<T extends mentorCreateArgs>(args: Prisma.SelectSubset<T, mentorCreateArgs<ExtArgs>>): Prisma.Prisma__mentorClient<runtime.Types.Result.GetResult<Prisma.$mentorPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Create many Mentors.
-   * @param {MentorCreateManyArgs} args - Arguments to create many Mentors.
+   * @param {mentorCreateManyArgs} args - Arguments to create many Mentors.
    * @example
    * // Create many Mentors
    * const mentor = await prisma.mentor.createMany({
@@ -793,11 +793,11 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * })
    *     
    */
-  createMany<T extends MentorCreateManyArgs>(args?: Prisma.SelectSubset<T, MentorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  createMany<T extends mentorCreateManyArgs>(args?: Prisma.SelectSubset<T, mentorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Delete a Mentor.
-   * @param {MentorDeleteArgs} args - Arguments to delete one Mentor.
+   * @param {mentorDeleteArgs} args - Arguments to delete one Mentor.
    * @example
    * // Delete one Mentor
    * const Mentor = await prisma.mentor.delete({
@@ -807,11 +807,11 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * })
    * 
    */
-  delete<T extends MentorDeleteArgs>(args: Prisma.SelectSubset<T, MentorDeleteArgs<ExtArgs>>): Prisma.Prisma__MentorClient<runtime.Types.Result.GetResult<Prisma.$MentorPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  delete<T extends mentorDeleteArgs>(args: Prisma.SelectSubset<T, mentorDeleteArgs<ExtArgs>>): Prisma.Prisma__mentorClient<runtime.Types.Result.GetResult<Prisma.$mentorPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Update one Mentor.
-   * @param {MentorUpdateArgs} args - Arguments to update one Mentor.
+   * @param {mentorUpdateArgs} args - Arguments to update one Mentor.
    * @example
    * // Update one Mentor
    * const mentor = await prisma.mentor.update({
@@ -824,11 +824,11 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * })
    * 
    */
-  update<T extends MentorUpdateArgs>(args: Prisma.SelectSubset<T, MentorUpdateArgs<ExtArgs>>): Prisma.Prisma__MentorClient<runtime.Types.Result.GetResult<Prisma.$MentorPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  update<T extends mentorUpdateArgs>(args: Prisma.SelectSubset<T, mentorUpdateArgs<ExtArgs>>): Prisma.Prisma__mentorClient<runtime.Types.Result.GetResult<Prisma.$mentorPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Delete zero or more Mentors.
-   * @param {MentorDeleteManyArgs} args - Arguments to filter Mentors to delete.
+   * @param {mentorDeleteManyArgs} args - Arguments to filter Mentors to delete.
    * @example
    * // Delete a few Mentors
    * const { count } = await prisma.mentor.deleteMany({
@@ -838,13 +838,13 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * })
    * 
    */
-  deleteMany<T extends MentorDeleteManyArgs>(args?: Prisma.SelectSubset<T, MentorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  deleteMany<T extends mentorDeleteManyArgs>(args?: Prisma.SelectSubset<T, mentorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Update zero or more Mentors.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {MentorUpdateManyArgs} args - Arguments to update one or more rows.
+   * @param {mentorUpdateManyArgs} args - Arguments to update one or more rows.
    * @example
    * // Update many Mentors
    * const mentor = await prisma.mentor.updateMany({
@@ -857,11 +857,11 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * })
    * 
    */
-  updateMany<T extends MentorUpdateManyArgs>(args: Prisma.SelectSubset<T, MentorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  updateMany<T extends mentorUpdateManyArgs>(args: Prisma.SelectSubset<T, mentorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Create or update one Mentor.
-   * @param {MentorUpsertArgs} args - Arguments to update or create a Mentor.
+   * @param {mentorUpsertArgs} args - Arguments to update or create a Mentor.
    * @example
    * // Update or create a Mentor
    * const mentor = await prisma.mentor.upsert({
@@ -876,14 +876,14 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   }
    * })
    */
-  upsert<T extends MentorUpsertArgs>(args: Prisma.SelectSubset<T, MentorUpsertArgs<ExtArgs>>): Prisma.Prisma__MentorClient<runtime.Types.Result.GetResult<Prisma.$MentorPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  upsert<T extends mentorUpsertArgs>(args: Prisma.SelectSubset<T, mentorUpsertArgs<ExtArgs>>): Prisma.Prisma__mentorClient<runtime.Types.Result.GetResult<Prisma.$mentorPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
   /**
    * Count the number of Mentors.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {MentorCountArgs} args - Arguments to filter Mentors to count.
+   * @param {mentorCountArgs} args - Arguments to filter Mentors to count.
    * @example
    * // Count the number of Mentors
    * const count = await prisma.mentor.count({
@@ -892,8 +892,8 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   }
    * })
   **/
-  count<T extends MentorCountArgs>(
-    args?: Prisma.Subset<T, MentorCountArgs>,
+  count<T extends mentorCountArgs>(
+    args?: Prisma.Subset<T, mentorCountArgs>,
   ): Prisma.PrismaPromise<
     T extends runtime.Types.Utils.Record<'select', any>
       ? T['select'] extends true
@@ -932,7 +932,7 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * Group by Mentor.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {MentorGroupByArgs} args - Group by arguments.
+   * @param {mentorGroupByArgs} args - Group by arguments.
    * @example
    * // Group by city, order by createdAt, get count
    * const result = await prisma.user.groupBy({
@@ -947,14 +947,14 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * 
   **/
   groupBy<
-    T extends MentorGroupByArgs,
+    T extends mentorGroupByArgs,
     HasSelectOrTake extends Prisma.Or<
       Prisma.Extends<'skip', Prisma.Keys<T>>,
       Prisma.Extends<'take', Prisma.Keys<T>>
     >,
     OrderByArg extends Prisma.True extends HasSelectOrTake
-      ? { orderBy: MentorGroupByArgs['orderBy'] }
-      : { orderBy?: MentorGroupByArgs['orderBy'] },
+      ? { orderBy: mentorGroupByArgs['orderBy'] }
+      : { orderBy?: mentorGroupByArgs['orderBy'] },
     OrderFields extends Prisma.ExcludeUnderscoreKeys<Prisma.Keys<Prisma.MaybeTupleToUnion<T['orderBy']>>>,
     ByFields extends Prisma.MaybeTupleToUnion<T['by']>,
     ByValid extends Prisma.Has<ByFields, OrderFields>,
@@ -1003,24 +1003,24 @@ export interface MentorDelegate<ExtArgs extends runtime.Types.Extensions.Interna
           ? never
           : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
       }[OrderFields]
-  >(args: Prisma.SubsetIntersection<T, MentorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMentorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  >(args: Prisma.SubsetIntersection<T, mentorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMentorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
 /**
- * Fields of the Mentor model
+ * Fields of the mentor model
  */
-readonly fields: MentorFieldRefs;
+readonly fields: mentorFieldRefs;
 }
 
 /**
- * The delegate class that acts as a "Promise-like" for Mentor.
+ * The delegate class that acts as a "Promise-like" for mentor.
  * Why is this prefixed with `Prisma__`?
  * Because we want to prevent naming conflicts as mentioned in
  * https://github.com/prisma/prisma-client-js/issues/707
  */
-export interface Prisma__MentorClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+export interface Prisma__mentorClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  assignments<T extends Prisma.Mentor$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Mentor$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  permissions<T extends Prisma.Mentor$permissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Mentor$permissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignment<T extends Prisma.mentor$assignmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.mentor$assignmentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  permission<T extends Prisma.mentor$permissionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.mentor$permissionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$permissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  user<T extends Prisma.userDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.userDefaultArgs<ExtArgs>>): Prisma.Prisma__userClient<runtime.Types.Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1047,104 +1047,208 @@ export interface Prisma__MentorClient<T, Null = never, ExtArgs extends runtime.T
 
 
 /**
- * Fields of the Mentor model
+ * Fields of the mentor model
  */
-export interface MentorFieldRefs {
-  readonly id: Prisma.FieldRef<"Mentor", 'Int'>
-  readonly userId: Prisma.FieldRef<"Mentor", 'Int'>
-  readonly studentCode: Prisma.FieldRef<"Mentor", 'String'>
-  readonly department: Prisma.FieldRef<"Mentor", 'String'>
-  readonly skills: Prisma.FieldRef<"Mentor", 'String'>
+export interface mentorFieldRefs {
+  readonly id: Prisma.FieldRef<"mentor", 'Int'>
+  readonly userId: Prisma.FieldRef<"mentor", 'Int'>
+  readonly studentCode: Prisma.FieldRef<"mentor", 'String'>
+  readonly department: Prisma.FieldRef<"mentor", 'String'>
+  readonly skills: Prisma.FieldRef<"mentor", 'String'>
 }
     
 
 // Custom InputTypes
 /**
- * Mentor findUnique
+ * mentor findUnique
  */
-export type MentorFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type mentorFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Mentor
+   * Select specific fields to fetch from the mentor
    */
-  select?: Prisma.MentorSelect<ExtArgs> | null
+  select?: Prisma.mentorSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Mentor
+   * Omit specific fields from the mentor
    */
-  omit?: Prisma.MentorOmit<ExtArgs> | null
+  omit?: Prisma.mentorOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.MentorInclude<ExtArgs> | null
+  include?: Prisma.mentorInclude<ExtArgs> | null
   /**
-   * Filter, which Mentor to fetch.
+   * Filter, which mentor to fetch.
    */
-  where: Prisma.MentorWhereUniqueInput
+  where: Prisma.mentorWhereUniqueInput
 }
 
 /**
- * Mentor findUniqueOrThrow
+ * mentor findUniqueOrThrow
  */
-export type MentorFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type mentorFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Mentor
+   * Select specific fields to fetch from the mentor
    */
-  select?: Prisma.MentorSelect<ExtArgs> | null
+  select?: Prisma.mentorSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Mentor
+   * Omit specific fields from the mentor
    */
-  omit?: Prisma.MentorOmit<ExtArgs> | null
+  omit?: Prisma.mentorOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.MentorInclude<ExtArgs> | null
+  include?: Prisma.mentorInclude<ExtArgs> | null
   /**
-   * Filter, which Mentor to fetch.
+   * Filter, which mentor to fetch.
    */
-  where: Prisma.MentorWhereUniqueInput
+  where: Prisma.mentorWhereUniqueInput
 }
 
 /**
- * Mentor findFirst
+ * mentor findFirst
  */
-export type MentorFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type mentorFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Mentor
+   * Select specific fields to fetch from the mentor
    */
-  select?: Prisma.MentorSelect<ExtArgs> | null
+  select?: Prisma.mentorSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Mentor
+   * Omit specific fields from the mentor
    */
-  omit?: Prisma.MentorOmit<ExtArgs> | null
+  omit?: Prisma.mentorOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.MentorInclude<ExtArgs> | null
+  include?: Prisma.mentorInclude<ExtArgs> | null
   /**
-   * Filter, which Mentor to fetch.
+   * Filter, which mentor to fetch.
    */
-  where?: Prisma.MentorWhereInput
+  where?: Prisma.mentorWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
    * 
-   * Determine the order of Mentors to fetch.
+   * Determine the order of mentors to fetch.
    */
-  orderBy?: Prisma.MentorOrderByWithRelationInput | Prisma.MentorOrderByWithRelationInput[]
+  orderBy?: Prisma.mentorOrderByWithRelationInput | Prisma.mentorOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
    * 
-   * Sets the position for searching for Mentors.
+   * Sets the position for searching for mentors.
    */
-  cursor?: Prisma.MentorWhereUniqueInput
+  cursor?: Prisma.mentorWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Mentors from the position of the cursor.
+   * Take `±n` mentors from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Skip the first `n` Mentors.
+   * Skip the first `n` mentors.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of mentors.
+   */
+  distinct?: Prisma.MentorScalarFieldEnum | Prisma.MentorScalarFieldEnum[]
+}
+
+/**
+ * mentor findFirstOrThrow
+ */
+export type mentorFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the mentor
+   */
+  select?: Prisma.mentorSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the mentor
+   */
+  omit?: Prisma.mentorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.mentorInclude<ExtArgs> | null
+  /**
+   * Filter, which mentor to fetch.
+   */
+  where?: Prisma.mentorWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of mentors to fetch.
+   */
+  orderBy?: Prisma.mentorOrderByWithRelationInput | Prisma.mentorOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for mentors.
+   */
+  cursor?: Prisma.mentorWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take `±n` mentors from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first `n` mentors.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of mentors.
+   */
+  distinct?: Prisma.MentorScalarFieldEnum | Prisma.MentorScalarFieldEnum[]
+}
+
+/**
+ * mentor findMany
+ */
+export type mentorFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the mentor
+   */
+  select?: Prisma.mentorSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the mentor
+   */
+  omit?: Prisma.mentorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.mentorInclude<ExtArgs> | null
+  /**
+   * Filter, which mentors to fetch.
+   */
+  where?: Prisma.mentorWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of mentors to fetch.
+   */
+  orderBy?: Prisma.mentorOrderByWithRelationInput | Prisma.mentorOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing mentors.
+   */
+  cursor?: Prisma.mentorWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take `±n` mentors from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first `n` mentors.
    */
   skip?: number
   /**
@@ -1156,314 +1260,210 @@ export type MentorFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
- * Mentor findFirstOrThrow
+ * mentor create
  */
-export type MentorFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type mentorCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Mentor
+   * Select specific fields to fetch from the mentor
    */
-  select?: Prisma.MentorSelect<ExtArgs> | null
+  select?: Prisma.mentorSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Mentor
+   * Omit specific fields from the mentor
    */
-  omit?: Prisma.MentorOmit<ExtArgs> | null
+  omit?: Prisma.mentorOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.MentorInclude<ExtArgs> | null
+  include?: Prisma.mentorInclude<ExtArgs> | null
   /**
-   * Filter, which Mentor to fetch.
+   * The data needed to create a mentor.
    */
-  where?: Prisma.MentorWhereInput
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
-   * Determine the order of Mentors to fetch.
-   */
-  orderBy?: Prisma.MentorOrderByWithRelationInput | Prisma.MentorOrderByWithRelationInput[]
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
-   * Sets the position for searching for Mentors.
-   */
-  cursor?: Prisma.MentorWhereUniqueInput
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
-   * Take `±n` Mentors from the position of the cursor.
-   */
-  take?: number
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
-   * Skip the first `n` Mentors.
-   */
-  skip?: number
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   * 
-   * Filter by unique combinations of Mentors.
-   */
-  distinct?: Prisma.MentorScalarFieldEnum | Prisma.MentorScalarFieldEnum[]
+  data: Prisma.XOR<Prisma.mentorCreateInput, Prisma.mentorUncheckedCreateInput>
 }
 
 /**
- * Mentor findMany
+ * mentor createMany
  */
-export type MentorFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type mentorCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Mentor
+   * The data used to create many mentors.
    */
-  select?: Prisma.MentorSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Mentor
-   */
-  omit?: Prisma.MentorOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.MentorInclude<ExtArgs> | null
-  /**
-   * Filter, which Mentors to fetch.
-   */
-  where?: Prisma.MentorWhereInput
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
-   * Determine the order of Mentors to fetch.
-   */
-  orderBy?: Prisma.MentorOrderByWithRelationInput | Prisma.MentorOrderByWithRelationInput[]
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
-   * Sets the position for listing Mentors.
-   */
-  cursor?: Prisma.MentorWhereUniqueInput
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
-   * Take `±n` Mentors from the position of the cursor.
-   */
-  take?: number
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
-   * Skip the first `n` Mentors.
-   */
-  skip?: number
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   * 
-   * Filter by unique combinations of Mentors.
-   */
-  distinct?: Prisma.MentorScalarFieldEnum | Prisma.MentorScalarFieldEnum[]
-}
-
-/**
- * Mentor create
- */
-export type MentorCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Mentor
-   */
-  select?: Prisma.MentorSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Mentor
-   */
-  omit?: Prisma.MentorOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.MentorInclude<ExtArgs> | null
-  /**
-   * The data needed to create a Mentor.
-   */
-  data: Prisma.XOR<Prisma.MentorCreateInput, Prisma.MentorUncheckedCreateInput>
-}
-
-/**
- * Mentor createMany
- */
-export type MentorCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to create many Mentors.
-   */
-  data: Prisma.MentorCreateManyInput | Prisma.MentorCreateManyInput[]
+  data: Prisma.mentorCreateManyInput | Prisma.mentorCreateManyInput[]
   skipDuplicates?: boolean
 }
 
 /**
- * Mentor update
+ * mentor update
  */
-export type MentorUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type mentorUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Mentor
+   * Select specific fields to fetch from the mentor
    */
-  select?: Prisma.MentorSelect<ExtArgs> | null
+  select?: Prisma.mentorSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Mentor
+   * Omit specific fields from the mentor
    */
-  omit?: Prisma.MentorOmit<ExtArgs> | null
+  omit?: Prisma.mentorOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.MentorInclude<ExtArgs> | null
+  include?: Prisma.mentorInclude<ExtArgs> | null
   /**
-   * The data needed to update a Mentor.
+   * The data needed to update a mentor.
    */
-  data: Prisma.XOR<Prisma.MentorUpdateInput, Prisma.MentorUncheckedUpdateInput>
+  data: Prisma.XOR<Prisma.mentorUpdateInput, Prisma.mentorUncheckedUpdateInput>
   /**
-   * Choose, which Mentor to update.
+   * Choose, which mentor to update.
    */
-  where: Prisma.MentorWhereUniqueInput
+  where: Prisma.mentorWhereUniqueInput
 }
 
 /**
- * Mentor updateMany
+ * mentor updateMany
  */
-export type MentorUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type mentorUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * The data used to update Mentors.
+   * The data used to update mentors.
    */
-  data: Prisma.XOR<Prisma.MentorUpdateManyMutationInput, Prisma.MentorUncheckedUpdateManyInput>
+  data: Prisma.XOR<Prisma.mentorUpdateManyMutationInput, Prisma.mentorUncheckedUpdateManyInput>
   /**
-   * Filter which Mentors to update
+   * Filter which mentors to update
    */
-  where?: Prisma.MentorWhereInput
+  where?: Prisma.mentorWhereInput
   /**
-   * Limit how many Mentors to update.
+   * Limit how many mentors to update.
    */
   limit?: number
 }
 
 /**
- * Mentor upsert
+ * mentor upsert
  */
-export type MentorUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type mentorUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Mentor
+   * Select specific fields to fetch from the mentor
    */
-  select?: Prisma.MentorSelect<ExtArgs> | null
+  select?: Prisma.mentorSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Mentor
+   * Omit specific fields from the mentor
    */
-  omit?: Prisma.MentorOmit<ExtArgs> | null
+  omit?: Prisma.mentorOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.MentorInclude<ExtArgs> | null
+  include?: Prisma.mentorInclude<ExtArgs> | null
   /**
-   * The filter to search for the Mentor to update in case it exists.
+   * The filter to search for the mentor to update in case it exists.
    */
-  where: Prisma.MentorWhereUniqueInput
+  where: Prisma.mentorWhereUniqueInput
   /**
-   * In case the Mentor found by the `where` argument doesn't exist, create a new Mentor with this data.
+   * In case the mentor found by the `where` argument doesn't exist, create a new mentor with this data.
    */
-  create: Prisma.XOR<Prisma.MentorCreateInput, Prisma.MentorUncheckedCreateInput>
+  create: Prisma.XOR<Prisma.mentorCreateInput, Prisma.mentorUncheckedCreateInput>
   /**
-   * In case the Mentor was found with the provided `where` argument, update it with this data.
+   * In case the mentor was found with the provided `where` argument, update it with this data.
    */
-  update: Prisma.XOR<Prisma.MentorUpdateInput, Prisma.MentorUncheckedUpdateInput>
+  update: Prisma.XOR<Prisma.mentorUpdateInput, Prisma.mentorUncheckedUpdateInput>
 }
 
 /**
- * Mentor delete
+ * mentor delete
  */
-export type MentorDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type mentorDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Mentor
+   * Select specific fields to fetch from the mentor
    */
-  select?: Prisma.MentorSelect<ExtArgs> | null
+  select?: Prisma.mentorSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Mentor
+   * Omit specific fields from the mentor
    */
-  omit?: Prisma.MentorOmit<ExtArgs> | null
+  omit?: Prisma.mentorOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.MentorInclude<ExtArgs> | null
+  include?: Prisma.mentorInclude<ExtArgs> | null
   /**
-   * Filter which Mentor to delete.
+   * Filter which mentor to delete.
    */
-  where: Prisma.MentorWhereUniqueInput
+  where: Prisma.mentorWhereUniqueInput
 }
 
 /**
- * Mentor deleteMany
+ * mentor deleteMany
  */
-export type MentorDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type mentorDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Filter which Mentors to delete
+   * Filter which mentors to delete
    */
-  where?: Prisma.MentorWhereInput
+  where?: Prisma.mentorWhereInput
   /**
-   * Limit how many Mentors to delete.
+   * Limit how many mentors to delete.
    */
   limit?: number
 }
 
 /**
- * Mentor.assignments
+ * mentor.assignment
  */
-export type Mentor$assignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type mentor$assignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Assignment
+   * Select specific fields to fetch from the assignment
    */
-  select?: Prisma.AssignmentSelect<ExtArgs> | null
+  select?: Prisma.assignmentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Assignment
+   * Omit specific fields from the assignment
    */
-  omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  omit?: Prisma.assignmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssignmentInclude<ExtArgs> | null
-  where?: Prisma.AssignmentWhereInput
-  orderBy?: Prisma.AssignmentOrderByWithRelationInput | Prisma.AssignmentOrderByWithRelationInput[]
-  cursor?: Prisma.AssignmentWhereUniqueInput
+  include?: Prisma.assignmentInclude<ExtArgs> | null
+  where?: Prisma.assignmentWhereInput
+  orderBy?: Prisma.assignmentOrderByWithRelationInput | Prisma.assignmentOrderByWithRelationInput[]
+  cursor?: Prisma.assignmentWhereUniqueInput
   take?: number
   skip?: number
   distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
 }
 
 /**
- * Mentor.permissions
+ * mentor.permission
  */
-export type Mentor$permissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type mentor$permissionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Permission
+   * Select specific fields to fetch from the permission
    */
-  select?: Prisma.PermissionSelect<ExtArgs> | null
+  select?: Prisma.permissionSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Permission
+   * Omit specific fields from the permission
    */
-  omit?: Prisma.PermissionOmit<ExtArgs> | null
+  omit?: Prisma.permissionOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.PermissionInclude<ExtArgs> | null
-  where?: Prisma.PermissionWhereInput
-  orderBy?: Prisma.PermissionOrderByWithRelationInput | Prisma.PermissionOrderByWithRelationInput[]
-  cursor?: Prisma.PermissionWhereUniqueInput
+  include?: Prisma.permissionInclude<ExtArgs> | null
+  where?: Prisma.permissionWhereInput
+  orderBy?: Prisma.permissionOrderByWithRelationInput | Prisma.permissionOrderByWithRelationInput[]
+  cursor?: Prisma.permissionWhereUniqueInput
   take?: number
   skip?: number
   distinct?: Prisma.PermissionScalarFieldEnum | Prisma.PermissionScalarFieldEnum[]
 }
 
 /**
- * Mentor without action
+ * mentor without action
  */
-export type MentorDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type mentorDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Mentor
+   * Select specific fields to fetch from the mentor
    */
-  select?: Prisma.MentorSelect<ExtArgs> | null
+  select?: Prisma.mentorSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Mentor
+   * Omit specific fields from the mentor
    */
-  omit?: Prisma.MentorOmit<ExtArgs> | null
+  omit?: Prisma.mentorOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.MentorInclude<ExtArgs> | null
+  include?: Prisma.mentorInclude<ExtArgs> | null
 }

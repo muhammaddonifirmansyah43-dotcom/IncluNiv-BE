@@ -18,42 +18,47 @@ export { Prisma }
 export * as $Enums from './enums.js'
 export * from './enums.js';
 /**
- * Model User
+ * Model assignment
  * 
  */
-export type User = Prisma.UserModel
+export type assignment = Prisma.assignmentModel
 /**
- * Model Student
+ * Model attendance
  * 
  */
-export type Student = Prisma.StudentModel
+export type attendance = Prisma.attendanceModel
 /**
- * Model Mentor
+ * Model classschedule
  * 
  */
-export type Mentor = Prisma.MentorModel
+export type classschedule = Prisma.classscheduleModel
 /**
- * Model ClassSchedule
+ * Model mentor
  * 
  */
-export type ClassSchedule = Prisma.ClassScheduleModel
+export type mentor = Prisma.mentorModel
 /**
- * Model Assignment
+ * Model notification
  * 
  */
-export type Assignment = Prisma.AssignmentModel
+export type notification = Prisma.notificationModel
 /**
- * Model Permission
+ * Model permission
  * 
  */
-export type Permission = Prisma.PermissionModel
+export type permission = Prisma.permissionModel
 /**
- * Model Attendance
+ * Model student
  * 
  */
-export type Attendance = Prisma.AttendanceModel
+export type student = Prisma.studentModel
 /**
- * Model Notification
+ * Model user
  * 
  */
-export type Notification = Prisma.NotificationModel
+export type user = Prisma.userModel
+/**
+ * Model PasswordResetToken
+ * 
+ */
+export type PasswordResetToken = Prisma.PasswordResetTokenModel

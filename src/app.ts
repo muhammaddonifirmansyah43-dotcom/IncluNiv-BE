@@ -37,13 +37,18 @@ app.use(
   express.static(path.join(process.cwd(), "uploads"))
 );
 
-// Route utama
-app.get("/", (_req, res) => {
-  res.json({
-    success: true,
-    message: "Selamat datang di IncluNiv Backend",
-  });
+
+// Halaman reset password khusus Flutter Mobile
+app.get("/mobile-reset-password", (_req, res) => {
+  res.sendFile(
+    path.join(
+      process.cwd(),
+      "public",
+      "mobile-reset-password.html"
+    )
+  );
 });
+
 
 // Health Check
 app.use("/api/health", healthRoutes);

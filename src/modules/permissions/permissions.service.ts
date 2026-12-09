@@ -95,12 +95,9 @@ export async function updatePermissionDecision(
   });
 }
 
-// Mengambil seluruh pengajuan izin yang menunggu pemrosesan AI
-export async function getPendingPermissions() {
+// Mengambil seluruh pengajuan izin untuk monitoring Admin
+export async function getAllPermissions() {
   return prisma.permission.findMany({
-    where: {
-      status: "PENDING",
-    },
     include: {
       mentor: {
         include: {
@@ -109,14 +106,49 @@ export async function getPendingPermissions() {
               id: true,
               fullName: true,
               email: true,
+              createdAt: true,
             },
           },
         },
       },
-      assignment: true,
+      assignment: {
+        include: {
+          student: {
+            select: {
+              id: true,
+              studentCode: true,
+              department: true,
+              user: {
+                select: {
+                  id: true,
+                  fullName: true,
+                  classSchedules: {
+                    select: {
+                      id: true,
+                      courseName: true,
+                      dayOfWeek: true,
+                      startTime: true,
+                      endTime: true,
+                      location: true,
+                    },
+                    orderBy: [
+                      {
+                        dayOfWeek: "asc",
+                      },
+                      {
+                        startTime: "asc",
+                      },
+                    ],
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
     },
     orderBy: {
-      createdAt: "asc",
+      createdAt: "desc",
     },
   });
 }

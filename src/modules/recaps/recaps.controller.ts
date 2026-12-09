@@ -1,6 +1,7 @@
 
 import type { Request, Response } from "express";
 import { recapsService } from "./recaps.service";
+import type { RecapPeriodFilter } from "./recaps.service";
 
 // Kontrak identitas dari middleware JWT tim.
 // id harus menggunakan User.id, bukan Mentor.id.
@@ -40,8 +41,32 @@ export async function getAllRecaps(
     return sendError(res, 403, "Akses hanya untuk admin.");
   }
 
+  const { semester, month, week } = req.query;
+
+  if (
+    (semester !== "ODD" && semester !== "EVEN") ||
+    typeof month !== "string" ||
+    !/^(0?[1-9]|1[0-2])$/.test(month) ||
+    typeof week !== "string" ||
+    !/^[0-4]$/.test(week)
+  ) {
+    return sendError(
+      res,
+      400,
+      "Parameter semester, bulan, atau minggu tidak valid."
+    );
+  }
+
+  const filter: RecapPeriodFilter = {
+    semester,
+    month: Number(month),
+    week: Number(week),
+  };
+
   try {
-    const data = await recapsService.getAllVolunteerRecaps();
+    const data = await recapsService.getAllVolunteerRecaps(
+      filter
+    );
 
     return res.status(200).json({
       success: true,
@@ -53,8 +78,10 @@ export async function getAllRecaps(
 
     return sendError(
       res,
-      500,
-      "Gagal mengambil rekap volunteer."
+      400,
+      error instanceof Error
+        ? error.message
+        : "Gagal mengambil rekap volunteer."
     );
   }
 }

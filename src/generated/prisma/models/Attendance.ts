@@ -4,7 +4,7 @@
 // biome-ignore-all lint: generated file
 // @ts-nocheck 
 /*
- * This file exports the `Attendance` model and its related types.
+ * This file exports the `attendance` model and its related types.
  *
  * 🟢 You can import this file directly.
  */
@@ -13,10 +13,10 @@ import type * as $Enums from "../enums.js"
 import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
- * Model Attendance
+ * Model attendance
  * 
  */
-export type AttendanceModel = runtime.Types.Result.DefaultSelection<Prisma.$AttendancePayload>
+export type attendanceModel = runtime.Types.Result.DefaultSelection<Prisma.$attendancePayload>
 
 export type AggregateAttendance = {
   _count: AttendanceCountAggregateOutputType | null
@@ -93,37 +93,37 @@ export type AttendanceCountAggregateInputType = {
 
 export type AttendanceAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Filter which Attendance to aggregate.
+   * Filter which attendance to aggregate.
    */
-  where?: Prisma.AttendanceWhereInput
+  where?: Prisma.attendanceWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
    * 
-   * Determine the order of Attendances to fetch.
+   * Determine the order of attendances to fetch.
    */
-  orderBy?: Prisma.AttendanceOrderByWithRelationInput | Prisma.AttendanceOrderByWithRelationInput[]
+  orderBy?: Prisma.attendanceOrderByWithRelationInput | Prisma.attendanceOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
    * 
    * Sets the start position
    */
-  cursor?: Prisma.AttendanceWhereUniqueInput
+  cursor?: Prisma.attendanceWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Attendances from the position of the cursor.
+   * Take `±n` attendances from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Skip the first `n` Attendances.
+   * Skip the first `n` attendances.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Count returned Attendances
+   * Count returned attendances
   **/
   _count?: true | AttendanceCountAggregateInputType
   /**
@@ -163,11 +163,11 @@ export type GetAttendanceAggregateType<T extends AttendanceAggregateArgs> = {
 
 
 
-export type AttendanceGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AttendanceWhereInput
-  orderBy?: Prisma.AttendanceOrderByWithAggregationInput | Prisma.AttendanceOrderByWithAggregationInput[]
+export type attendanceGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.attendanceWhereInput
+  orderBy?: Prisma.attendanceOrderByWithAggregationInput | Prisma.attendanceOrderByWithAggregationInput[]
   by: Prisma.AttendanceScalarFieldEnum[] | Prisma.AttendanceScalarFieldEnum
-  having?: Prisma.AttendanceScalarWhereWithAggregatesInput
+  having?: Prisma.attendanceScalarWhereWithAggregatesInput
   take?: number
   skip?: number
   _count?: AttendanceCountAggregateInputType | true
@@ -189,7 +189,7 @@ export type AttendanceGroupByOutputType = {
   _max: AttendanceMaxAggregateOutputType | null
 }
 
-export type GetAttendanceGroupByPayload<T extends AttendanceGroupByArgs> = Prisma.PrismaPromise<
+export type GetAttendanceGroupByPayload<T extends attendanceGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<AttendanceGroupByOutputType, T['by']> &
       {
@@ -204,98 +204,98 @@ export type GetAttendanceGroupByPayload<T extends AttendanceGroupByArgs> = Prism
 
 
 
-export type AttendanceWhereInput = {
-  AND?: Prisma.AttendanceWhereInput | Prisma.AttendanceWhereInput[]
-  OR?: Prisma.AttendanceWhereInput[]
-  NOT?: Prisma.AttendanceWhereInput | Prisma.AttendanceWhereInput[]
-  id?: Prisma.IntFilter<"Attendance"> | number
-  assignmentId?: Prisma.IntFilter<"Attendance"> | number
-  confirmedAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
-  notes?: Prisma.StringNullableFilter<"Attendance"> | string | null
-  assignment?: Prisma.XOR<Prisma.AssignmentScalarRelationFilter, Prisma.AssignmentWhereInput>
+export type attendanceWhereInput = {
+  AND?: Prisma.attendanceWhereInput | Prisma.attendanceWhereInput[]
+  OR?: Prisma.attendanceWhereInput[]
+  NOT?: Prisma.attendanceWhereInput | Prisma.attendanceWhereInput[]
+  id?: Prisma.IntFilter<"attendance"> | number
+  assignmentId?: Prisma.IntFilter<"attendance"> | number
+  confirmedAt?: Prisma.DateTimeFilter<"attendance"> | Date | string
+  notes?: Prisma.StringNullableFilter<"attendance"> | string | null
+  assignment?: Prisma.XOR<Prisma.AssignmentScalarRelationFilter, Prisma.assignmentWhereInput>
 }
 
-export type AttendanceOrderByWithRelationInput = {
+export type attendanceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   assignmentId?: Prisma.SortOrder
   confirmedAt?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
-  assignment?: Prisma.AssignmentOrderByWithRelationInput
-  _relevance?: Prisma.AttendanceOrderByRelevanceInput
+  assignment?: Prisma.assignmentOrderByWithRelationInput
+  _relevance?: Prisma.attendanceOrderByRelevanceInput
 }
 
-export type AttendanceWhereUniqueInput = Prisma.AtLeast<{
+export type attendanceWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   assignmentId?: number
-  AND?: Prisma.AttendanceWhereInput | Prisma.AttendanceWhereInput[]
-  OR?: Prisma.AttendanceWhereInput[]
-  NOT?: Prisma.AttendanceWhereInput | Prisma.AttendanceWhereInput[]
-  confirmedAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
-  notes?: Prisma.StringNullableFilter<"Attendance"> | string | null
-  assignment?: Prisma.XOR<Prisma.AssignmentScalarRelationFilter, Prisma.AssignmentWhereInput>
+  AND?: Prisma.attendanceWhereInput | Prisma.attendanceWhereInput[]
+  OR?: Prisma.attendanceWhereInput[]
+  NOT?: Prisma.attendanceWhereInput | Prisma.attendanceWhereInput[]
+  confirmedAt?: Prisma.DateTimeFilter<"attendance"> | Date | string
+  notes?: Prisma.StringNullableFilter<"attendance"> | string | null
+  assignment?: Prisma.XOR<Prisma.AssignmentScalarRelationFilter, Prisma.assignmentWhereInput>
 }, "id" | "assignmentId">
 
-export type AttendanceOrderByWithAggregationInput = {
+export type attendanceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   assignmentId?: Prisma.SortOrder
   confirmedAt?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
-  _count?: Prisma.AttendanceCountOrderByAggregateInput
-  _avg?: Prisma.AttendanceAvgOrderByAggregateInput
-  _max?: Prisma.AttendanceMaxOrderByAggregateInput
-  _min?: Prisma.AttendanceMinOrderByAggregateInput
-  _sum?: Prisma.AttendanceSumOrderByAggregateInput
+  _count?: Prisma.attendanceCountOrderByAggregateInput
+  _avg?: Prisma.attendanceAvgOrderByAggregateInput
+  _max?: Prisma.attendanceMaxOrderByAggregateInput
+  _min?: Prisma.attendanceMinOrderByAggregateInput
+  _sum?: Prisma.attendanceSumOrderByAggregateInput
 }
 
-export type AttendanceScalarWhereWithAggregatesInput = {
-  AND?: Prisma.AttendanceScalarWhereWithAggregatesInput | Prisma.AttendanceScalarWhereWithAggregatesInput[]
-  OR?: Prisma.AttendanceScalarWhereWithAggregatesInput[]
-  NOT?: Prisma.AttendanceScalarWhereWithAggregatesInput | Prisma.AttendanceScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Attendance"> | number
-  assignmentId?: Prisma.IntWithAggregatesFilter<"Attendance"> | number
-  confirmedAt?: Prisma.DateTimeWithAggregatesFilter<"Attendance"> | Date | string
-  notes?: Prisma.StringNullableWithAggregatesFilter<"Attendance"> | string | null
+export type attendanceScalarWhereWithAggregatesInput = {
+  AND?: Prisma.attendanceScalarWhereWithAggregatesInput | Prisma.attendanceScalarWhereWithAggregatesInput[]
+  OR?: Prisma.attendanceScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.attendanceScalarWhereWithAggregatesInput | Prisma.attendanceScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter<"attendance"> | number
+  assignmentId?: Prisma.IntWithAggregatesFilter<"attendance"> | number
+  confirmedAt?: Prisma.DateTimeWithAggregatesFilter<"attendance"> | Date | string
+  notes?: Prisma.StringNullableWithAggregatesFilter<"attendance"> | string | null
 }
 
-export type AttendanceCreateInput = {
+export type attendanceCreateInput = {
   confirmedAt?: Date | string
   notes?: string | null
-  assignment: Prisma.AssignmentCreateNestedOneWithoutAttendanceInput
+  assignment: Prisma.assignmentCreateNestedOneWithoutAttendanceInput
 }
 
-export type AttendanceUncheckedCreateInput = {
+export type attendanceUncheckedCreateInput = {
   id?: number
   assignmentId: number
   confirmedAt?: Date | string
   notes?: string | null
 }
 
-export type AttendanceUpdateInput = {
+export type attendanceUpdateInput = {
   confirmedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignment?: Prisma.AssignmentUpdateOneRequiredWithoutAttendanceNestedInput
+  assignment?: Prisma.assignmentUpdateOneRequiredWithoutAttendanceNestedInput
 }
 
-export type AttendanceUncheckedUpdateInput = {
+export type attendanceUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   assignmentId?: Prisma.IntFieldUpdateOperationsInput | number
   confirmedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
-export type AttendanceCreateManyInput = {
+export type attendanceCreateManyInput = {
   id?: number
   assignmentId: number
   confirmedAt?: Date | string
   notes?: string | null
 }
 
-export type AttendanceUpdateManyMutationInput = {
+export type attendanceUpdateManyMutationInput = {
   confirmedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
-export type AttendanceUncheckedUpdateManyInput = {
+export type attendanceUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   assignmentId?: Prisma.IntFieldUpdateOperationsInput | number
   confirmedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -303,112 +303,112 @@ export type AttendanceUncheckedUpdateManyInput = {
 }
 
 export type AttendanceNullableScalarRelationFilter = {
-  is?: Prisma.AttendanceWhereInput | null
-  isNot?: Prisma.AttendanceWhereInput | null
+  is?: Prisma.attendanceWhereInput | null
+  isNot?: Prisma.attendanceWhereInput | null
 }
 
-export type AttendanceOrderByRelevanceInput = {
-  fields: Prisma.AttendanceOrderByRelevanceFieldEnum | Prisma.AttendanceOrderByRelevanceFieldEnum[]
+export type attendanceOrderByRelevanceInput = {
+  fields: Prisma.attendanceOrderByRelevanceFieldEnum | Prisma.attendanceOrderByRelevanceFieldEnum[]
   sort: Prisma.SortOrder
   search: string
 }
 
-export type AttendanceCountOrderByAggregateInput = {
+export type attendanceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   assignmentId?: Prisma.SortOrder
   confirmedAt?: Prisma.SortOrder
   notes?: Prisma.SortOrder
 }
 
-export type AttendanceAvgOrderByAggregateInput = {
+export type attendanceAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   assignmentId?: Prisma.SortOrder
 }
 
-export type AttendanceMaxOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  assignmentId?: Prisma.SortOrder
-  confirmedAt?: Prisma.SortOrder
-  notes?: Prisma.SortOrder
-}
-
-export type AttendanceMinOrderByAggregateInput = {
+export type attendanceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   assignmentId?: Prisma.SortOrder
   confirmedAt?: Prisma.SortOrder
   notes?: Prisma.SortOrder
 }
 
-export type AttendanceSumOrderByAggregateInput = {
+export type attendanceMinOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  assignmentId?: Prisma.SortOrder
+  confirmedAt?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
+}
+
+export type attendanceSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   assignmentId?: Prisma.SortOrder
 }
 
-export type AttendanceCreateNestedOneWithoutAssignmentInput = {
-  create?: Prisma.XOR<Prisma.AttendanceCreateWithoutAssignmentInput, Prisma.AttendanceUncheckedCreateWithoutAssignmentInput>
-  connectOrCreate?: Prisma.AttendanceCreateOrConnectWithoutAssignmentInput
-  connect?: Prisma.AttendanceWhereUniqueInput
+export type attendanceCreateNestedOneWithoutAssignmentInput = {
+  create?: Prisma.XOR<Prisma.attendanceCreateWithoutAssignmentInput, Prisma.attendanceUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.attendanceCreateOrConnectWithoutAssignmentInput
+  connect?: Prisma.attendanceWhereUniqueInput
 }
 
-export type AttendanceUncheckedCreateNestedOneWithoutAssignmentInput = {
-  create?: Prisma.XOR<Prisma.AttendanceCreateWithoutAssignmentInput, Prisma.AttendanceUncheckedCreateWithoutAssignmentInput>
-  connectOrCreate?: Prisma.AttendanceCreateOrConnectWithoutAssignmentInput
-  connect?: Prisma.AttendanceWhereUniqueInput
+export type attendanceUncheckedCreateNestedOneWithoutAssignmentInput = {
+  create?: Prisma.XOR<Prisma.attendanceCreateWithoutAssignmentInput, Prisma.attendanceUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.attendanceCreateOrConnectWithoutAssignmentInput
+  connect?: Prisma.attendanceWhereUniqueInput
 }
 
-export type AttendanceUpdateOneWithoutAssignmentNestedInput = {
-  create?: Prisma.XOR<Prisma.AttendanceCreateWithoutAssignmentInput, Prisma.AttendanceUncheckedCreateWithoutAssignmentInput>
-  connectOrCreate?: Prisma.AttendanceCreateOrConnectWithoutAssignmentInput
-  upsert?: Prisma.AttendanceUpsertWithoutAssignmentInput
-  disconnect?: Prisma.AttendanceWhereInput | boolean
-  delete?: Prisma.AttendanceWhereInput | boolean
-  connect?: Prisma.AttendanceWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AttendanceUpdateToOneWithWhereWithoutAssignmentInput, Prisma.AttendanceUpdateWithoutAssignmentInput>, Prisma.AttendanceUncheckedUpdateWithoutAssignmentInput>
+export type attendanceUpdateOneWithoutAssignmentNestedInput = {
+  create?: Prisma.XOR<Prisma.attendanceCreateWithoutAssignmentInput, Prisma.attendanceUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.attendanceCreateOrConnectWithoutAssignmentInput
+  upsert?: Prisma.attendanceUpsertWithoutAssignmentInput
+  disconnect?: Prisma.attendanceWhereInput | boolean
+  delete?: Prisma.attendanceWhereInput | boolean
+  connect?: Prisma.attendanceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.attendanceUpdateToOneWithWhereWithoutAssignmentInput, Prisma.attendanceUpdateWithoutAssignmentInput>, Prisma.attendanceUncheckedUpdateWithoutAssignmentInput>
 }
 
-export type AttendanceUncheckedUpdateOneWithoutAssignmentNestedInput = {
-  create?: Prisma.XOR<Prisma.AttendanceCreateWithoutAssignmentInput, Prisma.AttendanceUncheckedCreateWithoutAssignmentInput>
-  connectOrCreate?: Prisma.AttendanceCreateOrConnectWithoutAssignmentInput
-  upsert?: Prisma.AttendanceUpsertWithoutAssignmentInput
-  disconnect?: Prisma.AttendanceWhereInput | boolean
-  delete?: Prisma.AttendanceWhereInput | boolean
-  connect?: Prisma.AttendanceWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AttendanceUpdateToOneWithWhereWithoutAssignmentInput, Prisma.AttendanceUpdateWithoutAssignmentInput>, Prisma.AttendanceUncheckedUpdateWithoutAssignmentInput>
+export type attendanceUncheckedUpdateOneWithoutAssignmentNestedInput = {
+  create?: Prisma.XOR<Prisma.attendanceCreateWithoutAssignmentInput, Prisma.attendanceUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.attendanceCreateOrConnectWithoutAssignmentInput
+  upsert?: Prisma.attendanceUpsertWithoutAssignmentInput
+  disconnect?: Prisma.attendanceWhereInput | boolean
+  delete?: Prisma.attendanceWhereInput | boolean
+  connect?: Prisma.attendanceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.attendanceUpdateToOneWithWhereWithoutAssignmentInput, Prisma.attendanceUpdateWithoutAssignmentInput>, Prisma.attendanceUncheckedUpdateWithoutAssignmentInput>
 }
 
-export type AttendanceCreateWithoutAssignmentInput = {
+export type attendanceCreateWithoutAssignmentInput = {
   confirmedAt?: Date | string
   notes?: string | null
 }
 
-export type AttendanceUncheckedCreateWithoutAssignmentInput = {
+export type attendanceUncheckedCreateWithoutAssignmentInput = {
   id?: number
   confirmedAt?: Date | string
   notes?: string | null
 }
 
-export type AttendanceCreateOrConnectWithoutAssignmentInput = {
-  where: Prisma.AttendanceWhereUniqueInput
-  create: Prisma.XOR<Prisma.AttendanceCreateWithoutAssignmentInput, Prisma.AttendanceUncheckedCreateWithoutAssignmentInput>
+export type attendanceCreateOrConnectWithoutAssignmentInput = {
+  where: Prisma.attendanceWhereUniqueInput
+  create: Prisma.XOR<Prisma.attendanceCreateWithoutAssignmentInput, Prisma.attendanceUncheckedCreateWithoutAssignmentInput>
 }
 
-export type AttendanceUpsertWithoutAssignmentInput = {
-  update: Prisma.XOR<Prisma.AttendanceUpdateWithoutAssignmentInput, Prisma.AttendanceUncheckedUpdateWithoutAssignmentInput>
-  create: Prisma.XOR<Prisma.AttendanceCreateWithoutAssignmentInput, Prisma.AttendanceUncheckedCreateWithoutAssignmentInput>
-  where?: Prisma.AttendanceWhereInput
+export type attendanceUpsertWithoutAssignmentInput = {
+  update: Prisma.XOR<Prisma.attendanceUpdateWithoutAssignmentInput, Prisma.attendanceUncheckedUpdateWithoutAssignmentInput>
+  create: Prisma.XOR<Prisma.attendanceCreateWithoutAssignmentInput, Prisma.attendanceUncheckedCreateWithoutAssignmentInput>
+  where?: Prisma.attendanceWhereInput
 }
 
-export type AttendanceUpdateToOneWithWhereWithoutAssignmentInput = {
-  where?: Prisma.AttendanceWhereInput
-  data: Prisma.XOR<Prisma.AttendanceUpdateWithoutAssignmentInput, Prisma.AttendanceUncheckedUpdateWithoutAssignmentInput>
+export type attendanceUpdateToOneWithWhereWithoutAssignmentInput = {
+  where?: Prisma.attendanceWhereInput
+  data: Prisma.XOR<Prisma.attendanceUpdateWithoutAssignmentInput, Prisma.attendanceUncheckedUpdateWithoutAssignmentInput>
 }
 
-export type AttendanceUpdateWithoutAssignmentInput = {
+export type attendanceUpdateWithoutAssignmentInput = {
   confirmedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
-export type AttendanceUncheckedUpdateWithoutAssignmentInput = {
+export type attendanceUncheckedUpdateWithoutAssignmentInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   confirmedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -416,32 +416,32 @@ export type AttendanceUncheckedUpdateWithoutAssignmentInput = {
 
 
 
-export type AttendanceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+export type attendanceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   assignmentId?: boolean
   confirmedAt?: boolean
   notes?: boolean
-  assignment?: boolean | Prisma.AssignmentDefaultArgs<ExtArgs>
+  assignment?: boolean | Prisma.assignmentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["attendance"]>
 
 
 
-export type AttendanceSelectScalar = {
+export type attendanceSelectScalar = {
   id?: boolean
   assignmentId?: boolean
   confirmedAt?: boolean
   notes?: boolean
 }
 
-export type AttendanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "assignmentId" | "confirmedAt" | "notes", ExtArgs["result"]["attendance"]>
-export type AttendanceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  assignment?: boolean | Prisma.AssignmentDefaultArgs<ExtArgs>
+export type attendanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "assignmentId" | "confirmedAt" | "notes", ExtArgs["result"]["attendance"]>
+export type attendanceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  assignment?: boolean | Prisma.assignmentDefaultArgs<ExtArgs>
 }
 
-export type $AttendancePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  name: "Attendance"
+export type $attendancePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  name: "attendance"
   objects: {
-    assignment: Prisma.$AssignmentPayload<ExtArgs>
+    assignment: Prisma.$assignmentPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -452,18 +452,18 @@ export type $AttendancePayload<ExtArgs extends runtime.Types.Extensions.Internal
   composites: {}
 }
 
-export type AttendanceGetPayload<S extends boolean | null | undefined | AttendanceDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$AttendancePayload, S>
+export type attendanceGetPayload<S extends boolean | null | undefined | attendanceDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$attendancePayload, S>
 
-export type AttendanceCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
-  Omit<AttendanceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+export type attendanceCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
+  Omit<attendanceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
     select?: AttendanceCountAggregateInputType | true
   }
 
-export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-  [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Attendance'], meta: { name: 'Attendance' } }
+export interface attendanceDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+  [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['attendance'], meta: { name: 'attendance' } }
   /**
    * Find zero or one Attendance that matches the filter.
-   * @param {AttendanceFindUniqueArgs} args - Arguments to find a Attendance
+   * @param {attendanceFindUniqueArgs} args - Arguments to find a Attendance
    * @example
    * // Get one Attendance
    * const attendance = await prisma.attendance.findUnique({
@@ -472,12 +472,12 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   }
    * })
    */
-  findUnique<T extends AttendanceFindUniqueArgs>(args: Prisma.SelectSubset<T, AttendanceFindUniqueArgs<ExtArgs>>): Prisma.Prisma__AttendanceClient<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  findUnique<T extends attendanceFindUniqueArgs>(args: Prisma.SelectSubset<T, attendanceFindUniqueArgs<ExtArgs>>): Prisma.Prisma__attendanceClient<runtime.Types.Result.GetResult<Prisma.$attendancePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find one Attendance that matches the filter or throw an error with `error.code='P2025'`
    * if no matches were found.
-   * @param {AttendanceFindUniqueOrThrowArgs} args - Arguments to find a Attendance
+   * @param {attendanceFindUniqueOrThrowArgs} args - Arguments to find a Attendance
    * @example
    * // Get one Attendance
    * const attendance = await prisma.attendance.findUniqueOrThrow({
@@ -486,13 +486,13 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   }
    * })
    */
-  findUniqueOrThrow<T extends AttendanceFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, AttendanceFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__AttendanceClient<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  findUniqueOrThrow<T extends attendanceFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, attendanceFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__attendanceClient<runtime.Types.Result.GetResult<Prisma.$attendancePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find the first Attendance that matches the filter.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AttendanceFindFirstArgs} args - Arguments to find a Attendance
+   * @param {attendanceFindFirstArgs} args - Arguments to find a Attendance
    * @example
    * // Get one Attendance
    * const attendance = await prisma.attendance.findFirst({
@@ -501,14 +501,14 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   }
    * })
    */
-  findFirst<T extends AttendanceFindFirstArgs>(args?: Prisma.SelectSubset<T, AttendanceFindFirstArgs<ExtArgs>>): Prisma.Prisma__AttendanceClient<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  findFirst<T extends attendanceFindFirstArgs>(args?: Prisma.SelectSubset<T, attendanceFindFirstArgs<ExtArgs>>): Prisma.Prisma__attendanceClient<runtime.Types.Result.GetResult<Prisma.$attendancePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find the first Attendance that matches the filter or
    * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AttendanceFindFirstOrThrowArgs} args - Arguments to find a Attendance
+   * @param {attendanceFindFirstOrThrowArgs} args - Arguments to find a Attendance
    * @example
    * // Get one Attendance
    * const attendance = await prisma.attendance.findFirstOrThrow({
@@ -517,13 +517,13 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   }
    * })
    */
-  findFirstOrThrow<T extends AttendanceFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, AttendanceFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__AttendanceClient<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  findFirstOrThrow<T extends attendanceFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, attendanceFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__attendanceClient<runtime.Types.Result.GetResult<Prisma.$attendancePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find zero or more Attendances that matches the filter.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AttendanceFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @param {attendanceFindManyArgs} args - Arguments to filter and select certain fields only.
    * @example
    * // Get all Attendances
    * const attendances = await prisma.attendance.findMany()
@@ -535,11 +535,11 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * const attendanceWithIdOnly = await prisma.attendance.findMany({ select: { id: true } })
    * 
    */
-  findMany<T extends AttendanceFindManyArgs>(args?: Prisma.SelectSubset<T, AttendanceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+  findMany<T extends attendanceFindManyArgs>(args?: Prisma.SelectSubset<T, attendanceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$attendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
   /**
    * Create a Attendance.
-   * @param {AttendanceCreateArgs} args - Arguments to create a Attendance.
+   * @param {attendanceCreateArgs} args - Arguments to create a Attendance.
    * @example
    * // Create one Attendance
    * const Attendance = await prisma.attendance.create({
@@ -549,11 +549,11 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * })
    * 
    */
-  create<T extends AttendanceCreateArgs>(args: Prisma.SelectSubset<T, AttendanceCreateArgs<ExtArgs>>): Prisma.Prisma__AttendanceClient<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  create<T extends attendanceCreateArgs>(args: Prisma.SelectSubset<T, attendanceCreateArgs<ExtArgs>>): Prisma.Prisma__attendanceClient<runtime.Types.Result.GetResult<Prisma.$attendancePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Create many Attendances.
-   * @param {AttendanceCreateManyArgs} args - Arguments to create many Attendances.
+   * @param {attendanceCreateManyArgs} args - Arguments to create many Attendances.
    * @example
    * // Create many Attendances
    * const attendance = await prisma.attendance.createMany({
@@ -563,11 +563,11 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * })
    *     
    */
-  createMany<T extends AttendanceCreateManyArgs>(args?: Prisma.SelectSubset<T, AttendanceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  createMany<T extends attendanceCreateManyArgs>(args?: Prisma.SelectSubset<T, attendanceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Delete a Attendance.
-   * @param {AttendanceDeleteArgs} args - Arguments to delete one Attendance.
+   * @param {attendanceDeleteArgs} args - Arguments to delete one Attendance.
    * @example
    * // Delete one Attendance
    * const Attendance = await prisma.attendance.delete({
@@ -577,11 +577,11 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * })
    * 
    */
-  delete<T extends AttendanceDeleteArgs>(args: Prisma.SelectSubset<T, AttendanceDeleteArgs<ExtArgs>>): Prisma.Prisma__AttendanceClient<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  delete<T extends attendanceDeleteArgs>(args: Prisma.SelectSubset<T, attendanceDeleteArgs<ExtArgs>>): Prisma.Prisma__attendanceClient<runtime.Types.Result.GetResult<Prisma.$attendancePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Update one Attendance.
-   * @param {AttendanceUpdateArgs} args - Arguments to update one Attendance.
+   * @param {attendanceUpdateArgs} args - Arguments to update one Attendance.
    * @example
    * // Update one Attendance
    * const attendance = await prisma.attendance.update({
@@ -594,11 +594,11 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * })
    * 
    */
-  update<T extends AttendanceUpdateArgs>(args: Prisma.SelectSubset<T, AttendanceUpdateArgs<ExtArgs>>): Prisma.Prisma__AttendanceClient<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  update<T extends attendanceUpdateArgs>(args: Prisma.SelectSubset<T, attendanceUpdateArgs<ExtArgs>>): Prisma.Prisma__attendanceClient<runtime.Types.Result.GetResult<Prisma.$attendancePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Delete zero or more Attendances.
-   * @param {AttendanceDeleteManyArgs} args - Arguments to filter Attendances to delete.
+   * @param {attendanceDeleteManyArgs} args - Arguments to filter Attendances to delete.
    * @example
    * // Delete a few Attendances
    * const { count } = await prisma.attendance.deleteMany({
@@ -608,13 +608,13 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * })
    * 
    */
-  deleteMany<T extends AttendanceDeleteManyArgs>(args?: Prisma.SelectSubset<T, AttendanceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  deleteMany<T extends attendanceDeleteManyArgs>(args?: Prisma.SelectSubset<T, attendanceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Update zero or more Attendances.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AttendanceUpdateManyArgs} args - Arguments to update one or more rows.
+   * @param {attendanceUpdateManyArgs} args - Arguments to update one or more rows.
    * @example
    * // Update many Attendances
    * const attendance = await prisma.attendance.updateMany({
@@ -627,11 +627,11 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * })
    * 
    */
-  updateMany<T extends AttendanceUpdateManyArgs>(args: Prisma.SelectSubset<T, AttendanceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  updateMany<T extends attendanceUpdateManyArgs>(args: Prisma.SelectSubset<T, attendanceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Create or update one Attendance.
-   * @param {AttendanceUpsertArgs} args - Arguments to update or create a Attendance.
+   * @param {attendanceUpsertArgs} args - Arguments to update or create a Attendance.
    * @example
    * // Update or create a Attendance
    * const attendance = await prisma.attendance.upsert({
@@ -646,14 +646,14 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   }
    * })
    */
-  upsert<T extends AttendanceUpsertArgs>(args: Prisma.SelectSubset<T, AttendanceUpsertArgs<ExtArgs>>): Prisma.Prisma__AttendanceClient<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  upsert<T extends attendanceUpsertArgs>(args: Prisma.SelectSubset<T, attendanceUpsertArgs<ExtArgs>>): Prisma.Prisma__attendanceClient<runtime.Types.Result.GetResult<Prisma.$attendancePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
   /**
    * Count the number of Attendances.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AttendanceCountArgs} args - Arguments to filter Attendances to count.
+   * @param {attendanceCountArgs} args - Arguments to filter Attendances to count.
    * @example
    * // Count the number of Attendances
    * const count = await prisma.attendance.count({
@@ -662,8 +662,8 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   }
    * })
   **/
-  count<T extends AttendanceCountArgs>(
-    args?: Prisma.Subset<T, AttendanceCountArgs>,
+  count<T extends attendanceCountArgs>(
+    args?: Prisma.Subset<T, attendanceCountArgs>,
   ): Prisma.PrismaPromise<
     T extends runtime.Types.Utils.Record<'select', any>
       ? T['select'] extends true
@@ -702,7 +702,7 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * Group by Attendance.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AttendanceGroupByArgs} args - Group by arguments.
+   * @param {attendanceGroupByArgs} args - Group by arguments.
    * @example
    * // Group by city, order by createdAt, get count
    * const result = await prisma.user.groupBy({
@@ -717,14 +717,14 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * 
   **/
   groupBy<
-    T extends AttendanceGroupByArgs,
+    T extends attendanceGroupByArgs,
     HasSelectOrTake extends Prisma.Or<
       Prisma.Extends<'skip', Prisma.Keys<T>>,
       Prisma.Extends<'take', Prisma.Keys<T>>
     >,
     OrderByArg extends Prisma.True extends HasSelectOrTake
-      ? { orderBy: AttendanceGroupByArgs['orderBy'] }
-      : { orderBy?: AttendanceGroupByArgs['orderBy'] },
+      ? { orderBy: attendanceGroupByArgs['orderBy'] }
+      : { orderBy?: attendanceGroupByArgs['orderBy'] },
     OrderFields extends Prisma.ExcludeUnderscoreKeys<Prisma.Keys<Prisma.MaybeTupleToUnion<T['orderBy']>>>,
     ByFields extends Prisma.MaybeTupleToUnion<T['by']>,
     ByValid extends Prisma.Has<ByFields, OrderFields>,
@@ -773,22 +773,22 @@ export interface AttendanceDelegate<ExtArgs extends runtime.Types.Extensions.Int
           ? never
           : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
       }[OrderFields]
-  >(args: Prisma.SubsetIntersection<T, AttendanceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAttendanceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  >(args: Prisma.SubsetIntersection<T, attendanceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAttendanceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
 /**
- * Fields of the Attendance model
+ * Fields of the attendance model
  */
-readonly fields: AttendanceFieldRefs;
+readonly fields: attendanceFieldRefs;
 }
 
 /**
- * The delegate class that acts as a "Promise-like" for Attendance.
+ * The delegate class that acts as a "Promise-like" for attendance.
  * Why is this prefixed with `Prisma__`?
  * Because we want to prevent naming conflicts as mentioned in
  * https://github.com/prisma/prisma-client-js/issues/707
  */
-export interface Prisma__AttendanceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+export interface Prisma__attendanceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  assignment<T extends Prisma.AssignmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AssignmentDefaultArgs<ExtArgs>>): Prisma.Prisma__AssignmentClient<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  assignment<T extends Prisma.assignmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.assignmentDefaultArgs<ExtArgs>>): Prisma.Prisma__assignmentClient<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -815,374 +815,374 @@ export interface Prisma__AttendanceClient<T, Null = never, ExtArgs extends runti
 
 
 /**
- * Fields of the Attendance model
+ * Fields of the attendance model
  */
-export interface AttendanceFieldRefs {
-  readonly id: Prisma.FieldRef<"Attendance", 'Int'>
-  readonly assignmentId: Prisma.FieldRef<"Attendance", 'Int'>
-  readonly confirmedAt: Prisma.FieldRef<"Attendance", 'DateTime'>
-  readonly notes: Prisma.FieldRef<"Attendance", 'String'>
+export interface attendanceFieldRefs {
+  readonly id: Prisma.FieldRef<"attendance", 'Int'>
+  readonly assignmentId: Prisma.FieldRef<"attendance", 'Int'>
+  readonly confirmedAt: Prisma.FieldRef<"attendance", 'DateTime'>
+  readonly notes: Prisma.FieldRef<"attendance", 'String'>
 }
     
 
 // Custom InputTypes
 /**
- * Attendance findUnique
+ * attendance findUnique
  */
-export type AttendanceFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type attendanceFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Attendance
+   * Select specific fields to fetch from the attendance
    */
-  select?: Prisma.AttendanceSelect<ExtArgs> | null
+  select?: Prisma.attendanceSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Attendance
+   * Omit specific fields from the attendance
    */
-  omit?: Prisma.AttendanceOmit<ExtArgs> | null
+  omit?: Prisma.attendanceOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AttendanceInclude<ExtArgs> | null
+  include?: Prisma.attendanceInclude<ExtArgs> | null
   /**
-   * Filter, which Attendance to fetch.
+   * Filter, which attendance to fetch.
    */
-  where: Prisma.AttendanceWhereUniqueInput
+  where: Prisma.attendanceWhereUniqueInput
 }
 
 /**
- * Attendance findUniqueOrThrow
+ * attendance findUniqueOrThrow
  */
-export type AttendanceFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type attendanceFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Attendance
+   * Select specific fields to fetch from the attendance
    */
-  select?: Prisma.AttendanceSelect<ExtArgs> | null
+  select?: Prisma.attendanceSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Attendance
+   * Omit specific fields from the attendance
    */
-  omit?: Prisma.AttendanceOmit<ExtArgs> | null
+  omit?: Prisma.attendanceOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AttendanceInclude<ExtArgs> | null
+  include?: Prisma.attendanceInclude<ExtArgs> | null
   /**
-   * Filter, which Attendance to fetch.
+   * Filter, which attendance to fetch.
    */
-  where: Prisma.AttendanceWhereUniqueInput
+  where: Prisma.attendanceWhereUniqueInput
 }
 
 /**
- * Attendance findFirst
+ * attendance findFirst
  */
-export type AttendanceFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type attendanceFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Attendance
+   * Select specific fields to fetch from the attendance
    */
-  select?: Prisma.AttendanceSelect<ExtArgs> | null
+  select?: Prisma.attendanceSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Attendance
+   * Omit specific fields from the attendance
    */
-  omit?: Prisma.AttendanceOmit<ExtArgs> | null
+  omit?: Prisma.attendanceOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AttendanceInclude<ExtArgs> | null
+  include?: Prisma.attendanceInclude<ExtArgs> | null
   /**
-   * Filter, which Attendance to fetch.
+   * Filter, which attendance to fetch.
    */
-  where?: Prisma.AttendanceWhereInput
+  where?: Prisma.attendanceWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
    * 
-   * Determine the order of Attendances to fetch.
+   * Determine the order of attendances to fetch.
    */
-  orderBy?: Prisma.AttendanceOrderByWithRelationInput | Prisma.AttendanceOrderByWithRelationInput[]
+  orderBy?: Prisma.attendanceOrderByWithRelationInput | Prisma.attendanceOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
    * 
-   * Sets the position for searching for Attendances.
+   * Sets the position for searching for attendances.
    */
-  cursor?: Prisma.AttendanceWhereUniqueInput
+  cursor?: Prisma.attendanceWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Attendances from the position of the cursor.
+   * Take `±n` attendances from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Skip the first `n` Attendances.
+   * Skip the first `n` attendances.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
    * 
-   * Filter by unique combinations of Attendances.
+   * Filter by unique combinations of attendances.
    */
   distinct?: Prisma.AttendanceScalarFieldEnum | Prisma.AttendanceScalarFieldEnum[]
 }
 
 /**
- * Attendance findFirstOrThrow
+ * attendance findFirstOrThrow
  */
-export type AttendanceFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type attendanceFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Attendance
+   * Select specific fields to fetch from the attendance
    */
-  select?: Prisma.AttendanceSelect<ExtArgs> | null
+  select?: Prisma.attendanceSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Attendance
+   * Omit specific fields from the attendance
    */
-  omit?: Prisma.AttendanceOmit<ExtArgs> | null
+  omit?: Prisma.attendanceOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AttendanceInclude<ExtArgs> | null
+  include?: Prisma.attendanceInclude<ExtArgs> | null
   /**
-   * Filter, which Attendance to fetch.
+   * Filter, which attendance to fetch.
    */
-  where?: Prisma.AttendanceWhereInput
+  where?: Prisma.attendanceWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
    * 
-   * Determine the order of Attendances to fetch.
+   * Determine the order of attendances to fetch.
    */
-  orderBy?: Prisma.AttendanceOrderByWithRelationInput | Prisma.AttendanceOrderByWithRelationInput[]
+  orderBy?: Prisma.attendanceOrderByWithRelationInput | Prisma.attendanceOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
    * 
-   * Sets the position for searching for Attendances.
+   * Sets the position for searching for attendances.
    */
-  cursor?: Prisma.AttendanceWhereUniqueInput
+  cursor?: Prisma.attendanceWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Attendances from the position of the cursor.
+   * Take `±n` attendances from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Skip the first `n` Attendances.
+   * Skip the first `n` attendances.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
    * 
-   * Filter by unique combinations of Attendances.
+   * Filter by unique combinations of attendances.
    */
   distinct?: Prisma.AttendanceScalarFieldEnum | Prisma.AttendanceScalarFieldEnum[]
 }
 
 /**
- * Attendance findMany
+ * attendance findMany
  */
-export type AttendanceFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type attendanceFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Attendance
+   * Select specific fields to fetch from the attendance
    */
-  select?: Prisma.AttendanceSelect<ExtArgs> | null
+  select?: Prisma.attendanceSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Attendance
+   * Omit specific fields from the attendance
    */
-  omit?: Prisma.AttendanceOmit<ExtArgs> | null
+  omit?: Prisma.attendanceOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AttendanceInclude<ExtArgs> | null
+  include?: Prisma.attendanceInclude<ExtArgs> | null
   /**
-   * Filter, which Attendances to fetch.
+   * Filter, which attendances to fetch.
    */
-  where?: Prisma.AttendanceWhereInput
+  where?: Prisma.attendanceWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
    * 
-   * Determine the order of Attendances to fetch.
+   * Determine the order of attendances to fetch.
    */
-  orderBy?: Prisma.AttendanceOrderByWithRelationInput | Prisma.AttendanceOrderByWithRelationInput[]
+  orderBy?: Prisma.attendanceOrderByWithRelationInput | Prisma.attendanceOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
    * 
-   * Sets the position for listing Attendances.
+   * Sets the position for listing attendances.
    */
-  cursor?: Prisma.AttendanceWhereUniqueInput
+  cursor?: Prisma.attendanceWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Attendances from the position of the cursor.
+   * Take `±n` attendances from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Skip the first `n` Attendances.
+   * Skip the first `n` attendances.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
    * 
-   * Filter by unique combinations of Attendances.
+   * Filter by unique combinations of attendances.
    */
   distinct?: Prisma.AttendanceScalarFieldEnum | Prisma.AttendanceScalarFieldEnum[]
 }
 
 /**
- * Attendance create
+ * attendance create
  */
-export type AttendanceCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type attendanceCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Attendance
+   * Select specific fields to fetch from the attendance
    */
-  select?: Prisma.AttendanceSelect<ExtArgs> | null
+  select?: Prisma.attendanceSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Attendance
+   * Omit specific fields from the attendance
    */
-  omit?: Prisma.AttendanceOmit<ExtArgs> | null
+  omit?: Prisma.attendanceOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AttendanceInclude<ExtArgs> | null
+  include?: Prisma.attendanceInclude<ExtArgs> | null
   /**
-   * The data needed to create a Attendance.
+   * The data needed to create a attendance.
    */
-  data: Prisma.XOR<Prisma.AttendanceCreateInput, Prisma.AttendanceUncheckedCreateInput>
+  data: Prisma.XOR<Prisma.attendanceCreateInput, Prisma.attendanceUncheckedCreateInput>
 }
 
 /**
- * Attendance createMany
+ * attendance createMany
  */
-export type AttendanceCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type attendanceCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * The data used to create many Attendances.
+   * The data used to create many attendances.
    */
-  data: Prisma.AttendanceCreateManyInput | Prisma.AttendanceCreateManyInput[]
+  data: Prisma.attendanceCreateManyInput | Prisma.attendanceCreateManyInput[]
   skipDuplicates?: boolean
 }
 
 /**
- * Attendance update
+ * attendance update
  */
-export type AttendanceUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type attendanceUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Attendance
+   * Select specific fields to fetch from the attendance
    */
-  select?: Prisma.AttendanceSelect<ExtArgs> | null
+  select?: Prisma.attendanceSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Attendance
+   * Omit specific fields from the attendance
    */
-  omit?: Prisma.AttendanceOmit<ExtArgs> | null
+  omit?: Prisma.attendanceOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AttendanceInclude<ExtArgs> | null
+  include?: Prisma.attendanceInclude<ExtArgs> | null
   /**
-   * The data needed to update a Attendance.
+   * The data needed to update a attendance.
    */
-  data: Prisma.XOR<Prisma.AttendanceUpdateInput, Prisma.AttendanceUncheckedUpdateInput>
+  data: Prisma.XOR<Prisma.attendanceUpdateInput, Prisma.attendanceUncheckedUpdateInput>
   /**
-   * Choose, which Attendance to update.
+   * Choose, which attendance to update.
    */
-  where: Prisma.AttendanceWhereUniqueInput
+  where: Prisma.attendanceWhereUniqueInput
 }
 
 /**
- * Attendance updateMany
+ * attendance updateMany
  */
-export type AttendanceUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type attendanceUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * The data used to update Attendances.
+   * The data used to update attendances.
    */
-  data: Prisma.XOR<Prisma.AttendanceUpdateManyMutationInput, Prisma.AttendanceUncheckedUpdateManyInput>
+  data: Prisma.XOR<Prisma.attendanceUpdateManyMutationInput, Prisma.attendanceUncheckedUpdateManyInput>
   /**
-   * Filter which Attendances to update
+   * Filter which attendances to update
    */
-  where?: Prisma.AttendanceWhereInput
+  where?: Prisma.attendanceWhereInput
   /**
-   * Limit how many Attendances to update.
+   * Limit how many attendances to update.
    */
   limit?: number
 }
 
 /**
- * Attendance upsert
+ * attendance upsert
  */
-export type AttendanceUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type attendanceUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Attendance
+   * Select specific fields to fetch from the attendance
    */
-  select?: Prisma.AttendanceSelect<ExtArgs> | null
+  select?: Prisma.attendanceSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Attendance
+   * Omit specific fields from the attendance
    */
-  omit?: Prisma.AttendanceOmit<ExtArgs> | null
+  omit?: Prisma.attendanceOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AttendanceInclude<ExtArgs> | null
+  include?: Prisma.attendanceInclude<ExtArgs> | null
   /**
-   * The filter to search for the Attendance to update in case it exists.
+   * The filter to search for the attendance to update in case it exists.
    */
-  where: Prisma.AttendanceWhereUniqueInput
+  where: Prisma.attendanceWhereUniqueInput
   /**
-   * In case the Attendance found by the `where` argument doesn't exist, create a new Attendance with this data.
+   * In case the attendance found by the `where` argument doesn't exist, create a new attendance with this data.
    */
-  create: Prisma.XOR<Prisma.AttendanceCreateInput, Prisma.AttendanceUncheckedCreateInput>
+  create: Prisma.XOR<Prisma.attendanceCreateInput, Prisma.attendanceUncheckedCreateInput>
   /**
-   * In case the Attendance was found with the provided `where` argument, update it with this data.
+   * In case the attendance was found with the provided `where` argument, update it with this data.
    */
-  update: Prisma.XOR<Prisma.AttendanceUpdateInput, Prisma.AttendanceUncheckedUpdateInput>
+  update: Prisma.XOR<Prisma.attendanceUpdateInput, Prisma.attendanceUncheckedUpdateInput>
 }
 
 /**
- * Attendance delete
+ * attendance delete
  */
-export type AttendanceDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type attendanceDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Attendance
+   * Select specific fields to fetch from the attendance
    */
-  select?: Prisma.AttendanceSelect<ExtArgs> | null
+  select?: Prisma.attendanceSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Attendance
+   * Omit specific fields from the attendance
    */
-  omit?: Prisma.AttendanceOmit<ExtArgs> | null
+  omit?: Prisma.attendanceOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AttendanceInclude<ExtArgs> | null
+  include?: Prisma.attendanceInclude<ExtArgs> | null
   /**
-   * Filter which Attendance to delete.
+   * Filter which attendance to delete.
    */
-  where: Prisma.AttendanceWhereUniqueInput
+  where: Prisma.attendanceWhereUniqueInput
 }
 
 /**
- * Attendance deleteMany
+ * attendance deleteMany
  */
-export type AttendanceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type attendanceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Filter which Attendances to delete
+   * Filter which attendances to delete
    */
-  where?: Prisma.AttendanceWhereInput
+  where?: Prisma.attendanceWhereInput
   /**
-   * Limit how many Attendances to delete.
+   * Limit how many attendances to delete.
    */
   limit?: number
 }
 
 /**
- * Attendance without action
+ * attendance without action
  */
-export type AttendanceDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type attendanceDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Attendance
+   * Select specific fields to fetch from the attendance
    */
-  select?: Prisma.AttendanceSelect<ExtArgs> | null
+  select?: Prisma.attendanceSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Attendance
+   * Omit specific fields from the attendance
    */
-  omit?: Prisma.AttendanceOmit<ExtArgs> | null
+  omit?: Prisma.attendanceOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AttendanceInclude<ExtArgs> | null
+  include?: Prisma.attendanceInclude<ExtArgs> | null
 }

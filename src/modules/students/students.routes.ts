@@ -1,6 +1,5 @@
 
 import { Router } from "express";
-import { UserRole } from "../../generated/prisma/client";
 import { authenticate, authorize } from "../../middleware/authGuard";
 import { getMyProfile } from "./students.controller";
 
@@ -16,7 +15,7 @@ const router = Router();
 router.get(
   "/me",
   authenticate,
-  authorize(UserRole.STUDENT),
+  authorize("STUDENT"),
   getMyProfile
 );
 
@@ -24,7 +23,7 @@ router.get(
 router.post(
   "/me/schedules",
   authenticate,
-  authorize(UserRole.STUDENT),
+  authorize("STUDENT"),
   createScheduleController
 );
 
@@ -32,7 +31,7 @@ router.post(
 router.get(
   "/me/schedules",
   authenticate,
-  authorize(UserRole.STUDENT),
+  authorize("STUDENT"),
   getMySchedulesController
 );
 

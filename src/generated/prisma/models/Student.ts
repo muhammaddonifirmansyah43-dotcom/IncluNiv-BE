@@ -4,7 +4,7 @@
 // biome-ignore-all lint: generated file
 // @ts-nocheck 
 /*
- * This file exports the `Student` model and its related types.
+ * This file exports the `student` model and its related types.
  *
  * 🟢 You can import this file directly.
  */
@@ -13,10 +13,10 @@ import type * as $Enums from "../enums.js"
 import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
- * Model Student
+ * Model student
  * 
  */
-export type StudentModel = runtime.Types.Result.DefaultSelection<Prisma.$StudentPayload>
+export type studentModel = runtime.Types.Result.DefaultSelection<Prisma.$studentPayload>
 
 export type AggregateStudent = {
   _count: StudentCountAggregateOutputType | null
@@ -41,8 +41,8 @@ export type StudentMinAggregateOutputType = {
   userId: number | null
   studentCode: string | null
   department: string | null
-  disabilityType: string | null
   supportNeeds: string | null
+  disabilityType: string | null
 }
 
 export type StudentMaxAggregateOutputType = {
@@ -50,8 +50,8 @@ export type StudentMaxAggregateOutputType = {
   userId: number | null
   studentCode: string | null
   department: string | null
-  disabilityType: string | null
   supportNeeds: string | null
+  disabilityType: string | null
 }
 
 export type StudentCountAggregateOutputType = {
@@ -59,8 +59,8 @@ export type StudentCountAggregateOutputType = {
   userId: number
   studentCode: number
   department: number
-  disabilityType: number
   supportNeeds: number
+  disabilityType: number
   _all: number
 }
 
@@ -80,8 +80,8 @@ export type StudentMinAggregateInputType = {
   userId?: true
   studentCode?: true
   department?: true
-  disabilityType?: true
   supportNeeds?: true
+  disabilityType?: true
 }
 
 export type StudentMaxAggregateInputType = {
@@ -89,8 +89,8 @@ export type StudentMaxAggregateInputType = {
   userId?: true
   studentCode?: true
   department?: true
-  disabilityType?: true
   supportNeeds?: true
+  disabilityType?: true
 }
 
 export type StudentCountAggregateInputType = {
@@ -98,44 +98,44 @@ export type StudentCountAggregateInputType = {
   userId?: true
   studentCode?: true
   department?: true
-  disabilityType?: true
   supportNeeds?: true
+  disabilityType?: true
   _all?: true
 }
 
 export type StudentAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Filter which Student to aggregate.
+   * Filter which student to aggregate.
    */
-  where?: Prisma.StudentWhereInput
+  where?: Prisma.studentWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
    * 
-   * Determine the order of Students to fetch.
+   * Determine the order of students to fetch.
    */
-  orderBy?: Prisma.StudentOrderByWithRelationInput | Prisma.StudentOrderByWithRelationInput[]
+  orderBy?: Prisma.studentOrderByWithRelationInput | Prisma.studentOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
    * 
    * Sets the start position
    */
-  cursor?: Prisma.StudentWhereUniqueInput
+  cursor?: Prisma.studentWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Students from the position of the cursor.
+   * Take `±n` students from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Skip the first `n` Students.
+   * Skip the first `n` students.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Count returned Students
+   * Count returned students
   **/
   _count?: true | StudentCountAggregateInputType
   /**
@@ -175,11 +175,11 @@ export type GetStudentAggregateType<T extends StudentAggregateArgs> = {
 
 
 
-export type StudentGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.StudentWhereInput
-  orderBy?: Prisma.StudentOrderByWithAggregationInput | Prisma.StudentOrderByWithAggregationInput[]
+export type studentGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.studentWhereInput
+  orderBy?: Prisma.studentOrderByWithAggregationInput | Prisma.studentOrderByWithAggregationInput[]
   by: Prisma.StudentScalarFieldEnum[] | Prisma.StudentScalarFieldEnum
-  having?: Prisma.StudentScalarWhereWithAggregatesInput
+  having?: Prisma.studentScalarWhereWithAggregatesInput
   take?: number
   skip?: number
   _count?: StudentCountAggregateInputType | true
@@ -194,8 +194,8 @@ export type StudentGroupByOutputType = {
   userId: number
   studentCode: string | null
   department: string | null
-  disabilityType: string | null
   supportNeeds: string | null
+  disabilityType: string | null
   _count: StudentCountAggregateOutputType | null
   _avg: StudentAvgAggregateOutputType | null
   _sum: StudentSumAggregateOutputType | null
@@ -218,332 +218,332 @@ export type GetStudentGroupByPayload<T extends StudentGroupByArgs> = Prisma.Pris
 
 
 
-export type StudentWhereInput = {
-  AND?: Prisma.StudentWhereInput | Prisma.StudentWhereInput[]
-  OR?: Prisma.StudentWhereInput[]
-  NOT?: Prisma.StudentWhereInput | Prisma.StudentWhereInput[]
-  id?: Prisma.IntFilter<"Student"> | number
-  userId?: Prisma.IntFilter<"Student"> | number
-  studentCode?: Prisma.StringNullableFilter<"Student"> | string | null
-  department?: Prisma.StringNullableFilter<"Student"> | string | null
-  disabilityType?: Prisma.StringNullableFilter<"Student"> | string | null
-  supportNeeds?: Prisma.StringNullableFilter<"Student"> | string | null
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  assignments?: Prisma.AssignmentListRelationFilter
+export type studentWhereInput = {
+  AND?: Prisma.studentWhereInput | Prisma.studentWhereInput[]
+  OR?: Prisma.studentWhereInput[]
+  NOT?: Prisma.studentWhereInput | Prisma.studentWhereInput[]
+  id?: Prisma.IntFilter<"student"> | number
+  userId?: Prisma.IntFilter<"student"> | number
+  studentCode?: Prisma.StringNullableFilter<"student"> | string | null
+  department?: Prisma.StringNullableFilter<"student"> | string | null
+  supportNeeds?: Prisma.StringNullableFilter<"student"> | string | null
+  disabilityType?: Prisma.StringNullableFilter<"student"> | string | null
+  assignment?: Prisma.AssignmentListRelationFilter
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }
 
-export type StudentOrderByWithRelationInput = {
+export type studentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   studentCode?: Prisma.SortOrderInput | Prisma.SortOrder
   department?: Prisma.SortOrderInput | Prisma.SortOrder
-  disabilityType?: Prisma.SortOrderInput | Prisma.SortOrder
   supportNeeds?: Prisma.SortOrderInput | Prisma.SortOrder
-  user?: Prisma.UserOrderByWithRelationInput
-  assignments?: Prisma.AssignmentOrderByRelationAggregateInput
-  _relevance?: Prisma.StudentOrderByRelevanceInput
+  disabilityType?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignment?: Prisma.assignmentOrderByRelationAggregateInput
+  user?: Prisma.userOrderByWithRelationInput
+  _relevance?: Prisma.studentOrderByRelevanceInput
 }
 
-export type StudentWhereUniqueInput = Prisma.AtLeast<{
+export type studentWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   userId?: number
   studentCode?: string
-  AND?: Prisma.StudentWhereInput | Prisma.StudentWhereInput[]
-  OR?: Prisma.StudentWhereInput[]
-  NOT?: Prisma.StudentWhereInput | Prisma.StudentWhereInput[]
-  department?: Prisma.StringNullableFilter<"Student"> | string | null
-  disabilityType?: Prisma.StringNullableFilter<"Student"> | string | null
-  supportNeeds?: Prisma.StringNullableFilter<"Student"> | string | null
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  assignments?: Prisma.AssignmentListRelationFilter
+  AND?: Prisma.studentWhereInput | Prisma.studentWhereInput[]
+  OR?: Prisma.studentWhereInput[]
+  NOT?: Prisma.studentWhereInput | Prisma.studentWhereInput[]
+  department?: Prisma.StringNullableFilter<"student"> | string | null
+  supportNeeds?: Prisma.StringNullableFilter<"student"> | string | null
+  disabilityType?: Prisma.StringNullableFilter<"student"> | string | null
+  assignment?: Prisma.AssignmentListRelationFilter
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }, "id" | "userId" | "studentCode">
 
-export type StudentOrderByWithAggregationInput = {
+export type studentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   studentCode?: Prisma.SortOrderInput | Prisma.SortOrder
   department?: Prisma.SortOrderInput | Prisma.SortOrder
-  disabilityType?: Prisma.SortOrderInput | Prisma.SortOrder
   supportNeeds?: Prisma.SortOrderInput | Prisma.SortOrder
-  _count?: Prisma.StudentCountOrderByAggregateInput
-  _avg?: Prisma.StudentAvgOrderByAggregateInput
-  _max?: Prisma.StudentMaxOrderByAggregateInput
-  _min?: Prisma.StudentMinOrderByAggregateInput
-  _sum?: Prisma.StudentSumOrderByAggregateInput
+  disabilityType?: Prisma.SortOrderInput | Prisma.SortOrder
+  _count?: Prisma.studentCountOrderByAggregateInput
+  _avg?: Prisma.studentAvgOrderByAggregateInput
+  _max?: Prisma.studentMaxOrderByAggregateInput
+  _min?: Prisma.studentMinOrderByAggregateInput
+  _sum?: Prisma.studentSumOrderByAggregateInput
 }
 
-export type StudentScalarWhereWithAggregatesInput = {
-  AND?: Prisma.StudentScalarWhereWithAggregatesInput | Prisma.StudentScalarWhereWithAggregatesInput[]
-  OR?: Prisma.StudentScalarWhereWithAggregatesInput[]
-  NOT?: Prisma.StudentScalarWhereWithAggregatesInput | Prisma.StudentScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Student"> | number
-  userId?: Prisma.IntWithAggregatesFilter<"Student"> | number
-  studentCode?: Prisma.StringNullableWithAggregatesFilter<"Student"> | string | null
-  department?: Prisma.StringNullableWithAggregatesFilter<"Student"> | string | null
-  disabilityType?: Prisma.StringNullableWithAggregatesFilter<"Student"> | string | null
-  supportNeeds?: Prisma.StringNullableWithAggregatesFilter<"Student"> | string | null
+export type studentScalarWhereWithAggregatesInput = {
+  AND?: Prisma.studentScalarWhereWithAggregatesInput | Prisma.studentScalarWhereWithAggregatesInput[]
+  OR?: Prisma.studentScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.studentScalarWhereWithAggregatesInput | Prisma.studentScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter<"student"> | number
+  userId?: Prisma.IntWithAggregatesFilter<"student"> | number
+  studentCode?: Prisma.StringNullableWithAggregatesFilter<"student"> | string | null
+  department?: Prisma.StringNullableWithAggregatesFilter<"student"> | string | null
+  supportNeeds?: Prisma.StringNullableWithAggregatesFilter<"student"> | string | null
+  disabilityType?: Prisma.StringNullableWithAggregatesFilter<"student"> | string | null
 }
 
-export type StudentCreateInput = {
+export type studentCreateInput = {
   studentCode?: string | null
   department?: string | null
-  disabilityType?: string | null
   supportNeeds?: string | null
-  user: Prisma.UserCreateNestedOneWithoutStudentInput
-  assignments?: Prisma.AssignmentCreateNestedManyWithoutStudentInput
+  disabilityType?: string | null
+  assignment?: Prisma.assignmentCreateNestedManyWithoutStudentInput
+  user: Prisma.userCreateNestedOneWithoutStudentInput
 }
 
-export type StudentUncheckedCreateInput = {
+export type studentUncheckedCreateInput = {
   id?: number
   userId: number
   studentCode?: string | null
   department?: string | null
-  disabilityType?: string | null
   supportNeeds?: string | null
-  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutStudentInput
+  disabilityType?: string | null
+  assignment?: Prisma.assignmentUncheckedCreateNestedManyWithoutStudentInput
 }
 
-export type StudentUpdateInput = {
+export type studentUpdateInput = {
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   supportNeeds?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  user?: Prisma.UserUpdateOneRequiredWithoutStudentNestedInput
-  assignments?: Prisma.AssignmentUpdateManyWithoutStudentNestedInput
+  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.assignmentUpdateManyWithoutStudentNestedInput
+  user?: Prisma.userUpdateOneRequiredWithoutStudentNestedInput
 }
 
-export type StudentUncheckedUpdateInput = {
+export type studentUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   supportNeeds?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutStudentNestedInput
+  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.assignmentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
-export type StudentCreateManyInput = {
+export type studentCreateManyInput = {
   id?: number
   userId: number
   studentCode?: string | null
   department?: string | null
-  disabilityType?: string | null
   supportNeeds?: string | null
+  disabilityType?: string | null
 }
 
-export type StudentUpdateManyMutationInput = {
+export type studentUpdateManyMutationInput = {
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   supportNeeds?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
-export type StudentUncheckedUpdateManyInput = {
+export type studentUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   supportNeeds?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
-export type StudentNullableScalarRelationFilter = {
-  is?: Prisma.StudentWhereInput | null
-  isNot?: Prisma.StudentWhereInput | null
+export type StudentScalarRelationFilter = {
+  is?: Prisma.studentWhereInput
+  isNot?: Prisma.studentWhereInput
 }
 
-export type StudentOrderByRelevanceInput = {
-  fields: Prisma.StudentOrderByRelevanceFieldEnum | Prisma.StudentOrderByRelevanceFieldEnum[]
+export type studentOrderByRelevanceInput = {
+  fields: Prisma.studentOrderByRelevanceFieldEnum | Prisma.studentOrderByRelevanceFieldEnum[]
   sort: Prisma.SortOrder
   search: string
 }
 
-export type StudentCountOrderByAggregateInput = {
+export type studentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   studentCode?: Prisma.SortOrder
   department?: Prisma.SortOrder
-  disabilityType?: Prisma.SortOrder
   supportNeeds?: Prisma.SortOrder
+  disabilityType?: Prisma.SortOrder
 }
 
-export type StudentAvgOrderByAggregateInput = {
+export type studentAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
 }
 
-export type StudentMaxOrderByAggregateInput = {
+export type studentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   studentCode?: Prisma.SortOrder
   department?: Prisma.SortOrder
-  disabilityType?: Prisma.SortOrder
   supportNeeds?: Prisma.SortOrder
+  disabilityType?: Prisma.SortOrder
 }
 
-export type StudentMinOrderByAggregateInput = {
+export type studentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   studentCode?: Prisma.SortOrder
   department?: Prisma.SortOrder
-  disabilityType?: Prisma.SortOrder
   supportNeeds?: Prisma.SortOrder
+  disabilityType?: Prisma.SortOrder
 }
 
-export type StudentSumOrderByAggregateInput = {
+export type studentSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
 }
 
-export type StudentScalarRelationFilter = {
-  is?: Prisma.StudentWhereInput
-  isNot?: Prisma.StudentWhereInput
+export type StudentNullableScalarRelationFilter = {
+  is?: Prisma.studentWhereInput | null
+  isNot?: Prisma.studentWhereInput | null
 }
 
-export type StudentCreateNestedOneWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.StudentCreateWithoutUserInput, Prisma.StudentUncheckedCreateWithoutUserInput>
-  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutUserInput
-  connect?: Prisma.StudentWhereUniqueInput
+export type studentCreateNestedOneWithoutAssignmentInput = {
+  create?: Prisma.XOR<Prisma.studentCreateWithoutAssignmentInput, Prisma.studentUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.studentCreateOrConnectWithoutAssignmentInput
+  connect?: Prisma.studentWhereUniqueInput
 }
 
-export type StudentUncheckedCreateNestedOneWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.StudentCreateWithoutUserInput, Prisma.StudentUncheckedCreateWithoutUserInput>
-  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutUserInput
-  connect?: Prisma.StudentWhereUniqueInput
+export type studentUpdateOneRequiredWithoutAssignmentNestedInput = {
+  create?: Prisma.XOR<Prisma.studentCreateWithoutAssignmentInput, Prisma.studentUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.studentCreateOrConnectWithoutAssignmentInput
+  upsert?: Prisma.studentUpsertWithoutAssignmentInput
+  connect?: Prisma.studentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.studentUpdateToOneWithWhereWithoutAssignmentInput, Prisma.studentUpdateWithoutAssignmentInput>, Prisma.studentUncheckedUpdateWithoutAssignmentInput>
 }
 
-export type StudentUpdateOneWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.StudentCreateWithoutUserInput, Prisma.StudentUncheckedCreateWithoutUserInput>
-  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutUserInput
-  upsert?: Prisma.StudentUpsertWithoutUserInput
-  disconnect?: Prisma.StudentWhereInput | boolean
-  delete?: Prisma.StudentWhereInput | boolean
-  connect?: Prisma.StudentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutUserInput, Prisma.StudentUpdateWithoutUserInput>, Prisma.StudentUncheckedUpdateWithoutUserInput>
+export type studentCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.studentCreateWithoutUserInput, Prisma.studentUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.studentCreateOrConnectWithoutUserInput
+  connect?: Prisma.studentWhereUniqueInput
 }
 
-export type StudentUncheckedUpdateOneWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.StudentCreateWithoutUserInput, Prisma.StudentUncheckedCreateWithoutUserInput>
-  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutUserInput
-  upsert?: Prisma.StudentUpsertWithoutUserInput
-  disconnect?: Prisma.StudentWhereInput | boolean
-  delete?: Prisma.StudentWhereInput | boolean
-  connect?: Prisma.StudentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutUserInput, Prisma.StudentUpdateWithoutUserInput>, Prisma.StudentUncheckedUpdateWithoutUserInput>
+export type studentUncheckedCreateNestedOneWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.studentCreateWithoutUserInput, Prisma.studentUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.studentCreateOrConnectWithoutUserInput
+  connect?: Prisma.studentWhereUniqueInput
 }
 
-export type StudentCreateNestedOneWithoutAssignmentsInput = {
-  create?: Prisma.XOR<Prisma.StudentCreateWithoutAssignmentsInput, Prisma.StudentUncheckedCreateWithoutAssignmentsInput>
-  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutAssignmentsInput
-  connect?: Prisma.StudentWhereUniqueInput
+export type studentUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.studentCreateWithoutUserInput, Prisma.studentUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.studentCreateOrConnectWithoutUserInput
+  upsert?: Prisma.studentUpsertWithoutUserInput
+  disconnect?: Prisma.studentWhereInput | boolean
+  delete?: Prisma.studentWhereInput | boolean
+  connect?: Prisma.studentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.studentUpdateToOneWithWhereWithoutUserInput, Prisma.studentUpdateWithoutUserInput>, Prisma.studentUncheckedUpdateWithoutUserInput>
 }
 
-export type StudentUpdateOneRequiredWithoutAssignmentsNestedInput = {
-  create?: Prisma.XOR<Prisma.StudentCreateWithoutAssignmentsInput, Prisma.StudentUncheckedCreateWithoutAssignmentsInput>
-  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutAssignmentsInput
-  upsert?: Prisma.StudentUpsertWithoutAssignmentsInput
-  connect?: Prisma.StudentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.StudentUpdateWithoutAssignmentsInput>, Prisma.StudentUncheckedUpdateWithoutAssignmentsInput>
+export type studentUncheckedUpdateOneWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.studentCreateWithoutUserInput, Prisma.studentUncheckedCreateWithoutUserInput>
+  connectOrCreate?: Prisma.studentCreateOrConnectWithoutUserInput
+  upsert?: Prisma.studentUpsertWithoutUserInput
+  disconnect?: Prisma.studentWhereInput | boolean
+  delete?: Prisma.studentWhereInput | boolean
+  connect?: Prisma.studentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.studentUpdateToOneWithWhereWithoutUserInput, Prisma.studentUpdateWithoutUserInput>, Prisma.studentUncheckedUpdateWithoutUserInput>
 }
 
-export type StudentCreateWithoutUserInput = {
+export type studentCreateWithoutAssignmentInput = {
   studentCode?: string | null
   department?: string | null
-  disabilityType?: string | null
   supportNeeds?: string | null
-  assignments?: Prisma.AssignmentCreateNestedManyWithoutStudentInput
-}
-
-export type StudentUncheckedCreateWithoutUserInput = {
-  id?: number
-  studentCode?: string | null
-  department?: string | null
   disabilityType?: string | null
-  supportNeeds?: string | null
-  assignments?: Prisma.AssignmentUncheckedCreateNestedManyWithoutStudentInput
+  user: Prisma.userCreateNestedOneWithoutStudentInput
 }
 
-export type StudentCreateOrConnectWithoutUserInput = {
-  where: Prisma.StudentWhereUniqueInput
-  create: Prisma.XOR<Prisma.StudentCreateWithoutUserInput, Prisma.StudentUncheckedCreateWithoutUserInput>
-}
-
-export type StudentUpsertWithoutUserInput = {
-  update: Prisma.XOR<Prisma.StudentUpdateWithoutUserInput, Prisma.StudentUncheckedUpdateWithoutUserInput>
-  create: Prisma.XOR<Prisma.StudentCreateWithoutUserInput, Prisma.StudentUncheckedCreateWithoutUserInput>
-  where?: Prisma.StudentWhereInput
-}
-
-export type StudentUpdateToOneWithWhereWithoutUserInput = {
-  where?: Prisma.StudentWhereInput
-  data: Prisma.XOR<Prisma.StudentUpdateWithoutUserInput, Prisma.StudentUncheckedUpdateWithoutUserInput>
-}
-
-export type StudentUpdateWithoutUserInput = {
-  studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  supportNeeds?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignments?: Prisma.AssignmentUpdateManyWithoutStudentNestedInput
-}
-
-export type StudentUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  supportNeeds?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignments?: Prisma.AssignmentUncheckedUpdateManyWithoutStudentNestedInput
-}
-
-export type StudentCreateWithoutAssignmentsInput = {
-  studentCode?: string | null
-  department?: string | null
-  disabilityType?: string | null
-  supportNeeds?: string | null
-  user: Prisma.UserCreateNestedOneWithoutStudentInput
-}
-
-export type StudentUncheckedCreateWithoutAssignmentsInput = {
+export type studentUncheckedCreateWithoutAssignmentInput = {
   id?: number
   userId: number
   studentCode?: string | null
   department?: string | null
-  disabilityType?: string | null
   supportNeeds?: string | null
+  disabilityType?: string | null
 }
 
-export type StudentCreateOrConnectWithoutAssignmentsInput = {
-  where: Prisma.StudentWhereUniqueInput
-  create: Prisma.XOR<Prisma.StudentCreateWithoutAssignmentsInput, Prisma.StudentUncheckedCreateWithoutAssignmentsInput>
+export type studentCreateOrConnectWithoutAssignmentInput = {
+  where: Prisma.studentWhereUniqueInput
+  create: Prisma.XOR<Prisma.studentCreateWithoutAssignmentInput, Prisma.studentUncheckedCreateWithoutAssignmentInput>
 }
 
-export type StudentUpsertWithoutAssignmentsInput = {
-  update: Prisma.XOR<Prisma.StudentUpdateWithoutAssignmentsInput, Prisma.StudentUncheckedUpdateWithoutAssignmentsInput>
-  create: Prisma.XOR<Prisma.StudentCreateWithoutAssignmentsInput, Prisma.StudentUncheckedCreateWithoutAssignmentsInput>
-  where?: Prisma.StudentWhereInput
+export type studentUpsertWithoutAssignmentInput = {
+  update: Prisma.XOR<Prisma.studentUpdateWithoutAssignmentInput, Prisma.studentUncheckedUpdateWithoutAssignmentInput>
+  create: Prisma.XOR<Prisma.studentCreateWithoutAssignmentInput, Prisma.studentUncheckedCreateWithoutAssignmentInput>
+  where?: Prisma.studentWhereInput
 }
 
-export type StudentUpdateToOneWithWhereWithoutAssignmentsInput = {
-  where?: Prisma.StudentWhereInput
-  data: Prisma.XOR<Prisma.StudentUpdateWithoutAssignmentsInput, Prisma.StudentUncheckedUpdateWithoutAssignmentsInput>
+export type studentUpdateToOneWithWhereWithoutAssignmentInput = {
+  where?: Prisma.studentWhereInput
+  data: Prisma.XOR<Prisma.studentUpdateWithoutAssignmentInput, Prisma.studentUncheckedUpdateWithoutAssignmentInput>
 }
 
-export type StudentUpdateWithoutAssignmentsInput = {
+export type studentUpdateWithoutAssignmentInput = {
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   supportNeeds?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  user?: Prisma.UserUpdateOneRequiredWithoutStudentNestedInput
+  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.userUpdateOneRequiredWithoutStudentNestedInput
 }
 
-export type StudentUncheckedUpdateWithoutAssignmentsInput = {
+export type studentUncheckedUpdateWithoutAssignmentInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   supportNeeds?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type studentCreateWithoutUserInput = {
+  studentCode?: string | null
+  department?: string | null
+  supportNeeds?: string | null
+  disabilityType?: string | null
+  assignment?: Prisma.assignmentCreateNestedManyWithoutStudentInput
+}
+
+export type studentUncheckedCreateWithoutUserInput = {
+  id?: number
+  studentCode?: string | null
+  department?: string | null
+  supportNeeds?: string | null
+  disabilityType?: string | null
+  assignment?: Prisma.assignmentUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type studentCreateOrConnectWithoutUserInput = {
+  where: Prisma.studentWhereUniqueInput
+  create: Prisma.XOR<Prisma.studentCreateWithoutUserInput, Prisma.studentUncheckedCreateWithoutUserInput>
+}
+
+export type studentUpsertWithoutUserInput = {
+  update: Prisma.XOR<Prisma.studentUpdateWithoutUserInput, Prisma.studentUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.studentCreateWithoutUserInput, Prisma.studentUncheckedCreateWithoutUserInput>
+  where?: Prisma.studentWhereInput
+}
+
+export type studentUpdateToOneWithWhereWithoutUserInput = {
+  where?: Prisma.studentWhereInput
+  data: Prisma.XOR<Prisma.studentUpdateWithoutUserInput, Prisma.studentUncheckedUpdateWithoutUserInput>
+}
+
+export type studentUpdateWithoutUserInput = {
+  studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportNeeds?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.assignmentUpdateManyWithoutStudentNestedInput
+}
+
+export type studentUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  studentCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportNeeds?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disabilityType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignment?: Prisma.assignmentUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 
@@ -552,11 +552,11 @@ export type StudentUncheckedUpdateWithoutAssignmentsInput = {
  */
 
 export type StudentCountOutputType = {
-  assignments: number
+  assignment: number
 }
 
 export type StudentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  assignments?: boolean | StudentCountOutputTypeCountAssignmentsArgs
+  assignment?: boolean | StudentCountOutputTypeCountAssignmentArgs
 }
 
 /**
@@ -572,70 +572,70 @@ export type StudentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
 /**
  * StudentCountOutputType without action
  */
-export type StudentCountOutputTypeCountAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AssignmentWhereInput
+export type StudentCountOutputTypeCountAssignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.assignmentWhereInput
 }
 
 
-export type StudentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+export type studentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   studentCode?: boolean
   department?: boolean
-  disabilityType?: boolean
   supportNeeds?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  assignments?: boolean | Prisma.Student$assignmentsArgs<ExtArgs>
+  disabilityType?: boolean
+  assignment?: boolean | Prisma.student$assignmentArgs<ExtArgs>
+  user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["student"]>
 
 
 
-export type StudentSelectScalar = {
+export type studentSelectScalar = {
   id?: boolean
   userId?: boolean
   studentCode?: boolean
   department?: boolean
-  disabilityType?: boolean
   supportNeeds?: boolean
+  disabilityType?: boolean
 }
 
-export type StudentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "studentCode" | "department" | "disabilityType" | "supportNeeds", ExtArgs["result"]["student"]>
-export type StudentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  assignments?: boolean | Prisma.Student$assignmentsArgs<ExtArgs>
+export type studentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "studentCode" | "department" | "supportNeeds" | "disabilityType", ExtArgs["result"]["student"]>
+export type studentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  assignment?: boolean | Prisma.student$assignmentArgs<ExtArgs>
+  user?: boolean | Prisma.userDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }
 
-export type $StudentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  name: "Student"
+export type $studentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  name: "student"
   objects: {
-    user: Prisma.$UserPayload<ExtArgs>
-    assignments: Prisma.$AssignmentPayload<ExtArgs>[]
+    assignment: Prisma.$assignmentPayload<ExtArgs>[]
+    user: Prisma.$userPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     userId: number
     studentCode: string | null
     department: string | null
-    disabilityType: string | null
     supportNeeds: string | null
+    disabilityType: string | null
   }, ExtArgs["result"]["student"]>
   composites: {}
 }
 
-export type StudentGetPayload<S extends boolean | null | undefined | StudentDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$StudentPayload, S>
+export type studentGetPayload<S extends boolean | null | undefined | studentDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$studentPayload, S>
 
-export type StudentCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
-  Omit<StudentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+export type studentCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
+  Omit<studentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
     select?: StudentCountAggregateInputType | true
   }
 
-export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-  [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Student'], meta: { name: 'Student' } }
+export interface studentDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+  [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['student'], meta: { name: 'student' } }
   /**
    * Find zero or one Student that matches the filter.
-   * @param {StudentFindUniqueArgs} args - Arguments to find a Student
+   * @param {studentFindUniqueArgs} args - Arguments to find a Student
    * @example
    * // Get one Student
    * const student = await prisma.student.findUnique({
@@ -644,12 +644,12 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    *   }
    * })
    */
-  findUnique<T extends StudentFindUniqueArgs>(args: Prisma.SelectSubset<T, StudentFindUniqueArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  findUnique<T extends studentFindUniqueArgs>(args: Prisma.SelectSubset<T, studentFindUniqueArgs<ExtArgs>>): Prisma.Prisma__studentClient<runtime.Types.Result.GetResult<Prisma.$studentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find one Student that matches the filter or throw an error with `error.code='P2025'`
    * if no matches were found.
-   * @param {StudentFindUniqueOrThrowArgs} args - Arguments to find a Student
+   * @param {studentFindUniqueOrThrowArgs} args - Arguments to find a Student
    * @example
    * // Get one Student
    * const student = await prisma.student.findUniqueOrThrow({
@@ -658,13 +658,13 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    *   }
    * })
    */
-  findUniqueOrThrow<T extends StudentFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, StudentFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  findUniqueOrThrow<T extends studentFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, studentFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__studentClient<runtime.Types.Result.GetResult<Prisma.$studentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find the first Student that matches the filter.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {StudentFindFirstArgs} args - Arguments to find a Student
+   * @param {studentFindFirstArgs} args - Arguments to find a Student
    * @example
    * // Get one Student
    * const student = await prisma.student.findFirst({
@@ -673,14 +673,14 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    *   }
    * })
    */
-  findFirst<T extends StudentFindFirstArgs>(args?: Prisma.SelectSubset<T, StudentFindFirstArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  findFirst<T extends studentFindFirstArgs>(args?: Prisma.SelectSubset<T, studentFindFirstArgs<ExtArgs>>): Prisma.Prisma__studentClient<runtime.Types.Result.GetResult<Prisma.$studentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find the first Student that matches the filter or
    * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {StudentFindFirstOrThrowArgs} args - Arguments to find a Student
+   * @param {studentFindFirstOrThrowArgs} args - Arguments to find a Student
    * @example
    * // Get one Student
    * const student = await prisma.student.findFirstOrThrow({
@@ -689,13 +689,13 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    *   }
    * })
    */
-  findFirstOrThrow<T extends StudentFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, StudentFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  findFirstOrThrow<T extends studentFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, studentFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__studentClient<runtime.Types.Result.GetResult<Prisma.$studentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find zero or more Students that matches the filter.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {StudentFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @param {studentFindManyArgs} args - Arguments to filter and select certain fields only.
    * @example
    * // Get all Students
    * const students = await prisma.student.findMany()
@@ -707,11 +707,11 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * const studentWithIdOnly = await prisma.student.findMany({ select: { id: true } })
    * 
    */
-  findMany<T extends StudentFindManyArgs>(args?: Prisma.SelectSubset<T, StudentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+  findMany<T extends studentFindManyArgs>(args?: Prisma.SelectSubset<T, studentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$studentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
   /**
    * Create a Student.
-   * @param {StudentCreateArgs} args - Arguments to create a Student.
+   * @param {studentCreateArgs} args - Arguments to create a Student.
    * @example
    * // Create one Student
    * const Student = await prisma.student.create({
@@ -721,11 +721,11 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * })
    * 
    */
-  create<T extends StudentCreateArgs>(args: Prisma.SelectSubset<T, StudentCreateArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  create<T extends studentCreateArgs>(args: Prisma.SelectSubset<T, studentCreateArgs<ExtArgs>>): Prisma.Prisma__studentClient<runtime.Types.Result.GetResult<Prisma.$studentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Create many Students.
-   * @param {StudentCreateManyArgs} args - Arguments to create many Students.
+   * @param {studentCreateManyArgs} args - Arguments to create many Students.
    * @example
    * // Create many Students
    * const student = await prisma.student.createMany({
@@ -735,11 +735,11 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * })
    *     
    */
-  createMany<T extends StudentCreateManyArgs>(args?: Prisma.SelectSubset<T, StudentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  createMany<T extends studentCreateManyArgs>(args?: Prisma.SelectSubset<T, studentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Delete a Student.
-   * @param {StudentDeleteArgs} args - Arguments to delete one Student.
+   * @param {studentDeleteArgs} args - Arguments to delete one Student.
    * @example
    * // Delete one Student
    * const Student = await prisma.student.delete({
@@ -749,11 +749,11 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * })
    * 
    */
-  delete<T extends StudentDeleteArgs>(args: Prisma.SelectSubset<T, StudentDeleteArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  delete<T extends studentDeleteArgs>(args: Prisma.SelectSubset<T, studentDeleteArgs<ExtArgs>>): Prisma.Prisma__studentClient<runtime.Types.Result.GetResult<Prisma.$studentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Update one Student.
-   * @param {StudentUpdateArgs} args - Arguments to update one Student.
+   * @param {studentUpdateArgs} args - Arguments to update one Student.
    * @example
    * // Update one Student
    * const student = await prisma.student.update({
@@ -766,11 +766,11 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * })
    * 
    */
-  update<T extends StudentUpdateArgs>(args: Prisma.SelectSubset<T, StudentUpdateArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  update<T extends studentUpdateArgs>(args: Prisma.SelectSubset<T, studentUpdateArgs<ExtArgs>>): Prisma.Prisma__studentClient<runtime.Types.Result.GetResult<Prisma.$studentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Delete zero or more Students.
-   * @param {StudentDeleteManyArgs} args - Arguments to filter Students to delete.
+   * @param {studentDeleteManyArgs} args - Arguments to filter Students to delete.
    * @example
    * // Delete a few Students
    * const { count } = await prisma.student.deleteMany({
@@ -780,13 +780,13 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * })
    * 
    */
-  deleteMany<T extends StudentDeleteManyArgs>(args?: Prisma.SelectSubset<T, StudentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  deleteMany<T extends studentDeleteManyArgs>(args?: Prisma.SelectSubset<T, studentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Update zero or more Students.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {StudentUpdateManyArgs} args - Arguments to update one or more rows.
+   * @param {studentUpdateManyArgs} args - Arguments to update one or more rows.
    * @example
    * // Update many Students
    * const student = await prisma.student.updateMany({
@@ -799,11 +799,11 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * })
    * 
    */
-  updateMany<T extends StudentUpdateManyArgs>(args: Prisma.SelectSubset<T, StudentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  updateMany<T extends studentUpdateManyArgs>(args: Prisma.SelectSubset<T, studentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Create or update one Student.
-   * @param {StudentUpsertArgs} args - Arguments to update or create a Student.
+   * @param {studentUpsertArgs} args - Arguments to update or create a Student.
    * @example
    * // Update or create a Student
    * const student = await prisma.student.upsert({
@@ -818,14 +818,14 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    *   }
    * })
    */
-  upsert<T extends StudentUpsertArgs>(args: Prisma.SelectSubset<T, StudentUpsertArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  upsert<T extends studentUpsertArgs>(args: Prisma.SelectSubset<T, studentUpsertArgs<ExtArgs>>): Prisma.Prisma__studentClient<runtime.Types.Result.GetResult<Prisma.$studentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
   /**
    * Count the number of Students.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {StudentCountArgs} args - Arguments to filter Students to count.
+   * @param {studentCountArgs} args - Arguments to filter Students to count.
    * @example
    * // Count the number of Students
    * const count = await prisma.student.count({
@@ -834,8 +834,8 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    *   }
    * })
   **/
-  count<T extends StudentCountArgs>(
-    args?: Prisma.Subset<T, StudentCountArgs>,
+  count<T extends studentCountArgs>(
+    args?: Prisma.Subset<T, studentCountArgs>,
   ): Prisma.PrismaPromise<
     T extends runtime.Types.Utils.Record<'select', any>
       ? T['select'] extends true
@@ -874,7 +874,7 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * Group by Student.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {StudentGroupByArgs} args - Group by arguments.
+   * @param {studentGroupByArgs} args - Group by arguments.
    * @example
    * // Group by city, order by createdAt, get count
    * const result = await prisma.user.groupBy({
@@ -889,14 +889,14 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * 
   **/
   groupBy<
-    T extends StudentGroupByArgs,
+    T extends studentGroupByArgs,
     HasSelectOrTake extends Prisma.Or<
       Prisma.Extends<'skip', Prisma.Keys<T>>,
       Prisma.Extends<'take', Prisma.Keys<T>>
     >,
     OrderByArg extends Prisma.True extends HasSelectOrTake
-      ? { orderBy: StudentGroupByArgs['orderBy'] }
-      : { orderBy?: StudentGroupByArgs['orderBy'] },
+      ? { orderBy: studentGroupByArgs['orderBy'] }
+      : { orderBy?: studentGroupByArgs['orderBy'] },
     OrderFields extends Prisma.ExcludeUnderscoreKeys<Prisma.Keys<Prisma.MaybeTupleToUnion<T['orderBy']>>>,
     ByFields extends Prisma.MaybeTupleToUnion<T['by']>,
     ByValid extends Prisma.Has<ByFields, OrderFields>,
@@ -945,23 +945,23 @@ export interface StudentDelegate<ExtArgs extends runtime.Types.Extensions.Intern
           ? never
           : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
       }[OrderFields]
-  >(args: Prisma.SubsetIntersection<T, StudentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStudentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  >(args: Prisma.SubsetIntersection<T, studentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStudentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
 /**
- * Fields of the Student model
+ * Fields of the student model
  */
-readonly fields: StudentFieldRefs;
+readonly fields: studentFieldRefs;
 }
 
 /**
- * The delegate class that acts as a "Promise-like" for Student.
+ * The delegate class that acts as a "Promise-like" for student.
  * Why is this prefixed with `Prisma__`?
  * Because we want to prevent naming conflicts as mentioned in
  * https://github.com/prisma/prisma-client-js/issues/707
  */
-export interface Prisma__StudentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+export interface Prisma__studentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  assignments<T extends Prisma.Student$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignment<T extends Prisma.student$assignmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.student$assignmentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  user<T extends Prisma.userDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.userDefaultArgs<ExtArgs>>): Prisma.Prisma__userClient<runtime.Types.Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -988,105 +988,209 @@ export interface Prisma__StudentClient<T, Null = never, ExtArgs extends runtime.
 
 
 /**
- * Fields of the Student model
+ * Fields of the student model
  */
-export interface StudentFieldRefs {
-  readonly id: Prisma.FieldRef<"Student", 'Int'>
-  readonly userId: Prisma.FieldRef<"Student", 'Int'>
-  readonly studentCode: Prisma.FieldRef<"Student", 'String'>
-  readonly department: Prisma.FieldRef<"Student", 'String'>
-  readonly disabilityType: Prisma.FieldRef<"Student", 'String'>
-  readonly supportNeeds: Prisma.FieldRef<"Student", 'String'>
+export interface studentFieldRefs {
+  readonly id: Prisma.FieldRef<"student", 'Int'>
+  readonly userId: Prisma.FieldRef<"student", 'Int'>
+  readonly studentCode: Prisma.FieldRef<"student", 'String'>
+  readonly department: Prisma.FieldRef<"student", 'String'>
+  readonly supportNeeds: Prisma.FieldRef<"student", 'String'>
+  readonly disabilityType: Prisma.FieldRef<"student", 'String'>
 }
     
 
 // Custom InputTypes
 /**
- * Student findUnique
+ * student findUnique
  */
-export type StudentFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type studentFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Student
+   * Select specific fields to fetch from the student
    */
-  select?: Prisma.StudentSelect<ExtArgs> | null
+  select?: Prisma.studentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Student
+   * Omit specific fields from the student
    */
-  omit?: Prisma.StudentOmit<ExtArgs> | null
+  omit?: Prisma.studentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.StudentInclude<ExtArgs> | null
+  include?: Prisma.studentInclude<ExtArgs> | null
   /**
-   * Filter, which Student to fetch.
+   * Filter, which student to fetch.
    */
-  where: Prisma.StudentWhereUniqueInput
+  where: Prisma.studentWhereUniqueInput
 }
 
 /**
- * Student findUniqueOrThrow
+ * student findUniqueOrThrow
  */
-export type StudentFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type studentFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Student
+   * Select specific fields to fetch from the student
    */
-  select?: Prisma.StudentSelect<ExtArgs> | null
+  select?: Prisma.studentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Student
+   * Omit specific fields from the student
    */
-  omit?: Prisma.StudentOmit<ExtArgs> | null
+  omit?: Prisma.studentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.StudentInclude<ExtArgs> | null
+  include?: Prisma.studentInclude<ExtArgs> | null
   /**
-   * Filter, which Student to fetch.
+   * Filter, which student to fetch.
    */
-  where: Prisma.StudentWhereUniqueInput
+  where: Prisma.studentWhereUniqueInput
 }
 
 /**
- * Student findFirst
+ * student findFirst
  */
-export type StudentFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type studentFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Student
+   * Select specific fields to fetch from the student
    */
-  select?: Prisma.StudentSelect<ExtArgs> | null
+  select?: Prisma.studentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Student
+   * Omit specific fields from the student
    */
-  omit?: Prisma.StudentOmit<ExtArgs> | null
+  omit?: Prisma.studentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.StudentInclude<ExtArgs> | null
+  include?: Prisma.studentInclude<ExtArgs> | null
   /**
-   * Filter, which Student to fetch.
+   * Filter, which student to fetch.
    */
-  where?: Prisma.StudentWhereInput
+  where?: Prisma.studentWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
    * 
-   * Determine the order of Students to fetch.
+   * Determine the order of students to fetch.
    */
-  orderBy?: Prisma.StudentOrderByWithRelationInput | Prisma.StudentOrderByWithRelationInput[]
+  orderBy?: Prisma.studentOrderByWithRelationInput | Prisma.studentOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
    * 
-   * Sets the position for searching for Students.
+   * Sets the position for searching for students.
    */
-  cursor?: Prisma.StudentWhereUniqueInput
+  cursor?: Prisma.studentWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Students from the position of the cursor.
+   * Take `±n` students from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Skip the first `n` Students.
+   * Skip the first `n` students.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of students.
+   */
+  distinct?: Prisma.StudentScalarFieldEnum | Prisma.StudentScalarFieldEnum[]
+}
+
+/**
+ * student findFirstOrThrow
+ */
+export type studentFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the student
+   */
+  select?: Prisma.studentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the student
+   */
+  omit?: Prisma.studentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.studentInclude<ExtArgs> | null
+  /**
+   * Filter, which student to fetch.
+   */
+  where?: Prisma.studentWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of students to fetch.
+   */
+  orderBy?: Prisma.studentOrderByWithRelationInput | Prisma.studentOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for students.
+   */
+  cursor?: Prisma.studentWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take `±n` students from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first `n` students.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of students.
+   */
+  distinct?: Prisma.StudentScalarFieldEnum | Prisma.StudentScalarFieldEnum[]
+}
+
+/**
+ * student findMany
+ */
+export type studentFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the student
+   */
+  select?: Prisma.studentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the student
+   */
+  omit?: Prisma.studentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.studentInclude<ExtArgs> | null
+  /**
+   * Filter, which students to fetch.
+   */
+  where?: Prisma.studentWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of students to fetch.
+   */
+  orderBy?: Prisma.studentOrderByWithRelationInput | Prisma.studentOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing students.
+   */
+  cursor?: Prisma.studentWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take `±n` students from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first `n` students.
    */
   skip?: number
   /**
@@ -1098,290 +1202,186 @@ export type StudentFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
- * Student findFirstOrThrow
+ * student create
  */
-export type StudentFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type studentCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Student
+   * Select specific fields to fetch from the student
    */
-  select?: Prisma.StudentSelect<ExtArgs> | null
+  select?: Prisma.studentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Student
+   * Omit specific fields from the student
    */
-  omit?: Prisma.StudentOmit<ExtArgs> | null
+  omit?: Prisma.studentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.StudentInclude<ExtArgs> | null
+  include?: Prisma.studentInclude<ExtArgs> | null
   /**
-   * Filter, which Student to fetch.
+   * The data needed to create a student.
    */
-  where?: Prisma.StudentWhereInput
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
-   * Determine the order of Students to fetch.
-   */
-  orderBy?: Prisma.StudentOrderByWithRelationInput | Prisma.StudentOrderByWithRelationInput[]
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
-   * Sets the position for searching for Students.
-   */
-  cursor?: Prisma.StudentWhereUniqueInput
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
-   * Take `±n` Students from the position of the cursor.
-   */
-  take?: number
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
-   * Skip the first `n` Students.
-   */
-  skip?: number
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   * 
-   * Filter by unique combinations of Students.
-   */
-  distinct?: Prisma.StudentScalarFieldEnum | Prisma.StudentScalarFieldEnum[]
+  data: Prisma.XOR<Prisma.studentCreateInput, Prisma.studentUncheckedCreateInput>
 }
 
 /**
- * Student findMany
+ * student createMany
  */
-export type StudentFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type studentCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Student
+   * The data used to create many students.
    */
-  select?: Prisma.StudentSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Student
-   */
-  omit?: Prisma.StudentOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.StudentInclude<ExtArgs> | null
-  /**
-   * Filter, which Students to fetch.
-   */
-  where?: Prisma.StudentWhereInput
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
-   * Determine the order of Students to fetch.
-   */
-  orderBy?: Prisma.StudentOrderByWithRelationInput | Prisma.StudentOrderByWithRelationInput[]
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
-   * Sets the position for listing Students.
-   */
-  cursor?: Prisma.StudentWhereUniqueInput
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
-   * Take `±n` Students from the position of the cursor.
-   */
-  take?: number
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
-   * Skip the first `n` Students.
-   */
-  skip?: number
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   * 
-   * Filter by unique combinations of Students.
-   */
-  distinct?: Prisma.StudentScalarFieldEnum | Prisma.StudentScalarFieldEnum[]
-}
-
-/**
- * Student create
- */
-export type StudentCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Student
-   */
-  select?: Prisma.StudentSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Student
-   */
-  omit?: Prisma.StudentOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.StudentInclude<ExtArgs> | null
-  /**
-   * The data needed to create a Student.
-   */
-  data: Prisma.XOR<Prisma.StudentCreateInput, Prisma.StudentUncheckedCreateInput>
-}
-
-/**
- * Student createMany
- */
-export type StudentCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to create many Students.
-   */
-  data: Prisma.StudentCreateManyInput | Prisma.StudentCreateManyInput[]
+  data: Prisma.studentCreateManyInput | Prisma.studentCreateManyInput[]
   skipDuplicates?: boolean
 }
 
 /**
- * Student update
+ * student update
  */
-export type StudentUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type studentUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Student
+   * Select specific fields to fetch from the student
    */
-  select?: Prisma.StudentSelect<ExtArgs> | null
+  select?: Prisma.studentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Student
+   * Omit specific fields from the student
    */
-  omit?: Prisma.StudentOmit<ExtArgs> | null
+  omit?: Prisma.studentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.StudentInclude<ExtArgs> | null
+  include?: Prisma.studentInclude<ExtArgs> | null
   /**
-   * The data needed to update a Student.
+   * The data needed to update a student.
    */
-  data: Prisma.XOR<Prisma.StudentUpdateInput, Prisma.StudentUncheckedUpdateInput>
+  data: Prisma.XOR<Prisma.studentUpdateInput, Prisma.studentUncheckedUpdateInput>
   /**
-   * Choose, which Student to update.
+   * Choose, which student to update.
    */
-  where: Prisma.StudentWhereUniqueInput
+  where: Prisma.studentWhereUniqueInput
 }
 
 /**
- * Student updateMany
+ * student updateMany
  */
-export type StudentUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type studentUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * The data used to update Students.
+   * The data used to update students.
    */
-  data: Prisma.XOR<Prisma.StudentUpdateManyMutationInput, Prisma.StudentUncheckedUpdateManyInput>
+  data: Prisma.XOR<Prisma.studentUpdateManyMutationInput, Prisma.studentUncheckedUpdateManyInput>
   /**
-   * Filter which Students to update
+   * Filter which students to update
    */
-  where?: Prisma.StudentWhereInput
+  where?: Prisma.studentWhereInput
   /**
-   * Limit how many Students to update.
+   * Limit how many students to update.
    */
   limit?: number
 }
 
 /**
- * Student upsert
+ * student upsert
  */
-export type StudentUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type studentUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Student
+   * Select specific fields to fetch from the student
    */
-  select?: Prisma.StudentSelect<ExtArgs> | null
+  select?: Prisma.studentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Student
+   * Omit specific fields from the student
    */
-  omit?: Prisma.StudentOmit<ExtArgs> | null
+  omit?: Prisma.studentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.StudentInclude<ExtArgs> | null
+  include?: Prisma.studentInclude<ExtArgs> | null
   /**
-   * The filter to search for the Student to update in case it exists.
+   * The filter to search for the student to update in case it exists.
    */
-  where: Prisma.StudentWhereUniqueInput
+  where: Prisma.studentWhereUniqueInput
   /**
-   * In case the Student found by the `where` argument doesn't exist, create a new Student with this data.
+   * In case the student found by the `where` argument doesn't exist, create a new student with this data.
    */
-  create: Prisma.XOR<Prisma.StudentCreateInput, Prisma.StudentUncheckedCreateInput>
+  create: Prisma.XOR<Prisma.studentCreateInput, Prisma.studentUncheckedCreateInput>
   /**
-   * In case the Student was found with the provided `where` argument, update it with this data.
+   * In case the student was found with the provided `where` argument, update it with this data.
    */
-  update: Prisma.XOR<Prisma.StudentUpdateInput, Prisma.StudentUncheckedUpdateInput>
+  update: Prisma.XOR<Prisma.studentUpdateInput, Prisma.studentUncheckedUpdateInput>
 }
 
 /**
- * Student delete
+ * student delete
  */
-export type StudentDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type studentDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Student
+   * Select specific fields to fetch from the student
    */
-  select?: Prisma.StudentSelect<ExtArgs> | null
+  select?: Prisma.studentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Student
+   * Omit specific fields from the student
    */
-  omit?: Prisma.StudentOmit<ExtArgs> | null
+  omit?: Prisma.studentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.StudentInclude<ExtArgs> | null
+  include?: Prisma.studentInclude<ExtArgs> | null
   /**
-   * Filter which Student to delete.
+   * Filter which student to delete.
    */
-  where: Prisma.StudentWhereUniqueInput
+  where: Prisma.studentWhereUniqueInput
 }
 
 /**
- * Student deleteMany
+ * student deleteMany
  */
-export type StudentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type studentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Filter which Students to delete
+   * Filter which students to delete
    */
-  where?: Prisma.StudentWhereInput
+  where?: Prisma.studentWhereInput
   /**
-   * Limit how many Students to delete.
+   * Limit how many students to delete.
    */
   limit?: number
 }
 
 /**
- * Student.assignments
+ * student.assignment
  */
-export type Student$assignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type student$assignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Assignment
+   * Select specific fields to fetch from the assignment
    */
-  select?: Prisma.AssignmentSelect<ExtArgs> | null
+  select?: Prisma.assignmentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Assignment
+   * Omit specific fields from the assignment
    */
-  omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  omit?: Prisma.assignmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssignmentInclude<ExtArgs> | null
-  where?: Prisma.AssignmentWhereInput
-  orderBy?: Prisma.AssignmentOrderByWithRelationInput | Prisma.AssignmentOrderByWithRelationInput[]
-  cursor?: Prisma.AssignmentWhereUniqueInput
+  include?: Prisma.assignmentInclude<ExtArgs> | null
+  where?: Prisma.assignmentWhereInput
+  orderBy?: Prisma.assignmentOrderByWithRelationInput | Prisma.assignmentOrderByWithRelationInput[]
+  cursor?: Prisma.assignmentWhereUniqueInput
   take?: number
   skip?: number
   distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
 }
 
 /**
- * Student without action
+ * student without action
  */
-export type StudentDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type studentDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Student
+   * Select specific fields to fetch from the student
    */
-  select?: Prisma.StudentSelect<ExtArgs> | null
+  select?: Prisma.studentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Student
+   * Omit specific fields from the student
    */
-  omit?: Prisma.StudentOmit<ExtArgs> | null
+  omit?: Prisma.studentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.StudentInclude<ExtArgs> | null
+  include?: Prisma.studentInclude<ExtArgs> | null
 }

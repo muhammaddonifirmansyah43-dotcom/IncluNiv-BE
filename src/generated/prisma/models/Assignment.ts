@@ -4,7 +4,7 @@
 // biome-ignore-all lint: generated file
 // @ts-nocheck 
 /*
- * This file exports the `Assignment` model and its related types.
+ * This file exports the `assignment` model and its related types.
  *
  * 🟢 You can import this file directly.
  */
@@ -13,10 +13,10 @@ import type * as $Enums from "../enums.js"
 import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
- * Model Assignment
+ * Model assignment
  * 
  */
-export type AssignmentModel = runtime.Types.Result.DefaultSelection<Prisma.$AssignmentPayload>
+export type assignmentModel = runtime.Types.Result.DefaultSelection<Prisma.$assignmentPayload>
 
 export type AggregateAssignment = {
   _count: AssignmentCountAggregateOutputType | null
@@ -45,7 +45,7 @@ export type AssignmentMinAggregateOutputType = {
   startAt: Date | null
   endAt: Date | null
   location: string | null
-  status: $Enums.AssignmentStatus | null
+  status: $Enums.assignment_status | null
   mentorAcceptedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -58,7 +58,7 @@ export type AssignmentMaxAggregateOutputType = {
   startAt: Date | null
   endAt: Date | null
   location: string | null
-  status: $Enums.AssignmentStatus | null
+  status: $Enums.assignment_status | null
   mentorAcceptedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -133,37 +133,37 @@ export type AssignmentCountAggregateInputType = {
 
 export type AssignmentAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Filter which Assignment to aggregate.
+   * Filter which assignment to aggregate.
    */
-  where?: Prisma.AssignmentWhereInput
+  where?: Prisma.assignmentWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
    * 
-   * Determine the order of Assignments to fetch.
+   * Determine the order of assignments to fetch.
    */
-  orderBy?: Prisma.AssignmentOrderByWithRelationInput | Prisma.AssignmentOrderByWithRelationInput[]
+  orderBy?: Prisma.assignmentOrderByWithRelationInput | Prisma.assignmentOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
    * 
    * Sets the start position
    */
-  cursor?: Prisma.AssignmentWhereUniqueInput
+  cursor?: Prisma.assignmentWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Assignments from the position of the cursor.
+   * Take `±n` assignments from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Skip the first `n` Assignments.
+   * Skip the first `n` assignments.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Count returned Assignments
+   * Count returned assignments
   **/
   _count?: true | AssignmentCountAggregateInputType
   /**
@@ -203,11 +203,11 @@ export type GetAssignmentAggregateType<T extends AssignmentAggregateArgs> = {
 
 
 
-export type AssignmentGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AssignmentWhereInput
-  orderBy?: Prisma.AssignmentOrderByWithAggregationInput | Prisma.AssignmentOrderByWithAggregationInput[]
+export type assignmentGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.assignmentWhereInput
+  orderBy?: Prisma.assignmentOrderByWithAggregationInput | Prisma.assignmentOrderByWithAggregationInput[]
   by: Prisma.AssignmentScalarFieldEnum[] | Prisma.AssignmentScalarFieldEnum
-  having?: Prisma.AssignmentScalarWhereWithAggregatesInput
+  having?: Prisma.assignmentScalarWhereWithAggregatesInput
   take?: number
   skip?: number
   _count?: AssignmentCountAggregateInputType | true
@@ -224,7 +224,7 @@ export type AssignmentGroupByOutputType = {
   startAt: Date
   endAt: Date
   location: string | null
-  status: $Enums.AssignmentStatus
+  status: $Enums.assignment_status
   mentorAcceptedAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -250,27 +250,27 @@ export type GetAssignmentGroupByPayload<T extends AssignmentGroupByArgs> = Prism
 
 
 
-export type AssignmentWhereInput = {
-  AND?: Prisma.AssignmentWhereInput | Prisma.AssignmentWhereInput[]
-  OR?: Prisma.AssignmentWhereInput[]
-  NOT?: Prisma.AssignmentWhereInput | Prisma.AssignmentWhereInput[]
-  id?: Prisma.IntFilter<"Assignment"> | number
-  studentId?: Prisma.IntFilter<"Assignment"> | number
-  mentorId?: Prisma.IntFilter<"Assignment"> | number
-  startAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
-  endAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
-  location?: Prisma.StringNullableFilter<"Assignment"> | string | null
-  status?: Prisma.EnumAssignmentStatusFilter<"Assignment"> | $Enums.AssignmentStatus
-  mentorAcceptedAt?: Prisma.DateTimeNullableFilter<"Assignment"> | Date | string | null
-  createdAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
-  student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
-  mentor?: Prisma.XOR<Prisma.MentorScalarRelationFilter, Prisma.MentorWhereInput>
-  permissions?: Prisma.PermissionListRelationFilter
-  attendance?: Prisma.XOR<Prisma.AttendanceNullableScalarRelationFilter, Prisma.AttendanceWhereInput> | null
+export type assignmentWhereInput = {
+  AND?: Prisma.assignmentWhereInput | Prisma.assignmentWhereInput[]
+  OR?: Prisma.assignmentWhereInput[]
+  NOT?: Prisma.assignmentWhereInput | Prisma.assignmentWhereInput[]
+  id?: Prisma.IntFilter<"assignment"> | number
+  studentId?: Prisma.IntFilter<"assignment"> | number
+  mentorId?: Prisma.IntFilter<"assignment"> | number
+  startAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  endAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  location?: Prisma.StringNullableFilter<"assignment"> | string | null
+  status?: Prisma.Enumassignment_statusFilter<"assignment"> | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.DateTimeNullableFilter<"assignment"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  mentor?: Prisma.XOR<Prisma.MentorScalarRelationFilter, Prisma.mentorWhereInput>
+  student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.studentWhereInput>
+  attendance?: Prisma.XOR<Prisma.AttendanceNullableScalarRelationFilter, Prisma.attendanceWhereInput> | null
+  permission?: Prisma.PermissionListRelationFilter
 }
 
-export type AssignmentOrderByWithRelationInput = {
+export type assignmentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   mentorId?: Prisma.SortOrder
@@ -281,34 +281,34 @@ export type AssignmentOrderByWithRelationInput = {
   mentorAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  student?: Prisma.StudentOrderByWithRelationInput
-  mentor?: Prisma.MentorOrderByWithRelationInput
-  permissions?: Prisma.PermissionOrderByRelationAggregateInput
-  attendance?: Prisma.AttendanceOrderByWithRelationInput
-  _relevance?: Prisma.AssignmentOrderByRelevanceInput
+  mentor?: Prisma.mentorOrderByWithRelationInput
+  student?: Prisma.studentOrderByWithRelationInput
+  attendance?: Prisma.attendanceOrderByWithRelationInput
+  permission?: Prisma.permissionOrderByRelationAggregateInput
+  _relevance?: Prisma.assignmentOrderByRelevanceInput
 }
 
-export type AssignmentWhereUniqueInput = Prisma.AtLeast<{
+export type assignmentWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  AND?: Prisma.AssignmentWhereInput | Prisma.AssignmentWhereInput[]
-  OR?: Prisma.AssignmentWhereInput[]
-  NOT?: Prisma.AssignmentWhereInput | Prisma.AssignmentWhereInput[]
-  studentId?: Prisma.IntFilter<"Assignment"> | number
-  mentorId?: Prisma.IntFilter<"Assignment"> | number
-  startAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
-  endAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
-  location?: Prisma.StringNullableFilter<"Assignment"> | string | null
-  status?: Prisma.EnumAssignmentStatusFilter<"Assignment"> | $Enums.AssignmentStatus
-  mentorAcceptedAt?: Prisma.DateTimeNullableFilter<"Assignment"> | Date | string | null
-  createdAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
-  student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.StudentWhereInput>
-  mentor?: Prisma.XOR<Prisma.MentorScalarRelationFilter, Prisma.MentorWhereInput>
-  permissions?: Prisma.PermissionListRelationFilter
-  attendance?: Prisma.XOR<Prisma.AttendanceNullableScalarRelationFilter, Prisma.AttendanceWhereInput> | null
+  AND?: Prisma.assignmentWhereInput | Prisma.assignmentWhereInput[]
+  OR?: Prisma.assignmentWhereInput[]
+  NOT?: Prisma.assignmentWhereInput | Prisma.assignmentWhereInput[]
+  studentId?: Prisma.IntFilter<"assignment"> | number
+  mentorId?: Prisma.IntFilter<"assignment"> | number
+  startAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  endAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  location?: Prisma.StringNullableFilter<"assignment"> | string | null
+  status?: Prisma.Enumassignment_statusFilter<"assignment"> | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.DateTimeNullableFilter<"assignment"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  mentor?: Prisma.XOR<Prisma.MentorScalarRelationFilter, Prisma.mentorWhereInput>
+  student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.studentWhereInput>
+  attendance?: Prisma.XOR<Prisma.AttendanceNullableScalarRelationFilter, Prisma.attendanceWhereInput> | null
+  permission?: Prisma.PermissionListRelationFilter
 }, "id">
 
-export type AssignmentOrderByWithAggregationInput = {
+export type assignmentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   mentorId?: Prisma.SortOrder
@@ -319,140 +319,130 @@ export type AssignmentOrderByWithAggregationInput = {
   mentorAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  _count?: Prisma.AssignmentCountOrderByAggregateInput
-  _avg?: Prisma.AssignmentAvgOrderByAggregateInput
-  _max?: Prisma.AssignmentMaxOrderByAggregateInput
-  _min?: Prisma.AssignmentMinOrderByAggregateInput
-  _sum?: Prisma.AssignmentSumOrderByAggregateInput
+  _count?: Prisma.assignmentCountOrderByAggregateInput
+  _avg?: Prisma.assignmentAvgOrderByAggregateInput
+  _max?: Prisma.assignmentMaxOrderByAggregateInput
+  _min?: Prisma.assignmentMinOrderByAggregateInput
+  _sum?: Prisma.assignmentSumOrderByAggregateInput
 }
 
-export type AssignmentScalarWhereWithAggregatesInput = {
-  AND?: Prisma.AssignmentScalarWhereWithAggregatesInput | Prisma.AssignmentScalarWhereWithAggregatesInput[]
-  OR?: Prisma.AssignmentScalarWhereWithAggregatesInput[]
-  NOT?: Prisma.AssignmentScalarWhereWithAggregatesInput | Prisma.AssignmentScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Assignment"> | number
-  studentId?: Prisma.IntWithAggregatesFilter<"Assignment"> | number
-  mentorId?: Prisma.IntWithAggregatesFilter<"Assignment"> | number
-  startAt?: Prisma.DateTimeWithAggregatesFilter<"Assignment"> | Date | string
-  endAt?: Prisma.DateTimeWithAggregatesFilter<"Assignment"> | Date | string
-  location?: Prisma.StringNullableWithAggregatesFilter<"Assignment"> | string | null
-  status?: Prisma.EnumAssignmentStatusWithAggregatesFilter<"Assignment"> | $Enums.AssignmentStatus
-  mentorAcceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Assignment"> | Date | string | null
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Assignment"> | Date | string
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Assignment"> | Date | string
+export type assignmentScalarWhereWithAggregatesInput = {
+  AND?: Prisma.assignmentScalarWhereWithAggregatesInput | Prisma.assignmentScalarWhereWithAggregatesInput[]
+  OR?: Prisma.assignmentScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.assignmentScalarWhereWithAggregatesInput | Prisma.assignmentScalarWhereWithAggregatesInput[]
+  id?: Prisma.IntWithAggregatesFilter<"assignment"> | number
+  studentId?: Prisma.IntWithAggregatesFilter<"assignment"> | number
+  mentorId?: Prisma.IntWithAggregatesFilter<"assignment"> | number
+  startAt?: Prisma.DateTimeWithAggregatesFilter<"assignment"> | Date | string
+  endAt?: Prisma.DateTimeWithAggregatesFilter<"assignment"> | Date | string
+  location?: Prisma.StringNullableWithAggregatesFilter<"assignment"> | string | null
+  status?: Prisma.Enumassignment_statusWithAggregatesFilter<"assignment"> | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"assignment"> | Date | string | null
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"assignment"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"assignment"> | Date | string
 }
 
-export type AssignmentCreateInput = {
+export type assignmentCreateInput = {
   startAt: Date | string
   endAt: Date | string
   location?: string | null
-  status?: $Enums.AssignmentStatus
+  status?: $Enums.assignment_status
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
-  student: Prisma.StudentCreateNestedOneWithoutAssignmentsInput
-  mentor: Prisma.MentorCreateNestedOneWithoutAssignmentsInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutAssignmentInput
-  attendance?: Prisma.AttendanceCreateNestedOneWithoutAssignmentInput
+  updatedAt: Date | string
+  mentor: Prisma.mentorCreateNestedOneWithoutAssignmentInput
+  student: Prisma.studentCreateNestedOneWithoutAssignmentInput
+  attendance?: Prisma.attendanceCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionCreateNestedManyWithoutAssignmentInput
 }
 
-export type AssignmentUncheckedCreateInput = {
+export type assignmentUncheckedCreateInput = {
   id?: number
   studentId: number
   mentorId: number
   startAt: Date | string
   endAt: Date | string
   location?: string | null
-  status?: $Enums.AssignmentStatus
+  status?: $Enums.assignment_status
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutAssignmentInput
-  attendance?: Prisma.AttendanceUncheckedCreateNestedOneWithoutAssignmentInput
+  updatedAt: Date | string
+  attendance?: Prisma.attendanceUncheckedCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
-export type AssignmentUpdateInput = {
+export type assignmentUpdateInput = {
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  student?: Prisma.StudentUpdateOneRequiredWithoutAssignmentsNestedInput
-  mentor?: Prisma.MentorUpdateOneRequiredWithoutAssignmentsNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutAssignmentNestedInput
-  attendance?: Prisma.AttendanceUpdateOneWithoutAssignmentNestedInput
+  mentor?: Prisma.mentorUpdateOneRequiredWithoutAssignmentNestedInput
+  student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
 }
 
-export type AssignmentUncheckedUpdateInput = {
+export type assignmentUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
   mentorId?: Prisma.IntFieldUpdateOperationsInput | number
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutAssignmentNestedInput
-  attendance?: Prisma.AttendanceUncheckedUpdateOneWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
-export type AssignmentCreateManyInput = {
+export type assignmentCreateManyInput = {
   id?: number
   studentId: number
   mentorId: number
   startAt: Date | string
   endAt: Date | string
   location?: string | null
-  status?: $Enums.AssignmentStatus
+  status?: $Enums.assignment_status
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
 }
 
-export type AssignmentUpdateManyMutationInput = {
+export type assignmentUpdateManyMutationInput = {
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type AssignmentUncheckedUpdateManyInput = {
+export type assignmentUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
   mentorId?: Prisma.IntFieldUpdateOperationsInput | number
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type AssignmentListRelationFilter = {
-  every?: Prisma.AssignmentWhereInput
-  some?: Prisma.AssignmentWhereInput
-  none?: Prisma.AssignmentWhereInput
-}
-
-export type AssignmentOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
-export type AssignmentOrderByRelevanceInput = {
-  fields: Prisma.AssignmentOrderByRelevanceFieldEnum | Prisma.AssignmentOrderByRelevanceFieldEnum[]
+export type assignmentOrderByRelevanceInput = {
+  fields: Prisma.assignmentOrderByRelevanceFieldEnum | Prisma.assignmentOrderByRelevanceFieldEnum[]
   sort: Prisma.SortOrder
   search: string
 }
 
-export type AssignmentCountOrderByAggregateInput = {
+export type assignmentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   mentorId?: Prisma.SortOrder
@@ -465,26 +455,13 @@ export type AssignmentCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type AssignmentAvgOrderByAggregateInput = {
+export type assignmentAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   mentorId?: Prisma.SortOrder
 }
 
-export type AssignmentMaxOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  studentId?: Prisma.SortOrder
-  mentorId?: Prisma.SortOrder
-  startAt?: Prisma.SortOrder
-  endAt?: Prisma.SortOrder
-  location?: Prisma.SortOrder
-  status?: Prisma.SortOrder
-  mentorAcceptedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-}
-
-export type AssignmentMinOrderByAggregateInput = {
+export type assignmentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   mentorId?: Prisma.SortOrder
@@ -497,503 +474,542 @@ export type AssignmentMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type AssignmentSumOrderByAggregateInput = {
+export type assignmentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
   mentorId?: Prisma.SortOrder
+  startAt?: Prisma.SortOrder
+  endAt?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  mentorAcceptedAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
-export type AssignmentNullableScalarRelationFilter = {
-  is?: Prisma.AssignmentWhereInput | null
-  isNot?: Prisma.AssignmentWhereInput | null
+export type assignmentSumOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  studentId?: Prisma.SortOrder
+  mentorId?: Prisma.SortOrder
 }
 
 export type AssignmentScalarRelationFilter = {
-  is?: Prisma.AssignmentWhereInput
-  isNot?: Prisma.AssignmentWhereInput
+  is?: Prisma.assignmentWhereInput
+  isNot?: Prisma.assignmentWhereInput
 }
 
-export type AssignmentCreateNestedManyWithoutStudentInput = {
-  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutStudentInput, Prisma.AssignmentUncheckedCreateWithoutStudentInput> | Prisma.AssignmentCreateWithoutStudentInput[] | Prisma.AssignmentUncheckedCreateWithoutStudentInput[]
-  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutStudentInput | Prisma.AssignmentCreateOrConnectWithoutStudentInput[]
-  createMany?: Prisma.AssignmentCreateManyStudentInputEnvelope
-  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+export type AssignmentListRelationFilter = {
+  every?: Prisma.assignmentWhereInput
+  some?: Prisma.assignmentWhereInput
+  none?: Prisma.assignmentWhereInput
 }
 
-export type AssignmentUncheckedCreateNestedManyWithoutStudentInput = {
-  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutStudentInput, Prisma.AssignmentUncheckedCreateWithoutStudentInput> | Prisma.AssignmentCreateWithoutStudentInput[] | Prisma.AssignmentUncheckedCreateWithoutStudentInput[]
-  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutStudentInput | Prisma.AssignmentCreateOrConnectWithoutStudentInput[]
-  createMany?: Prisma.AssignmentCreateManyStudentInputEnvelope
-  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+export type assignmentOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
-export type AssignmentUpdateManyWithoutStudentNestedInput = {
-  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutStudentInput, Prisma.AssignmentUncheckedCreateWithoutStudentInput> | Prisma.AssignmentCreateWithoutStudentInput[] | Prisma.AssignmentUncheckedCreateWithoutStudentInput[]
-  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutStudentInput | Prisma.AssignmentCreateOrConnectWithoutStudentInput[]
-  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutStudentInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutStudentInput[]
-  createMany?: Prisma.AssignmentCreateManyStudentInputEnvelope
-  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutStudentInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutStudentInput[]
-  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutStudentInput | Prisma.AssignmentUpdateManyWithWhereWithoutStudentInput[]
-  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+export type AssignmentNullableScalarRelationFilter = {
+  is?: Prisma.assignmentWhereInput | null
+  isNot?: Prisma.assignmentWhereInput | null
 }
 
-export type AssignmentUncheckedUpdateManyWithoutStudentNestedInput = {
-  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutStudentInput, Prisma.AssignmentUncheckedCreateWithoutStudentInput> | Prisma.AssignmentCreateWithoutStudentInput[] | Prisma.AssignmentUncheckedCreateWithoutStudentInput[]
-  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutStudentInput | Prisma.AssignmentCreateOrConnectWithoutStudentInput[]
-  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutStudentInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutStudentInput[]
-  createMany?: Prisma.AssignmentCreateManyStudentInputEnvelope
-  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutStudentInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutStudentInput[]
-  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutStudentInput | Prisma.AssignmentUpdateManyWithWhereWithoutStudentInput[]
-  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+export type DateTimeFieldUpdateOperationsInput = {
+  set?: Date | string
 }
 
-export type AssignmentCreateNestedManyWithoutMentorInput = {
-  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutMentorInput, Prisma.AssignmentUncheckedCreateWithoutMentorInput> | Prisma.AssignmentCreateWithoutMentorInput[] | Prisma.AssignmentUncheckedCreateWithoutMentorInput[]
-  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutMentorInput | Prisma.AssignmentCreateOrConnectWithoutMentorInput[]
-  createMany?: Prisma.AssignmentCreateManyMentorInputEnvelope
-  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
-export type AssignmentUncheckedCreateNestedManyWithoutMentorInput = {
-  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutMentorInput, Prisma.AssignmentUncheckedCreateWithoutMentorInput> | Prisma.AssignmentCreateWithoutMentorInput[] | Prisma.AssignmentUncheckedCreateWithoutMentorInput[]
-  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutMentorInput | Prisma.AssignmentCreateOrConnectWithoutMentorInput[]
-  createMany?: Prisma.AssignmentCreateManyMentorInputEnvelope
-  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-}
-
-export type AssignmentUpdateManyWithoutMentorNestedInput = {
-  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutMentorInput, Prisma.AssignmentUncheckedCreateWithoutMentorInput> | Prisma.AssignmentCreateWithoutMentorInput[] | Prisma.AssignmentUncheckedCreateWithoutMentorInput[]
-  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutMentorInput | Prisma.AssignmentCreateOrConnectWithoutMentorInput[]
-  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutMentorInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutMentorInput[]
-  createMany?: Prisma.AssignmentCreateManyMentorInputEnvelope
-  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutMentorInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutMentorInput[]
-  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutMentorInput | Prisma.AssignmentUpdateManyWithWhereWithoutMentorInput[]
-  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
-}
-
-export type AssignmentUncheckedUpdateManyWithoutMentorNestedInput = {
-  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutMentorInput, Prisma.AssignmentUncheckedCreateWithoutMentorInput> | Prisma.AssignmentCreateWithoutMentorInput[] | Prisma.AssignmentUncheckedCreateWithoutMentorInput[]
-  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutMentorInput | Prisma.AssignmentCreateOrConnectWithoutMentorInput[]
-  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutMentorInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutMentorInput[]
-  createMany?: Prisma.AssignmentCreateManyMentorInputEnvelope
-  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
-  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutMentorInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutMentorInput[]
-  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutMentorInput | Prisma.AssignmentUpdateManyWithWhereWithoutMentorInput[]
-  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
-}
-
-export type EnumAssignmentStatusFieldUpdateOperationsInput = {
-  set?: $Enums.AssignmentStatus
+export type Enumassignment_statusFieldUpdateOperationsInput = {
+  set?: $Enums.assignment_status
 }
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
-export type AssignmentCreateNestedOneWithoutPermissionsInput = {
-  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutPermissionsInput, Prisma.AssignmentUncheckedCreateWithoutPermissionsInput>
-  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutPermissionsInput
-  connect?: Prisma.AssignmentWhereUniqueInput
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
-export type AssignmentUpdateOneWithoutPermissionsNestedInput = {
-  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutPermissionsInput, Prisma.AssignmentUncheckedCreateWithoutPermissionsInput>
-  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutPermissionsInput
-  upsert?: Prisma.AssignmentUpsertWithoutPermissionsInput
-  disconnect?: Prisma.AssignmentWhereInput | boolean
-  delete?: Prisma.AssignmentWhereInput | boolean
-  connect?: Prisma.AssignmentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AssignmentUpdateToOneWithWhereWithoutPermissionsInput, Prisma.AssignmentUpdateWithoutPermissionsInput>, Prisma.AssignmentUncheckedUpdateWithoutPermissionsInput>
+export type assignmentCreateNestedOneWithoutAttendanceInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutAttendanceInput, Prisma.assignmentUncheckedCreateWithoutAttendanceInput>
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutAttendanceInput
+  connect?: Prisma.assignmentWhereUniqueInput
 }
 
-export type AssignmentCreateNestedOneWithoutAttendanceInput = {
-  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutAttendanceInput, Prisma.AssignmentUncheckedCreateWithoutAttendanceInput>
-  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutAttendanceInput
-  connect?: Prisma.AssignmentWhereUniqueInput
+export type assignmentUpdateOneRequiredWithoutAttendanceNestedInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutAttendanceInput, Prisma.assignmentUncheckedCreateWithoutAttendanceInput>
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutAttendanceInput
+  upsert?: Prisma.assignmentUpsertWithoutAttendanceInput
+  connect?: Prisma.assignmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.assignmentUpdateToOneWithWhereWithoutAttendanceInput, Prisma.assignmentUpdateWithoutAttendanceInput>, Prisma.assignmentUncheckedUpdateWithoutAttendanceInput>
 }
 
-export type AssignmentUpdateOneRequiredWithoutAttendanceNestedInput = {
-  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutAttendanceInput, Prisma.AssignmentUncheckedCreateWithoutAttendanceInput>
-  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutAttendanceInput
-  upsert?: Prisma.AssignmentUpsertWithoutAttendanceInput
-  connect?: Prisma.AssignmentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AssignmentUpdateToOneWithWhereWithoutAttendanceInput, Prisma.AssignmentUpdateWithoutAttendanceInput>, Prisma.AssignmentUncheckedUpdateWithoutAttendanceInput>
+export type assignmentCreateNestedManyWithoutMentorInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutMentorInput, Prisma.assignmentUncheckedCreateWithoutMentorInput> | Prisma.assignmentCreateWithoutMentorInput[] | Prisma.assignmentUncheckedCreateWithoutMentorInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutMentorInput | Prisma.assignmentCreateOrConnectWithoutMentorInput[]
+  createMany?: Prisma.assignmentCreateManyMentorInputEnvelope
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
 }
 
-export type AssignmentCreateWithoutStudentInput = {
+export type assignmentUncheckedCreateNestedManyWithoutMentorInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutMentorInput, Prisma.assignmentUncheckedCreateWithoutMentorInput> | Prisma.assignmentCreateWithoutMentorInput[] | Prisma.assignmentUncheckedCreateWithoutMentorInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutMentorInput | Prisma.assignmentCreateOrConnectWithoutMentorInput[]
+  createMany?: Prisma.assignmentCreateManyMentorInputEnvelope
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+}
+
+export type assignmentUpdateManyWithoutMentorNestedInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutMentorInput, Prisma.assignmentUncheckedCreateWithoutMentorInput> | Prisma.assignmentCreateWithoutMentorInput[] | Prisma.assignmentUncheckedCreateWithoutMentorInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutMentorInput | Prisma.assignmentCreateOrConnectWithoutMentorInput[]
+  upsert?: Prisma.assignmentUpsertWithWhereUniqueWithoutMentorInput | Prisma.assignmentUpsertWithWhereUniqueWithoutMentorInput[]
+  createMany?: Prisma.assignmentCreateManyMentorInputEnvelope
+  set?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  disconnect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  delete?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  update?: Prisma.assignmentUpdateWithWhereUniqueWithoutMentorInput | Prisma.assignmentUpdateWithWhereUniqueWithoutMentorInput[]
+  updateMany?: Prisma.assignmentUpdateManyWithWhereWithoutMentorInput | Prisma.assignmentUpdateManyWithWhereWithoutMentorInput[]
+  deleteMany?: Prisma.assignmentScalarWhereInput | Prisma.assignmentScalarWhereInput[]
+}
+
+export type assignmentUncheckedUpdateManyWithoutMentorNestedInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutMentorInput, Prisma.assignmentUncheckedCreateWithoutMentorInput> | Prisma.assignmentCreateWithoutMentorInput[] | Prisma.assignmentUncheckedCreateWithoutMentorInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutMentorInput | Prisma.assignmentCreateOrConnectWithoutMentorInput[]
+  upsert?: Prisma.assignmentUpsertWithWhereUniqueWithoutMentorInput | Prisma.assignmentUpsertWithWhereUniqueWithoutMentorInput[]
+  createMany?: Prisma.assignmentCreateManyMentorInputEnvelope
+  set?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  disconnect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  delete?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  update?: Prisma.assignmentUpdateWithWhereUniqueWithoutMentorInput | Prisma.assignmentUpdateWithWhereUniqueWithoutMentorInput[]
+  updateMany?: Prisma.assignmentUpdateManyWithWhereWithoutMentorInput | Prisma.assignmentUpdateManyWithWhereWithoutMentorInput[]
+  deleteMany?: Prisma.assignmentScalarWhereInput | Prisma.assignmentScalarWhereInput[]
+}
+
+export type assignmentCreateNestedOneWithoutPermissionInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutPermissionInput, Prisma.assignmentUncheckedCreateWithoutPermissionInput>
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutPermissionInput
+  connect?: Prisma.assignmentWhereUniqueInput
+}
+
+export type assignmentUpdateOneWithoutPermissionNestedInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutPermissionInput, Prisma.assignmentUncheckedCreateWithoutPermissionInput>
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutPermissionInput
+  upsert?: Prisma.assignmentUpsertWithoutPermissionInput
+  disconnect?: Prisma.assignmentWhereInput | boolean
+  delete?: Prisma.assignmentWhereInput | boolean
+  connect?: Prisma.assignmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.assignmentUpdateToOneWithWhereWithoutPermissionInput, Prisma.assignmentUpdateWithoutPermissionInput>, Prisma.assignmentUncheckedUpdateWithoutPermissionInput>
+}
+
+export type assignmentCreateNestedManyWithoutStudentInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutStudentInput, Prisma.assignmentUncheckedCreateWithoutStudentInput> | Prisma.assignmentCreateWithoutStudentInput[] | Prisma.assignmentUncheckedCreateWithoutStudentInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutStudentInput | Prisma.assignmentCreateOrConnectWithoutStudentInput[]
+  createMany?: Prisma.assignmentCreateManyStudentInputEnvelope
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+}
+
+export type assignmentUncheckedCreateNestedManyWithoutStudentInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutStudentInput, Prisma.assignmentUncheckedCreateWithoutStudentInput> | Prisma.assignmentCreateWithoutStudentInput[] | Prisma.assignmentUncheckedCreateWithoutStudentInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutStudentInput | Prisma.assignmentCreateOrConnectWithoutStudentInput[]
+  createMany?: Prisma.assignmentCreateManyStudentInputEnvelope
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+}
+
+export type assignmentUpdateManyWithoutStudentNestedInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutStudentInput, Prisma.assignmentUncheckedCreateWithoutStudentInput> | Prisma.assignmentCreateWithoutStudentInput[] | Prisma.assignmentUncheckedCreateWithoutStudentInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutStudentInput | Prisma.assignmentCreateOrConnectWithoutStudentInput[]
+  upsert?: Prisma.assignmentUpsertWithWhereUniqueWithoutStudentInput | Prisma.assignmentUpsertWithWhereUniqueWithoutStudentInput[]
+  createMany?: Prisma.assignmentCreateManyStudentInputEnvelope
+  set?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  disconnect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  delete?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  update?: Prisma.assignmentUpdateWithWhereUniqueWithoutStudentInput | Prisma.assignmentUpdateWithWhereUniqueWithoutStudentInput[]
+  updateMany?: Prisma.assignmentUpdateManyWithWhereWithoutStudentInput | Prisma.assignmentUpdateManyWithWhereWithoutStudentInput[]
+  deleteMany?: Prisma.assignmentScalarWhereInput | Prisma.assignmentScalarWhereInput[]
+}
+
+export type assignmentUncheckedUpdateManyWithoutStudentNestedInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutStudentInput, Prisma.assignmentUncheckedCreateWithoutStudentInput> | Prisma.assignmentCreateWithoutStudentInput[] | Prisma.assignmentUncheckedCreateWithoutStudentInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutStudentInput | Prisma.assignmentCreateOrConnectWithoutStudentInput[]
+  upsert?: Prisma.assignmentUpsertWithWhereUniqueWithoutStudentInput | Prisma.assignmentUpsertWithWhereUniqueWithoutStudentInput[]
+  createMany?: Prisma.assignmentCreateManyStudentInputEnvelope
+  set?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  disconnect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  delete?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  update?: Prisma.assignmentUpdateWithWhereUniqueWithoutStudentInput | Prisma.assignmentUpdateWithWhereUniqueWithoutStudentInput[]
+  updateMany?: Prisma.assignmentUpdateManyWithWhereWithoutStudentInput | Prisma.assignmentUpdateManyWithWhereWithoutStudentInput[]
+  deleteMany?: Prisma.assignmentScalarWhereInput | Prisma.assignmentScalarWhereInput[]
+}
+
+export type assignmentCreateWithoutAttendanceInput = {
   startAt: Date | string
   endAt: Date | string
   location?: string | null
-  status?: $Enums.AssignmentStatus
+  status?: $Enums.assignment_status
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
-  mentor: Prisma.MentorCreateNestedOneWithoutAssignmentsInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutAssignmentInput
-  attendance?: Prisma.AttendanceCreateNestedOneWithoutAssignmentInput
+  updatedAt: Date | string
+  mentor: Prisma.mentorCreateNestedOneWithoutAssignmentInput
+  student: Prisma.studentCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionCreateNestedManyWithoutAssignmentInput
 }
 
-export type AssignmentUncheckedCreateWithoutStudentInput = {
+export type assignmentUncheckedCreateWithoutAttendanceInput = {
   id?: number
+  studentId: number
   mentorId: number
   startAt: Date | string
   endAt: Date | string
   location?: string | null
-  status?: $Enums.AssignmentStatus
+  status?: $Enums.assignment_status
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutAssignmentInput
-  attendance?: Prisma.AttendanceUncheckedCreateNestedOneWithoutAssignmentInput
+  updatedAt: Date | string
+  permission?: Prisma.permissionUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
-export type AssignmentCreateOrConnectWithoutStudentInput = {
-  where: Prisma.AssignmentWhereUniqueInput
-  create: Prisma.XOR<Prisma.AssignmentCreateWithoutStudentInput, Prisma.AssignmentUncheckedCreateWithoutStudentInput>
+export type assignmentCreateOrConnectWithoutAttendanceInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutAttendanceInput, Prisma.assignmentUncheckedCreateWithoutAttendanceInput>
 }
 
-export type AssignmentCreateManyStudentInputEnvelope = {
-  data: Prisma.AssignmentCreateManyStudentInput | Prisma.AssignmentCreateManyStudentInput[]
+export type assignmentUpsertWithoutAttendanceInput = {
+  update: Prisma.XOR<Prisma.assignmentUpdateWithoutAttendanceInput, Prisma.assignmentUncheckedUpdateWithoutAttendanceInput>
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutAttendanceInput, Prisma.assignmentUncheckedCreateWithoutAttendanceInput>
+  where?: Prisma.assignmentWhereInput
+}
+
+export type assignmentUpdateToOneWithWhereWithoutAttendanceInput = {
+  where?: Prisma.assignmentWhereInput
+  data: Prisma.XOR<Prisma.assignmentUpdateWithoutAttendanceInput, Prisma.assignmentUncheckedUpdateWithoutAttendanceInput>
+}
+
+export type assignmentUpdateWithoutAttendanceInput = {
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentor?: Prisma.mentorUpdateOneRequiredWithoutAssignmentNestedInput
+  student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentUncheckedUpdateWithoutAttendanceInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  mentorId?: Prisma.IntFieldUpdateOperationsInput | number
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentCreateWithoutMentorInput = {
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt: Date | string
+  student: Prisma.studentCreateNestedOneWithoutAssignmentInput
+  attendance?: Prisma.attendanceCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionCreateNestedManyWithoutAssignmentInput
+}
+
+export type assignmentUncheckedCreateWithoutMentorInput = {
+  id?: number
+  studentId: number
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt: Date | string
+  attendance?: Prisma.attendanceUncheckedCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionUncheckedCreateNestedManyWithoutAssignmentInput
+}
+
+export type assignmentCreateOrConnectWithoutMentorInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutMentorInput, Prisma.assignmentUncheckedCreateWithoutMentorInput>
+}
+
+export type assignmentCreateManyMentorInputEnvelope = {
+  data: Prisma.assignmentCreateManyMentorInput | Prisma.assignmentCreateManyMentorInput[]
   skipDuplicates?: boolean
 }
 
-export type AssignmentUpsertWithWhereUniqueWithoutStudentInput = {
-  where: Prisma.AssignmentWhereUniqueInput
-  update: Prisma.XOR<Prisma.AssignmentUpdateWithoutStudentInput, Prisma.AssignmentUncheckedUpdateWithoutStudentInput>
-  create: Prisma.XOR<Prisma.AssignmentCreateWithoutStudentInput, Prisma.AssignmentUncheckedCreateWithoutStudentInput>
+export type assignmentUpsertWithWhereUniqueWithoutMentorInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.assignmentUpdateWithoutMentorInput, Prisma.assignmentUncheckedUpdateWithoutMentorInput>
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutMentorInput, Prisma.assignmentUncheckedCreateWithoutMentorInput>
 }
 
-export type AssignmentUpdateWithWhereUniqueWithoutStudentInput = {
-  where: Prisma.AssignmentWhereUniqueInput
-  data: Prisma.XOR<Prisma.AssignmentUpdateWithoutStudentInput, Prisma.AssignmentUncheckedUpdateWithoutStudentInput>
+export type assignmentUpdateWithWhereUniqueWithoutMentorInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.assignmentUpdateWithoutMentorInput, Prisma.assignmentUncheckedUpdateWithoutMentorInput>
 }
 
-export type AssignmentUpdateManyWithWhereWithoutStudentInput = {
-  where: Prisma.AssignmentScalarWhereInput
-  data: Prisma.XOR<Prisma.AssignmentUpdateManyMutationInput, Prisma.AssignmentUncheckedUpdateManyWithoutStudentInput>
+export type assignmentUpdateManyWithWhereWithoutMentorInput = {
+  where: Prisma.assignmentScalarWhereInput
+  data: Prisma.XOR<Prisma.assignmentUpdateManyMutationInput, Prisma.assignmentUncheckedUpdateManyWithoutMentorInput>
 }
 
-export type AssignmentScalarWhereInput = {
-  AND?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
-  OR?: Prisma.AssignmentScalarWhereInput[]
-  NOT?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
-  id?: Prisma.IntFilter<"Assignment"> | number
-  studentId?: Prisma.IntFilter<"Assignment"> | number
-  mentorId?: Prisma.IntFilter<"Assignment"> | number
-  startAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
-  endAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
-  location?: Prisma.StringNullableFilter<"Assignment"> | string | null
-  status?: Prisma.EnumAssignmentStatusFilter<"Assignment"> | $Enums.AssignmentStatus
-  mentorAcceptedAt?: Prisma.DateTimeNullableFilter<"Assignment"> | Date | string | null
-  createdAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
+export type assignmentScalarWhereInput = {
+  AND?: Prisma.assignmentScalarWhereInput | Prisma.assignmentScalarWhereInput[]
+  OR?: Prisma.assignmentScalarWhereInput[]
+  NOT?: Prisma.assignmentScalarWhereInput | Prisma.assignmentScalarWhereInput[]
+  id?: Prisma.IntFilter<"assignment"> | number
+  studentId?: Prisma.IntFilter<"assignment"> | number
+  mentorId?: Prisma.IntFilter<"assignment"> | number
+  startAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  endAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  location?: Prisma.StringNullableFilter<"assignment"> | string | null
+  status?: Prisma.Enumassignment_statusFilter<"assignment"> | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.DateTimeNullableFilter<"assignment"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
 }
 
-export type AssignmentCreateWithoutMentorInput = {
+export type assignmentCreateWithoutPermissionInput = {
   startAt: Date | string
   endAt: Date | string
   location?: string | null
-  status?: $Enums.AssignmentStatus
+  status?: $Enums.assignment_status
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
-  student: Prisma.StudentCreateNestedOneWithoutAssignmentsInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutAssignmentInput
-  attendance?: Prisma.AttendanceCreateNestedOneWithoutAssignmentInput
+  updatedAt: Date | string
+  mentor: Prisma.mentorCreateNestedOneWithoutAssignmentInput
+  student: Prisma.studentCreateNestedOneWithoutAssignmentInput
+  attendance?: Prisma.attendanceCreateNestedOneWithoutAssignmentInput
 }
 
-export type AssignmentUncheckedCreateWithoutMentorInput = {
+export type assignmentUncheckedCreateWithoutPermissionInput = {
   id?: number
   studentId: number
+  mentorId: number
   startAt: Date | string
   endAt: Date | string
   location?: string | null
-  status?: $Enums.AssignmentStatus
+  status?: $Enums.assignment_status
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutAssignmentInput
-  attendance?: Prisma.AttendanceUncheckedCreateNestedOneWithoutAssignmentInput
+  updatedAt: Date | string
+  attendance?: Prisma.attendanceUncheckedCreateNestedOneWithoutAssignmentInput
 }
 
-export type AssignmentCreateOrConnectWithoutMentorInput = {
-  where: Prisma.AssignmentWhereUniqueInput
-  create: Prisma.XOR<Prisma.AssignmentCreateWithoutMentorInput, Prisma.AssignmentUncheckedCreateWithoutMentorInput>
+export type assignmentCreateOrConnectWithoutPermissionInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutPermissionInput, Prisma.assignmentUncheckedCreateWithoutPermissionInput>
 }
 
-export type AssignmentCreateManyMentorInputEnvelope = {
-  data: Prisma.AssignmentCreateManyMentorInput | Prisma.AssignmentCreateManyMentorInput[]
+export type assignmentUpsertWithoutPermissionInput = {
+  update: Prisma.XOR<Prisma.assignmentUpdateWithoutPermissionInput, Prisma.assignmentUncheckedUpdateWithoutPermissionInput>
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutPermissionInput, Prisma.assignmentUncheckedCreateWithoutPermissionInput>
+  where?: Prisma.assignmentWhereInput
+}
+
+export type assignmentUpdateToOneWithWhereWithoutPermissionInput = {
+  where?: Prisma.assignmentWhereInput
+  data: Prisma.XOR<Prisma.assignmentUpdateWithoutPermissionInput, Prisma.assignmentUncheckedUpdateWithoutPermissionInput>
+}
+
+export type assignmentUpdateWithoutPermissionInput = {
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentor?: Prisma.mentorUpdateOneRequiredWithoutAssignmentNestedInput
+  student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
+}
+
+export type assignmentUncheckedUpdateWithoutPermissionInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  mentorId?: Prisma.IntFieldUpdateOperationsInput | number
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
+}
+
+export type assignmentCreateWithoutStudentInput = {
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt: Date | string
+  mentor: Prisma.mentorCreateNestedOneWithoutAssignmentInput
+  attendance?: Prisma.attendanceCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionCreateNestedManyWithoutAssignmentInput
+}
+
+export type assignmentUncheckedCreateWithoutStudentInput = {
+  id?: number
+  mentorId: number
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt: Date | string
+  attendance?: Prisma.attendanceUncheckedCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionUncheckedCreateNestedManyWithoutAssignmentInput
+}
+
+export type assignmentCreateOrConnectWithoutStudentInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutStudentInput, Prisma.assignmentUncheckedCreateWithoutStudentInput>
+}
+
+export type assignmentCreateManyStudentInputEnvelope = {
+  data: Prisma.assignmentCreateManyStudentInput | Prisma.assignmentCreateManyStudentInput[]
   skipDuplicates?: boolean
 }
 
-export type AssignmentUpsertWithWhereUniqueWithoutMentorInput = {
-  where: Prisma.AssignmentWhereUniqueInput
-  update: Prisma.XOR<Prisma.AssignmentUpdateWithoutMentorInput, Prisma.AssignmentUncheckedUpdateWithoutMentorInput>
-  create: Prisma.XOR<Prisma.AssignmentCreateWithoutMentorInput, Prisma.AssignmentUncheckedCreateWithoutMentorInput>
+export type assignmentUpsertWithWhereUniqueWithoutStudentInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.assignmentUpdateWithoutStudentInput, Prisma.assignmentUncheckedUpdateWithoutStudentInput>
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutStudentInput, Prisma.assignmentUncheckedCreateWithoutStudentInput>
 }
 
-export type AssignmentUpdateWithWhereUniqueWithoutMentorInput = {
-  where: Prisma.AssignmentWhereUniqueInput
-  data: Prisma.XOR<Prisma.AssignmentUpdateWithoutMentorInput, Prisma.AssignmentUncheckedUpdateWithoutMentorInput>
+export type assignmentUpdateWithWhereUniqueWithoutStudentInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.assignmentUpdateWithoutStudentInput, Prisma.assignmentUncheckedUpdateWithoutStudentInput>
 }
 
-export type AssignmentUpdateManyWithWhereWithoutMentorInput = {
-  where: Prisma.AssignmentScalarWhereInput
-  data: Prisma.XOR<Prisma.AssignmentUpdateManyMutationInput, Prisma.AssignmentUncheckedUpdateManyWithoutMentorInput>
+export type assignmentUpdateManyWithWhereWithoutStudentInput = {
+  where: Prisma.assignmentScalarWhereInput
+  data: Prisma.XOR<Prisma.assignmentUpdateManyMutationInput, Prisma.assignmentUncheckedUpdateManyWithoutStudentInput>
 }
 
-export type AssignmentCreateWithoutPermissionsInput = {
-  startAt: Date | string
-  endAt: Date | string
-  location?: string | null
-  status?: $Enums.AssignmentStatus
-  mentorAcceptedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  student: Prisma.StudentCreateNestedOneWithoutAssignmentsInput
-  mentor: Prisma.MentorCreateNestedOneWithoutAssignmentsInput
-  attendance?: Prisma.AttendanceCreateNestedOneWithoutAssignmentInput
-}
-
-export type AssignmentUncheckedCreateWithoutPermissionsInput = {
-  id?: number
-  studentId: number
-  mentorId: number
-  startAt: Date | string
-  endAt: Date | string
-  location?: string | null
-  status?: $Enums.AssignmentStatus
-  mentorAcceptedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  attendance?: Prisma.AttendanceUncheckedCreateNestedOneWithoutAssignmentInput
-}
-
-export type AssignmentCreateOrConnectWithoutPermissionsInput = {
-  where: Prisma.AssignmentWhereUniqueInput
-  create: Prisma.XOR<Prisma.AssignmentCreateWithoutPermissionsInput, Prisma.AssignmentUncheckedCreateWithoutPermissionsInput>
-}
-
-export type AssignmentUpsertWithoutPermissionsInput = {
-  update: Prisma.XOR<Prisma.AssignmentUpdateWithoutPermissionsInput, Prisma.AssignmentUncheckedUpdateWithoutPermissionsInput>
-  create: Prisma.XOR<Prisma.AssignmentCreateWithoutPermissionsInput, Prisma.AssignmentUncheckedCreateWithoutPermissionsInput>
-  where?: Prisma.AssignmentWhereInput
-}
-
-export type AssignmentUpdateToOneWithWhereWithoutPermissionsInput = {
-  where?: Prisma.AssignmentWhereInput
-  data: Prisma.XOR<Prisma.AssignmentUpdateWithoutPermissionsInput, Prisma.AssignmentUncheckedUpdateWithoutPermissionsInput>
-}
-
-export type AssignmentUpdateWithoutPermissionsInput = {
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
-  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  student?: Prisma.StudentUpdateOneRequiredWithoutAssignmentsNestedInput
-  mentor?: Prisma.MentorUpdateOneRequiredWithoutAssignmentsNestedInput
-  attendance?: Prisma.AttendanceUpdateOneWithoutAssignmentNestedInput
-}
-
-export type AssignmentUncheckedUpdateWithoutPermissionsInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  studentId?: Prisma.IntFieldUpdateOperationsInput | number
-  mentorId?: Prisma.IntFieldUpdateOperationsInput | number
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
-  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attendance?: Prisma.AttendanceUncheckedUpdateOneWithoutAssignmentNestedInput
-}
-
-export type AssignmentCreateWithoutAttendanceInput = {
-  startAt: Date | string
-  endAt: Date | string
-  location?: string | null
-  status?: $Enums.AssignmentStatus
-  mentorAcceptedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  student: Prisma.StudentCreateNestedOneWithoutAssignmentsInput
-  mentor: Prisma.MentorCreateNestedOneWithoutAssignmentsInput
-  permissions?: Prisma.PermissionCreateNestedManyWithoutAssignmentInput
-}
-
-export type AssignmentUncheckedCreateWithoutAttendanceInput = {
-  id?: number
-  studentId: number
-  mentorId: number
-  startAt: Date | string
-  endAt: Date | string
-  location?: string | null
-  status?: $Enums.AssignmentStatus
-  mentorAcceptedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  permissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutAssignmentInput
-}
-
-export type AssignmentCreateOrConnectWithoutAttendanceInput = {
-  where: Prisma.AssignmentWhereUniqueInput
-  create: Prisma.XOR<Prisma.AssignmentCreateWithoutAttendanceInput, Prisma.AssignmentUncheckedCreateWithoutAttendanceInput>
-}
-
-export type AssignmentUpsertWithoutAttendanceInput = {
-  update: Prisma.XOR<Prisma.AssignmentUpdateWithoutAttendanceInput, Prisma.AssignmentUncheckedUpdateWithoutAttendanceInput>
-  create: Prisma.XOR<Prisma.AssignmentCreateWithoutAttendanceInput, Prisma.AssignmentUncheckedCreateWithoutAttendanceInput>
-  where?: Prisma.AssignmentWhereInput
-}
-
-export type AssignmentUpdateToOneWithWhereWithoutAttendanceInput = {
-  where?: Prisma.AssignmentWhereInput
-  data: Prisma.XOR<Prisma.AssignmentUpdateWithoutAttendanceInput, Prisma.AssignmentUncheckedUpdateWithoutAttendanceInput>
-}
-
-export type AssignmentUpdateWithoutAttendanceInput = {
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
-  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  student?: Prisma.StudentUpdateOneRequiredWithoutAssignmentsNestedInput
-  mentor?: Prisma.MentorUpdateOneRequiredWithoutAssignmentsNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutAssignmentNestedInput
-}
-
-export type AssignmentUncheckedUpdateWithoutAttendanceInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  studentId?: Prisma.IntFieldUpdateOperationsInput | number
-  mentorId?: Prisma.IntFieldUpdateOperationsInput | number
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
-  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutAssignmentNestedInput
-}
-
-export type AssignmentCreateManyStudentInput = {
-  id?: number
-  mentorId: number
-  startAt: Date | string
-  endAt: Date | string
-  location?: string | null
-  status?: $Enums.AssignmentStatus
-  mentorAcceptedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type AssignmentUpdateWithoutStudentInput = {
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
-  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  mentor?: Prisma.MentorUpdateOneRequiredWithoutAssignmentsNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutAssignmentNestedInput
-  attendance?: Prisma.AttendanceUpdateOneWithoutAssignmentNestedInput
-}
-
-export type AssignmentUncheckedUpdateWithoutStudentInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  mentorId?: Prisma.IntFieldUpdateOperationsInput | number
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
-  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutAssignmentNestedInput
-  attendance?: Prisma.AttendanceUncheckedUpdateOneWithoutAssignmentNestedInput
-}
-
-export type AssignmentUncheckedUpdateManyWithoutStudentInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  mentorId?: Prisma.IntFieldUpdateOperationsInput | number
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
-  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type AssignmentCreateManyMentorInput = {
+export type assignmentCreateManyMentorInput = {
   id?: number
   studentId: number
   startAt: Date | string
   endAt: Date | string
   location?: string | null
-  status?: $Enums.AssignmentStatus
+  status?: $Enums.assignment_status
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
-  updatedAt?: Date | string
+  updatedAt: Date | string
 }
 
-export type AssignmentUpdateWithoutMentorInput = {
+export type assignmentUpdateWithoutMentorInput = {
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  student?: Prisma.StudentUpdateOneRequiredWithoutAssignmentsNestedInput
-  permissions?: Prisma.PermissionUpdateManyWithoutAssignmentNestedInput
-  attendance?: Prisma.AttendanceUpdateOneWithoutAssignmentNestedInput
+  student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
 }
 
-export type AssignmentUncheckedUpdateWithoutMentorInput = {
+export type assignmentUncheckedUpdateWithoutMentorInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  permissions?: Prisma.PermissionUncheckedUpdateManyWithoutAssignmentNestedInput
-  attendance?: Prisma.AttendanceUncheckedUpdateOneWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
-export type AssignmentUncheckedUpdateManyWithoutMentorInput = {
+export type assignmentUncheckedUpdateManyWithoutMentorInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type assignmentCreateManyStudentInput = {
+  id?: number
+  mentorId: number
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt: Date | string
+}
+
+export type assignmentUpdateWithoutStudentInput = {
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mentor?: Prisma.mentorUpdateOneRequiredWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentUncheckedUpdateWithoutStudentInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  mentorId?: Prisma.IntFieldUpdateOperationsInput | number
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentUncheckedUpdateManyWithoutStudentInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  mentorId?: Prisma.IntFieldUpdateOperationsInput | number
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1005,11 +1021,11 @@ export type AssignmentUncheckedUpdateManyWithoutMentorInput = {
  */
 
 export type AssignmentCountOutputType = {
-  permissions: number
+  permission: number
 }
 
 export type AssignmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  permissions?: boolean | AssignmentCountOutputTypeCountPermissionsArgs
+  permission?: boolean | AssignmentCountOutputTypeCountPermissionArgs
 }
 
 /**
@@ -1025,12 +1041,12 @@ export type AssignmentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
 /**
  * AssignmentCountOutputType without action
  */
-export type AssignmentCountOutputTypeCountPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PermissionWhereInput
+export type AssignmentCountOutputTypeCountPermissionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.permissionWhereInput
 }
 
 
-export type AssignmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+export type assignmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   studentId?: boolean
   mentorId?: boolean
@@ -1041,16 +1057,16 @@ export type AssignmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   mentorAcceptedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
-  mentor?: boolean | Prisma.MentorDefaultArgs<ExtArgs>
-  permissions?: boolean | Prisma.Assignment$permissionsArgs<ExtArgs>
-  attendance?: boolean | Prisma.Assignment$attendanceArgs<ExtArgs>
+  mentor?: boolean | Prisma.mentorDefaultArgs<ExtArgs>
+  student?: boolean | Prisma.studentDefaultArgs<ExtArgs>
+  attendance?: boolean | Prisma.assignment$attendanceArgs<ExtArgs>
+  permission?: boolean | Prisma.assignment$permissionArgs<ExtArgs>
   _count?: boolean | Prisma.AssignmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["assignment"]>
 
 
 
-export type AssignmentSelectScalar = {
+export type assignmentSelectScalar = {
   id?: boolean
   studentId?: boolean
   mentorId?: boolean
@@ -1063,22 +1079,22 @@ export type AssignmentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studentId" | "mentorId" | "startAt" | "endAt" | "location" | "status" | "mentorAcceptedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["assignment"]>
-export type AssignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  student?: boolean | Prisma.StudentDefaultArgs<ExtArgs>
-  mentor?: boolean | Prisma.MentorDefaultArgs<ExtArgs>
-  permissions?: boolean | Prisma.Assignment$permissionsArgs<ExtArgs>
-  attendance?: boolean | Prisma.Assignment$attendanceArgs<ExtArgs>
+export type assignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studentId" | "mentorId" | "startAt" | "endAt" | "location" | "status" | "mentorAcceptedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["assignment"]>
+export type assignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  mentor?: boolean | Prisma.mentorDefaultArgs<ExtArgs>
+  student?: boolean | Prisma.studentDefaultArgs<ExtArgs>
+  attendance?: boolean | Prisma.assignment$attendanceArgs<ExtArgs>
+  permission?: boolean | Prisma.assignment$permissionArgs<ExtArgs>
   _count?: boolean | Prisma.AssignmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 
-export type $AssignmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  name: "Assignment"
+export type $assignmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  name: "assignment"
   objects: {
-    student: Prisma.$StudentPayload<ExtArgs>
-    mentor: Prisma.$MentorPayload<ExtArgs>
-    permissions: Prisma.$PermissionPayload<ExtArgs>[]
-    attendance: Prisma.$AttendancePayload<ExtArgs> | null
+    mentor: Prisma.$mentorPayload<ExtArgs>
+    student: Prisma.$studentPayload<ExtArgs>
+    attendance: Prisma.$attendancePayload<ExtArgs> | null
+    permission: Prisma.$permissionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1087,7 +1103,7 @@ export type $AssignmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     startAt: Date
     endAt: Date
     location: string | null
-    status: $Enums.AssignmentStatus
+    status: $Enums.assignment_status
     mentorAcceptedAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -1095,18 +1111,18 @@ export type $AssignmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
   composites: {}
 }
 
-export type AssignmentGetPayload<S extends boolean | null | undefined | AssignmentDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$AssignmentPayload, S>
+export type assignmentGetPayload<S extends boolean | null | undefined | assignmentDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$assignmentPayload, S>
 
-export type AssignmentCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
-  Omit<AssignmentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+export type assignmentCountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> =
+  Omit<assignmentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
     select?: AssignmentCountAggregateInputType | true
   }
 
-export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-  [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Assignment'], meta: { name: 'Assignment' } }
+export interface assignmentDelegate<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+  [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['assignment'], meta: { name: 'assignment' } }
   /**
    * Find zero or one Assignment that matches the filter.
-   * @param {AssignmentFindUniqueArgs} args - Arguments to find a Assignment
+   * @param {assignmentFindUniqueArgs} args - Arguments to find a Assignment
    * @example
    * // Get one Assignment
    * const assignment = await prisma.assignment.findUnique({
@@ -1115,12 +1131,12 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   }
    * })
    */
-  findUnique<T extends AssignmentFindUniqueArgs>(args: Prisma.SelectSubset<T, AssignmentFindUniqueArgs<ExtArgs>>): Prisma.Prisma__AssignmentClient<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  findUnique<T extends assignmentFindUniqueArgs>(args: Prisma.SelectSubset<T, assignmentFindUniqueArgs<ExtArgs>>): Prisma.Prisma__assignmentClient<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find one Assignment that matches the filter or throw an error with `error.code='P2025'`
    * if no matches were found.
-   * @param {AssignmentFindUniqueOrThrowArgs} args - Arguments to find a Assignment
+   * @param {assignmentFindUniqueOrThrowArgs} args - Arguments to find a Assignment
    * @example
    * // Get one Assignment
    * const assignment = await prisma.assignment.findUniqueOrThrow({
@@ -1129,13 +1145,13 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   }
    * })
    */
-  findUniqueOrThrow<T extends AssignmentFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, AssignmentFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__AssignmentClient<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  findUniqueOrThrow<T extends assignmentFindUniqueOrThrowArgs>(args: Prisma.SelectSubset<T, assignmentFindUniqueOrThrowArgs<ExtArgs>>): Prisma.Prisma__assignmentClient<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find the first Assignment that matches the filter.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AssignmentFindFirstArgs} args - Arguments to find a Assignment
+   * @param {assignmentFindFirstArgs} args - Arguments to find a Assignment
    * @example
    * // Get one Assignment
    * const assignment = await prisma.assignment.findFirst({
@@ -1144,14 +1160,14 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   }
    * })
    */
-  findFirst<T extends AssignmentFindFirstArgs>(args?: Prisma.SelectSubset<T, AssignmentFindFirstArgs<ExtArgs>>): Prisma.Prisma__AssignmentClient<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  findFirst<T extends assignmentFindFirstArgs>(args?: Prisma.SelectSubset<T, assignmentFindFirstArgs<ExtArgs>>): Prisma.Prisma__assignmentClient<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find the first Assignment that matches the filter or
    * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AssignmentFindFirstOrThrowArgs} args - Arguments to find a Assignment
+   * @param {assignmentFindFirstOrThrowArgs} args - Arguments to find a Assignment
    * @example
    * // Get one Assignment
    * const assignment = await prisma.assignment.findFirstOrThrow({
@@ -1160,13 +1176,13 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   }
    * })
    */
-  findFirstOrThrow<T extends AssignmentFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, AssignmentFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__AssignmentClient<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  findFirstOrThrow<T extends assignmentFindFirstOrThrowArgs>(args?: Prisma.SelectSubset<T, assignmentFindFirstOrThrowArgs<ExtArgs>>): Prisma.Prisma__assignmentClient<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Find zero or more Assignments that matches the filter.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AssignmentFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @param {assignmentFindManyArgs} args - Arguments to filter and select certain fields only.
    * @example
    * // Get all Assignments
    * const assignments = await prisma.assignment.findMany()
@@ -1178,11 +1194,11 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * const assignmentWithIdOnly = await prisma.assignment.findMany({ select: { id: true } })
    * 
    */
-  findMany<T extends AssignmentFindManyArgs>(args?: Prisma.SelectSubset<T, AssignmentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+  findMany<T extends assignmentFindManyArgs>(args?: Prisma.SelectSubset<T, assignmentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
   /**
    * Create a Assignment.
-   * @param {AssignmentCreateArgs} args - Arguments to create a Assignment.
+   * @param {assignmentCreateArgs} args - Arguments to create a Assignment.
    * @example
    * // Create one Assignment
    * const Assignment = await prisma.assignment.create({
@@ -1192,11 +1208,11 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * })
    * 
    */
-  create<T extends AssignmentCreateArgs>(args: Prisma.SelectSubset<T, AssignmentCreateArgs<ExtArgs>>): Prisma.Prisma__AssignmentClient<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  create<T extends assignmentCreateArgs>(args: Prisma.SelectSubset<T, assignmentCreateArgs<ExtArgs>>): Prisma.Prisma__assignmentClient<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Create many Assignments.
-   * @param {AssignmentCreateManyArgs} args - Arguments to create many Assignments.
+   * @param {assignmentCreateManyArgs} args - Arguments to create many Assignments.
    * @example
    * // Create many Assignments
    * const assignment = await prisma.assignment.createMany({
@@ -1206,11 +1222,11 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * })
    *     
    */
-  createMany<T extends AssignmentCreateManyArgs>(args?: Prisma.SelectSubset<T, AssignmentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  createMany<T extends assignmentCreateManyArgs>(args?: Prisma.SelectSubset<T, assignmentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Delete a Assignment.
-   * @param {AssignmentDeleteArgs} args - Arguments to delete one Assignment.
+   * @param {assignmentDeleteArgs} args - Arguments to delete one Assignment.
    * @example
    * // Delete one Assignment
    * const Assignment = await prisma.assignment.delete({
@@ -1220,11 +1236,11 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * })
    * 
    */
-  delete<T extends AssignmentDeleteArgs>(args: Prisma.SelectSubset<T, AssignmentDeleteArgs<ExtArgs>>): Prisma.Prisma__AssignmentClient<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  delete<T extends assignmentDeleteArgs>(args: Prisma.SelectSubset<T, assignmentDeleteArgs<ExtArgs>>): Prisma.Prisma__assignmentClient<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Update one Assignment.
-   * @param {AssignmentUpdateArgs} args - Arguments to update one Assignment.
+   * @param {assignmentUpdateArgs} args - Arguments to update one Assignment.
    * @example
    * // Update one Assignment
    * const assignment = await prisma.assignment.update({
@@ -1237,11 +1253,11 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * })
    * 
    */
-  update<T extends AssignmentUpdateArgs>(args: Prisma.SelectSubset<T, AssignmentUpdateArgs<ExtArgs>>): Prisma.Prisma__AssignmentClient<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  update<T extends assignmentUpdateArgs>(args: Prisma.SelectSubset<T, assignmentUpdateArgs<ExtArgs>>): Prisma.Prisma__assignmentClient<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
   /**
    * Delete zero or more Assignments.
-   * @param {AssignmentDeleteManyArgs} args - Arguments to filter Assignments to delete.
+   * @param {assignmentDeleteManyArgs} args - Arguments to filter Assignments to delete.
    * @example
    * // Delete a few Assignments
    * const { count } = await prisma.assignment.deleteMany({
@@ -1251,13 +1267,13 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * })
    * 
    */
-  deleteMany<T extends AssignmentDeleteManyArgs>(args?: Prisma.SelectSubset<T, AssignmentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  deleteMany<T extends assignmentDeleteManyArgs>(args?: Prisma.SelectSubset<T, assignmentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Update zero or more Assignments.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AssignmentUpdateManyArgs} args - Arguments to update one or more rows.
+   * @param {assignmentUpdateManyArgs} args - Arguments to update one or more rows.
    * @example
    * // Update many Assignments
    * const assignment = await prisma.assignment.updateMany({
@@ -1270,11 +1286,11 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * })
    * 
    */
-  updateMany<T extends AssignmentUpdateManyArgs>(args: Prisma.SelectSubset<T, AssignmentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+  updateMany<T extends assignmentUpdateManyArgs>(args: Prisma.SelectSubset<T, assignmentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
    * Create or update one Assignment.
-   * @param {AssignmentUpsertArgs} args - Arguments to update or create a Assignment.
+   * @param {assignmentUpsertArgs} args - Arguments to update or create a Assignment.
    * @example
    * // Update or create a Assignment
    * const assignment = await prisma.assignment.upsert({
@@ -1289,14 +1305,14 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   }
    * })
    */
-  upsert<T extends AssignmentUpsertArgs>(args: Prisma.SelectSubset<T, AssignmentUpsertArgs<ExtArgs>>): Prisma.Prisma__AssignmentClient<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+  upsert<T extends assignmentUpsertArgs>(args: Prisma.SelectSubset<T, assignmentUpsertArgs<ExtArgs>>): Prisma.Prisma__assignmentClient<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
   /**
    * Count the number of Assignments.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AssignmentCountArgs} args - Arguments to filter Assignments to count.
+   * @param {assignmentCountArgs} args - Arguments to filter Assignments to count.
    * @example
    * // Count the number of Assignments
    * const count = await prisma.assignment.count({
@@ -1305,8 +1321,8 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   }
    * })
   **/
-  count<T extends AssignmentCountArgs>(
-    args?: Prisma.Subset<T, AssignmentCountArgs>,
+  count<T extends assignmentCountArgs>(
+    args?: Prisma.Subset<T, assignmentCountArgs>,
   ): Prisma.PrismaPromise<
     T extends runtime.Types.Utils.Record<'select', any>
       ? T['select'] extends true
@@ -1345,7 +1361,7 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * Group by Assignment.
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * @param {AssignmentGroupByArgs} args - Group by arguments.
+   * @param {assignmentGroupByArgs} args - Group by arguments.
    * @example
    * // Group by city, order by createdAt, get count
    * const result = await prisma.user.groupBy({
@@ -1360,14 +1376,14 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * 
   **/
   groupBy<
-    T extends AssignmentGroupByArgs,
+    T extends assignmentGroupByArgs,
     HasSelectOrTake extends Prisma.Or<
       Prisma.Extends<'skip', Prisma.Keys<T>>,
       Prisma.Extends<'take', Prisma.Keys<T>>
     >,
     OrderByArg extends Prisma.True extends HasSelectOrTake
-      ? { orderBy: AssignmentGroupByArgs['orderBy'] }
-      : { orderBy?: AssignmentGroupByArgs['orderBy'] },
+      ? { orderBy: assignmentGroupByArgs['orderBy'] }
+      : { orderBy?: assignmentGroupByArgs['orderBy'] },
     OrderFields extends Prisma.ExcludeUnderscoreKeys<Prisma.Keys<Prisma.MaybeTupleToUnion<T['orderBy']>>>,
     ByFields extends Prisma.MaybeTupleToUnion<T['by']>,
     ByValid extends Prisma.Has<ByFields, OrderFields>,
@@ -1416,25 +1432,25 @@ export interface AssignmentDelegate<ExtArgs extends runtime.Types.Extensions.Int
           ? never
           : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
       }[OrderFields]
-  >(args: Prisma.SubsetIntersection<T, AssignmentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAssignmentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  >(args: Prisma.SubsetIntersection<T, assignmentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAssignmentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
 /**
- * Fields of the Assignment model
+ * Fields of the assignment model
  */
-readonly fields: AssignmentFieldRefs;
+readonly fields: assignmentFieldRefs;
 }
 
 /**
- * The delegate class that acts as a "Promise-like" for Assignment.
+ * The delegate class that acts as a "Promise-like" for assignment.
  * Why is this prefixed with `Prisma__`?
  * Because we want to prevent naming conflicts as mentioned in
  * https://github.com/prisma/prisma-client-js/issues/707
  */
-export interface Prisma__AssignmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+export interface Prisma__assignmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  student<T extends Prisma.StudentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StudentDefaultArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  mentor<T extends Prisma.MentorDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MentorDefaultArgs<ExtArgs>>): Prisma.Prisma__MentorClient<runtime.Types.Result.GetResult<Prisma.$MentorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  permissions<T extends Prisma.Assignment$permissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assignment$permissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  attendance<T extends Prisma.Assignment$attendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Assignment$attendanceArgs<ExtArgs>>): Prisma.Prisma__AttendanceClient<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  mentor<T extends Prisma.mentorDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.mentorDefaultArgs<ExtArgs>>): Prisma.Prisma__mentorClient<runtime.Types.Result.GetResult<Prisma.$mentorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  student<T extends Prisma.studentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.studentDefaultArgs<ExtArgs>>): Prisma.Prisma__studentClient<runtime.Types.Result.GetResult<Prisma.$studentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  attendance<T extends Prisma.assignment$attendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.assignment$attendanceArgs<ExtArgs>>): Prisma.Prisma__attendanceClient<runtime.Types.Result.GetResult<Prisma.$attendancePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  permission<T extends Prisma.assignment$permissionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.assignment$permissionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$permissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1461,109 +1477,213 @@ export interface Prisma__AssignmentClient<T, Null = never, ExtArgs extends runti
 
 
 /**
- * Fields of the Assignment model
+ * Fields of the assignment model
  */
-export interface AssignmentFieldRefs {
-  readonly id: Prisma.FieldRef<"Assignment", 'Int'>
-  readonly studentId: Prisma.FieldRef<"Assignment", 'Int'>
-  readonly mentorId: Prisma.FieldRef<"Assignment", 'Int'>
-  readonly startAt: Prisma.FieldRef<"Assignment", 'DateTime'>
-  readonly endAt: Prisma.FieldRef<"Assignment", 'DateTime'>
-  readonly location: Prisma.FieldRef<"Assignment", 'String'>
-  readonly status: Prisma.FieldRef<"Assignment", 'AssignmentStatus'>
-  readonly mentorAcceptedAt: Prisma.FieldRef<"Assignment", 'DateTime'>
-  readonly createdAt: Prisma.FieldRef<"Assignment", 'DateTime'>
-  readonly updatedAt: Prisma.FieldRef<"Assignment", 'DateTime'>
+export interface assignmentFieldRefs {
+  readonly id: Prisma.FieldRef<"assignment", 'Int'>
+  readonly studentId: Prisma.FieldRef<"assignment", 'Int'>
+  readonly mentorId: Prisma.FieldRef<"assignment", 'Int'>
+  readonly startAt: Prisma.FieldRef<"assignment", 'DateTime'>
+  readonly endAt: Prisma.FieldRef<"assignment", 'DateTime'>
+  readonly location: Prisma.FieldRef<"assignment", 'String'>
+  readonly status: Prisma.FieldRef<"assignment", 'assignment_status'>
+  readonly mentorAcceptedAt: Prisma.FieldRef<"assignment", 'DateTime'>
+  readonly createdAt: Prisma.FieldRef<"assignment", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"assignment", 'DateTime'>
 }
     
 
 // Custom InputTypes
 /**
- * Assignment findUnique
+ * assignment findUnique
  */
-export type AssignmentFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assignmentFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Assignment
+   * Select specific fields to fetch from the assignment
    */
-  select?: Prisma.AssignmentSelect<ExtArgs> | null
+  select?: Prisma.assignmentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Assignment
+   * Omit specific fields from the assignment
    */
-  omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  omit?: Prisma.assignmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  include?: Prisma.assignmentInclude<ExtArgs> | null
   /**
-   * Filter, which Assignment to fetch.
+   * Filter, which assignment to fetch.
    */
-  where: Prisma.AssignmentWhereUniqueInput
+  where: Prisma.assignmentWhereUniqueInput
 }
 
 /**
- * Assignment findUniqueOrThrow
+ * assignment findUniqueOrThrow
  */
-export type AssignmentFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assignmentFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Assignment
+   * Select specific fields to fetch from the assignment
    */
-  select?: Prisma.AssignmentSelect<ExtArgs> | null
+  select?: Prisma.assignmentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Assignment
+   * Omit specific fields from the assignment
    */
-  omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  omit?: Prisma.assignmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  include?: Prisma.assignmentInclude<ExtArgs> | null
   /**
-   * Filter, which Assignment to fetch.
+   * Filter, which assignment to fetch.
    */
-  where: Prisma.AssignmentWhereUniqueInput
+  where: Prisma.assignmentWhereUniqueInput
 }
 
 /**
- * Assignment findFirst
+ * assignment findFirst
  */
-export type AssignmentFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assignmentFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Assignment
+   * Select specific fields to fetch from the assignment
    */
-  select?: Prisma.AssignmentSelect<ExtArgs> | null
+  select?: Prisma.assignmentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Assignment
+   * Omit specific fields from the assignment
    */
-  omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  omit?: Prisma.assignmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  include?: Prisma.assignmentInclude<ExtArgs> | null
   /**
-   * Filter, which Assignment to fetch.
+   * Filter, which assignment to fetch.
    */
-  where?: Prisma.AssignmentWhereInput
+  where?: Prisma.assignmentWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
    * 
-   * Determine the order of Assignments to fetch.
+   * Determine the order of assignments to fetch.
    */
-  orderBy?: Prisma.AssignmentOrderByWithRelationInput | Prisma.AssignmentOrderByWithRelationInput[]
+  orderBy?: Prisma.assignmentOrderByWithRelationInput | Prisma.assignmentOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
    * 
-   * Sets the position for searching for Assignments.
+   * Sets the position for searching for assignments.
    */
-  cursor?: Prisma.AssignmentWhereUniqueInput
+  cursor?: Prisma.assignmentWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Assignments from the position of the cursor.
+   * Take `±n` assignments from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Skip the first `n` Assignments.
+   * Skip the first `n` assignments.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of assignments.
+   */
+  distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
+}
+
+/**
+ * assignment findFirstOrThrow
+ */
+export type assignmentFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the assignment
+   */
+  select?: Prisma.assignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the assignment
+   */
+  omit?: Prisma.assignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.assignmentInclude<ExtArgs> | null
+  /**
+   * Filter, which assignment to fetch.
+   */
+  where?: Prisma.assignmentWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of assignments to fetch.
+   */
+  orderBy?: Prisma.assignmentOrderByWithRelationInput | Prisma.assignmentOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for assignments.
+   */
+  cursor?: Prisma.assignmentWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take `±n` assignments from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first `n` assignments.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of assignments.
+   */
+  distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
+}
+
+/**
+ * assignment findMany
+ */
+export type assignmentFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the assignment
+   */
+  select?: Prisma.assignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the assignment
+   */
+  omit?: Prisma.assignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.assignmentInclude<ExtArgs> | null
+  /**
+   * Filter, which assignments to fetch.
+   */
+  where?: Prisma.assignmentWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of assignments to fetch.
+   */
+  orderBy?: Prisma.assignmentOrderByWithRelationInput | Prisma.assignmentOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing assignments.
+   */
+  cursor?: Prisma.assignmentWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take `±n` assignments from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first `n` assignments.
    */
   skip?: number
   /**
@@ -1575,309 +1695,205 @@ export type AssignmentFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * Assignment findFirstOrThrow
+ * assignment create
  */
-export type AssignmentFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assignmentCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Assignment
+   * Select specific fields to fetch from the assignment
    */
-  select?: Prisma.AssignmentSelect<ExtArgs> | null
+  select?: Prisma.assignmentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Assignment
+   * Omit specific fields from the assignment
    */
-  omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  omit?: Prisma.assignmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  include?: Prisma.assignmentInclude<ExtArgs> | null
   /**
-   * Filter, which Assignment to fetch.
+   * The data needed to create a assignment.
    */
-  where?: Prisma.AssignmentWhereInput
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
-   * Determine the order of Assignments to fetch.
-   */
-  orderBy?: Prisma.AssignmentOrderByWithRelationInput | Prisma.AssignmentOrderByWithRelationInput[]
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
-   * Sets the position for searching for Assignments.
-   */
-  cursor?: Prisma.AssignmentWhereUniqueInput
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
-   * Take `±n` Assignments from the position of the cursor.
-   */
-  take?: number
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
-   * Skip the first `n` Assignments.
-   */
-  skip?: number
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   * 
-   * Filter by unique combinations of Assignments.
-   */
-  distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
+  data: Prisma.XOR<Prisma.assignmentCreateInput, Prisma.assignmentUncheckedCreateInput>
 }
 
 /**
- * Assignment findMany
+ * assignment createMany
  */
-export type AssignmentFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assignmentCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Assignment
+   * The data used to create many assignments.
    */
-  select?: Prisma.AssignmentSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Assignment
-   */
-  omit?: Prisma.AssignmentOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AssignmentInclude<ExtArgs> | null
-  /**
-   * Filter, which Assignments to fetch.
-   */
-  where?: Prisma.AssignmentWhereInput
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
-   * Determine the order of Assignments to fetch.
-   */
-  orderBy?: Prisma.AssignmentOrderByWithRelationInput | Prisma.AssignmentOrderByWithRelationInput[]
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
-   * Sets the position for listing Assignments.
-   */
-  cursor?: Prisma.AssignmentWhereUniqueInput
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
-   * Take `±n` Assignments from the position of the cursor.
-   */
-  take?: number
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
-   * Skip the first `n` Assignments.
-   */
-  skip?: number
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   * 
-   * Filter by unique combinations of Assignments.
-   */
-  distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
-}
-
-/**
- * Assignment create
- */
-export type AssignmentCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Assignment
-   */
-  select?: Prisma.AssignmentSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Assignment
-   */
-  omit?: Prisma.AssignmentOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AssignmentInclude<ExtArgs> | null
-  /**
-   * The data needed to create a Assignment.
-   */
-  data: Prisma.XOR<Prisma.AssignmentCreateInput, Prisma.AssignmentUncheckedCreateInput>
-}
-
-/**
- * Assignment createMany
- */
-export type AssignmentCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to create many Assignments.
-   */
-  data: Prisma.AssignmentCreateManyInput | Prisma.AssignmentCreateManyInput[]
+  data: Prisma.assignmentCreateManyInput | Prisma.assignmentCreateManyInput[]
   skipDuplicates?: boolean
 }
 
 /**
- * Assignment update
+ * assignment update
  */
-export type AssignmentUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assignmentUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Assignment
+   * Select specific fields to fetch from the assignment
    */
-  select?: Prisma.AssignmentSelect<ExtArgs> | null
+  select?: Prisma.assignmentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Assignment
+   * Omit specific fields from the assignment
    */
-  omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  omit?: Prisma.assignmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  include?: Prisma.assignmentInclude<ExtArgs> | null
   /**
-   * The data needed to update a Assignment.
+   * The data needed to update a assignment.
    */
-  data: Prisma.XOR<Prisma.AssignmentUpdateInput, Prisma.AssignmentUncheckedUpdateInput>
+  data: Prisma.XOR<Prisma.assignmentUpdateInput, Prisma.assignmentUncheckedUpdateInput>
   /**
-   * Choose, which Assignment to update.
+   * Choose, which assignment to update.
    */
-  where: Prisma.AssignmentWhereUniqueInput
+  where: Prisma.assignmentWhereUniqueInput
 }
 
 /**
- * Assignment updateMany
+ * assignment updateMany
  */
-export type AssignmentUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assignmentUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * The data used to update Assignments.
+   * The data used to update assignments.
    */
-  data: Prisma.XOR<Prisma.AssignmentUpdateManyMutationInput, Prisma.AssignmentUncheckedUpdateManyInput>
+  data: Prisma.XOR<Prisma.assignmentUpdateManyMutationInput, Prisma.assignmentUncheckedUpdateManyInput>
   /**
-   * Filter which Assignments to update
+   * Filter which assignments to update
    */
-  where?: Prisma.AssignmentWhereInput
+  where?: Prisma.assignmentWhereInput
   /**
-   * Limit how many Assignments to update.
+   * Limit how many assignments to update.
    */
   limit?: number
 }
 
 /**
- * Assignment upsert
+ * assignment upsert
  */
-export type AssignmentUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assignmentUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Assignment
+   * Select specific fields to fetch from the assignment
    */
-  select?: Prisma.AssignmentSelect<ExtArgs> | null
+  select?: Prisma.assignmentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Assignment
+   * Omit specific fields from the assignment
    */
-  omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  omit?: Prisma.assignmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  include?: Prisma.assignmentInclude<ExtArgs> | null
   /**
-   * The filter to search for the Assignment to update in case it exists.
+   * The filter to search for the assignment to update in case it exists.
    */
-  where: Prisma.AssignmentWhereUniqueInput
+  where: Prisma.assignmentWhereUniqueInput
   /**
-   * In case the Assignment found by the `where` argument doesn't exist, create a new Assignment with this data.
+   * In case the assignment found by the `where` argument doesn't exist, create a new assignment with this data.
    */
-  create: Prisma.XOR<Prisma.AssignmentCreateInput, Prisma.AssignmentUncheckedCreateInput>
+  create: Prisma.XOR<Prisma.assignmentCreateInput, Prisma.assignmentUncheckedCreateInput>
   /**
-   * In case the Assignment was found with the provided `where` argument, update it with this data.
+   * In case the assignment was found with the provided `where` argument, update it with this data.
    */
-  update: Prisma.XOR<Prisma.AssignmentUpdateInput, Prisma.AssignmentUncheckedUpdateInput>
+  update: Prisma.XOR<Prisma.assignmentUpdateInput, Prisma.assignmentUncheckedUpdateInput>
 }
 
 /**
- * Assignment delete
+ * assignment delete
  */
-export type AssignmentDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assignmentDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Assignment
+   * Select specific fields to fetch from the assignment
    */
-  select?: Prisma.AssignmentSelect<ExtArgs> | null
+  select?: Prisma.assignmentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Assignment
+   * Omit specific fields from the assignment
    */
-  omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  omit?: Prisma.assignmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  include?: Prisma.assignmentInclude<ExtArgs> | null
   /**
-   * Filter which Assignment to delete.
+   * Filter which assignment to delete.
    */
-  where: Prisma.AssignmentWhereUniqueInput
+  where: Prisma.assignmentWhereUniqueInput
 }
 
 /**
- * Assignment deleteMany
+ * assignment deleteMany
  */
-export type AssignmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assignmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Filter which Assignments to delete
+   * Filter which assignments to delete
    */
-  where?: Prisma.AssignmentWhereInput
+  where?: Prisma.assignmentWhereInput
   /**
-   * Limit how many Assignments to delete.
+   * Limit how many assignments to delete.
    */
   limit?: number
 }
 
 /**
- * Assignment.permissions
+ * assignment.attendance
  */
-export type Assignment$permissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assignment$attendanceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Permission
+   * Select specific fields to fetch from the attendance
    */
-  select?: Prisma.PermissionSelect<ExtArgs> | null
+  select?: Prisma.attendanceSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Permission
+   * Omit specific fields from the attendance
    */
-  omit?: Prisma.PermissionOmit<ExtArgs> | null
+  omit?: Prisma.attendanceOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.PermissionInclude<ExtArgs> | null
-  where?: Prisma.PermissionWhereInput
-  orderBy?: Prisma.PermissionOrderByWithRelationInput | Prisma.PermissionOrderByWithRelationInput[]
-  cursor?: Prisma.PermissionWhereUniqueInput
+  include?: Prisma.attendanceInclude<ExtArgs> | null
+  where?: Prisma.attendanceWhereInput
+}
+
+/**
+ * assignment.permission
+ */
+export type assignment$permissionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the permission
+   */
+  select?: Prisma.permissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the permission
+   */
+  omit?: Prisma.permissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.permissionInclude<ExtArgs> | null
+  where?: Prisma.permissionWhereInput
+  orderBy?: Prisma.permissionOrderByWithRelationInput | Prisma.permissionOrderByWithRelationInput[]
+  cursor?: Prisma.permissionWhereUniqueInput
   take?: number
   skip?: number
   distinct?: Prisma.PermissionScalarFieldEnum | Prisma.PermissionScalarFieldEnum[]
 }
 
 /**
- * Assignment.attendance
+ * assignment without action
  */
-export type Assignment$attendanceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type assignmentDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Attendance
+   * Select specific fields to fetch from the assignment
    */
-  select?: Prisma.AttendanceSelect<ExtArgs> | null
+  select?: Prisma.assignmentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Attendance
+   * Omit specific fields from the assignment
    */
-  omit?: Prisma.AttendanceOmit<ExtArgs> | null
+  omit?: Prisma.assignmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AttendanceInclude<ExtArgs> | null
-  where?: Prisma.AttendanceWhereInput
-}
-
-/**
- * Assignment without action
- */
-export type AssignmentDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Assignment
-   */
-  select?: Prisma.AssignmentSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Assignment
-   */
-  omit?: Prisma.AssignmentOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  include?: Prisma.assignmentInclude<ExtArgs> | null
 }
