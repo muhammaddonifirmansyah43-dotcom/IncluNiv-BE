@@ -1,9 +1,25 @@
-import "dotenv/config";
-import app from "./app";
+﻿import "dotenv/config";
 
-const PORT = process.env.PORT || 3000;
+process.env.TZ = "Asia/Jakarta";
 
-app.listen(PORT, () => {
-  console.log(`IncluNiv Backend berjalan di port ${PORT}`);
-  console.log(`URL: http://localhost:${PORT}`);
-});
+async function startServer() {
+  const appModule = await import("./app.js");
+  const app = appModule.default as unknown as import("express").Express;
+
+  const schedulerModule = await import("./modules/permissions/permission-process.scheduler.js");
+  schedulerModule.startPermissionProcessScheduler();
+  const PORT = process.env.PORT || 3000;
+
+  app.listen(PORT, () => {
+    console.log(
+      `Timezone: ${Intl.DateTimeFormat().resolvedOptions().timeZone}`
+    );
+    console.log(`IncluNiv Backend berjalan di port ${PORT}`);
+    console.log(`URL: http://localhost:${PORT}`);
+  });
+}
+
+void startServer();
+
+
+

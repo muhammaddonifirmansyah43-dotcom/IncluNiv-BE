@@ -59,6 +59,7 @@ export const ModelName = {
   permission: 'permission',
   student: 'student',
   user: 'user',
+  replacementattempt: 'replacementattempt',
   PasswordResetToken: 'PasswordResetToken'
 } as const
 
@@ -151,7 +152,10 @@ export const PermissionScalarFieldEnum = {
   startAt: 'startAt',
   endAt: 'endAt',
   status: 'status',
-  createdAt: 'createdAt'
+  processStatus: 'processStatus',
+  processToken: 'processToken',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type PermissionScalarFieldEnum = (typeof PermissionScalarFieldEnum)[keyof typeof PermissionScalarFieldEnum]
@@ -182,6 +186,19 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const ReplacementattemptScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  permissionId: 'permissionId',
+  mentorId: 'mentorId',
+  status: 'status',
+  offeredAt: 'offeredAt',
+  respondedAt: 'respondedAt'
+} as const
+
+export type ReplacementattemptScalarFieldEnum = (typeof ReplacementattemptScalarFieldEnum)[keyof typeof ReplacementattemptScalarFieldEnum]
 
 
 export const PasswordResetTokenScalarFieldEnum = {
@@ -255,7 +272,8 @@ export type notificationOrderByRelevanceFieldEnum = (typeof notificationOrderByR
 
 
 export const permissionOrderByRelevanceFieldEnum = {
-  reason: 'reason'
+  reason: 'reason',
+  processToken: 'processToken'
 } as const
 
 export type permissionOrderByRelevanceFieldEnum = (typeof permissionOrderByRelevanceFieldEnum)[keyof typeof permissionOrderByRelevanceFieldEnum]

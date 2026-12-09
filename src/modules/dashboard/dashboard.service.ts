@@ -504,7 +504,7 @@ async function getCalendar(month?: string) {
     status: assignment.status,
 
     studentName: assignment.student.user.fullName,
-    mentorName: assignment.mentor.user.fullName,
+    mentorName: assignment.mentor?.user.fullName ?? "Tidak Ada Pendamping",
   }));
 }
 
@@ -585,7 +585,9 @@ async function getMentorStats() {
   ]);
 
   const activeMentorIds = new Set(
-    assignmentsToday.map((item) => item.mentorId)
+    assignmentsToday
+      .map((item) => item.mentorId)
+      .filter((mentorId): mentorId is number => mentorId !== null)
   );
 
   return {

@@ -82,6 +82,11 @@ export type student = Prisma.studentModel
  */
 export type user = Prisma.userModel
 /**
+ * Model replacementattempt
+ * 
+ */
+export type replacementattempt = Prisma.replacementattemptModel
+/**
  * Model PasswordResetToken
  * 
  */

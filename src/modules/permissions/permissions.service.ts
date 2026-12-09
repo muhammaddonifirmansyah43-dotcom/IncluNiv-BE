@@ -1,100 +1,143 @@
 
+import { Prisma } from "../../generated/prisma/client";
 import { prisma } from "../../config/prisma";
+import { createNotification } from "../notifications/notifications.service";
 
 // Mengajukan izin pendamping
 export async function createPermission(
   mentorId: number,
   reason: string,
-  startAt: Date,
-  endAt: Date,
-  assignmentId?: number
+  assignmentId: number
 ) {
-  // Validasi rentang waktu
-  if (
-    Number.isNaN(startAt.getTime()) ||
-    Number.isNaN(endAt.getTime()) ||
-    startAt >= endAt
-  ) {
-    throw new Error("Rentang waktu izin tidak valid");
-  }
-
-  // Validasi alasan izin
   if (!reason || !reason.trim()) {
     throw new Error("Alasan izin wajib diisi");
   }
 
-  // Periksa keberadaan pendamping
-  const mentor = await prisma.mentor.findUnique({
-    where: {
-      id: mentorId,
-    },
-  });
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      return await prisma.$transaction(
+        async (tx) => {
+          const mentor = await tx.mentor.findUnique({
+            where: { id: mentorId },
+            include: {
+              user: {
+                select: {
+                  fullName: true,
+                },
+              },
+            },
+          });
 
-  if (!mentor) {
-    throw new Error("Pendamping tidak ditemukan");
-  }
+          if (!mentor) {
+            throw new Error("Pendamping tidak ditemukan");
+          }
 
-  // Jika izin berkaitan dengan penugasan tertentu
-  if (assignmentId !== undefined) {
-    const assignment = await prisma.assignment.findFirst({
-      where: {
-        id: assignmentId,
-        mentorId,
-      },
-    });
+          const assignment = await tx.assignment.findFirst({
+            where: {
+              id: assignmentId,
+              mentorId,
+            },
+            include: {
+              student: {
+                include: {
+                  user: {
+                    select: {
+                      fullName: true,
+                    },
+                  },
+                },
+              },
+            },
+          });
 
-    if (!assignment) {
-      throw new Error(
-        "Penugasan tidak ditemukan atau bukan milik pendamping tersebut"
+          if (!assignment) {
+            throw new Error(
+              "Penugasan tidak ditemukan atau bukan milik pendamping tersebut"
+            );
+          }
+
+          const existingPermission = await tx.permission.findFirst({
+            where: {
+              assignmentId,
+              mentorId,
+              status: "PENDING",
+            },
+          });
+
+          if (existingPermission) {
+            throw new Error("Pengajuan izin untuk penugasan ini masih diproses");
+          }
+
+          // Setiap pengajuan izin merupakan siklus baru.
+          // ReplacementAttempt sebelumnya tidak diubah karena
+          // Pendamping pengganti sudah resmi ditugaskan oleh AI.
+
+          const permission = await tx.permission.create({
+            data: {
+              mentorId,
+              assignmentId,
+              reason: reason.trim(),
+              startAt: assignment.startAt,
+              endAt: assignment.endAt,
+              status: "PENDING",
+              processStatus: "CHECKING",
+            },
+          });
+
+          const admin = await tx.user.findFirst({
+            where: { role: "ADMIN" },
+            select: { id: true },
+          });
+
+          if (admin) {
+            await createNotification(
+              {
+                userId: admin.id,
+                title: "Pengajuan Izin Pendamping Baru",
+                body: `Pendamping ${mentor.user.fullName} mengajukan izin untuk jadwal mahasiswa ${assignment.student.user.fullName}. Pengajuan sedang diproses.`,
+                referenceId: assignment.id,
+              },
+              tx
+            );
+          }
+
+          return permission;
+        },
+        {
+          isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+        }
       );
+    } catch (error) {
+      const isSerializationConflict =
+        typeof error === "object" &&
+        error !== null &&
+        "code" in error &&
+        error.code === "P2034";
+
+      if (!isSerializationConflict) {
+        throw error;
+      }
+
+      if (attempt === 3) {
+        throw new Error("Pengajuan izin untuk penugasan ini masih diproses");
+      }
+
+      await new Promise((resolve) => setTimeout(resolve, 50 * attempt));
     }
   }
-
-  // Simpan pengajuan izin dengan status PENDING
-  return prisma.permission.create({
-    data: {
-      mentorId,
-      assignmentId,
-      reason: reason.trim(),
-      startAt,
-      endAt,
-      status: "PENDING",
-    },
-  });
 }
 
-// Memperbarui keputusan izin berdasarkan hasil pemrosesan AI
+// Persetujuan izin wajib melalui proses transfer Assignment.
+// Fungsi dipertahankan agar pemanggil lama tidak diam-diam
+// melewati validasi kandidat dan transaksi penggantian.
 export async function updatePermissionDecision(
-  permissionId: number,
-  decision: "APPROVED" | "REJECTED"
+  _permissionId: number,
+  _decision: "APPROVED"
 ) {
-  // Periksa apakah pengajuan izin tersedia
-  const permission = await prisma.permission.findUnique({
-    where: {
-      id: permissionId,
-    },
-  });
-
-  if (!permission) {
-    throw new Error("Pengajuan izin tidak ditemukan");
-  }
-
-  // Hanya izin yang masih menunggu yang dapat diproses
-  if (permission.status !== "PENDING") {
-    throw new Error("Pengajuan izin sudah pernah diproses");
-  }
-
-  // Simpan keputusan
-  return prisma.permission.update({
-    where: {
-      id: permissionId,
-    },
-    data: {
-      status: decision,
-    },
-  });
+  throw new Error(
+    "Persetujuan izin harus melalui proses transfer Pendamping pengganti"
+  );
 }
-
 // Mengambil seluruh pengajuan izin untuk monitoring Admin
 export async function getAllPermissions() {
   return prisma.permission.findMany({
@@ -146,6 +189,29 @@ export async function getAllPermissions() {
           },
         },
       },
+      replacementAttempts: {
+        orderBy: {
+          offeredAt: "asc",
+        },
+        select: {
+          id: true,
+          status: true,
+          offeredAt: true,
+          respondedAt: true,
+          mentor: {
+            select: {
+              id: true,
+              studentCode: true,
+              user: {
+                select: {
+                  id: true,
+                  fullName: true,
+                },
+              },
+            },
+          },
+        },
+      },
     },
     orderBy: {
       createdAt: "desc",
@@ -153,29 +219,4 @@ export async function getAllPermissions() {
   });
 }
 
-// Mengambil riwayat pengajuan izin berdasarkan pendamping
-export async function getMentorPermissionHistory(mentorId: number) {
-  // Periksa keberadaan pendamping
-  const mentor = await prisma.mentor.findUnique({
-    where: {
-      id: mentorId,
-    },
-  });
 
-  if (!mentor) {
-    throw new Error("Pendamping tidak ditemukan");
-  }
-
-  // Ambil seluruh riwayat izin pendamping
-  return prisma.permission.findMany({
-    where: {
-      mentorId,
-    },
-    include: {
-      assignment: true,
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-  });
-}

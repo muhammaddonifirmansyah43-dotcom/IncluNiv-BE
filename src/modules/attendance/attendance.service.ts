@@ -1,6 +1,8 @@
 
 import { prisma } from "../../config/prisma";
 
+import { getJakartaDateTimeParts } from "../../utils/dateTime";
+
 // Data relasi yang ditampilkan pada riwayat pelaksanaan.
 const attendanceSelect = {
   id: true,
@@ -49,7 +51,8 @@ const attendanceSelect = {
 export async function confirmAttendance(
   assignmentId: number,
   userId: number,
-  notes?: string
+  notes?: string,
+  requestReceivedAt: Date = new Date()
 ) {
   if (!Number.isInteger(assignmentId) || assignmentId <= 0) {
     throw new Error("ID penugasan tidak valid");
@@ -79,6 +82,20 @@ export async function confirmAttendance(
       throw new Error(
         "Penugasan belum diterima atau sudah diselesaikan"
       );
+    }
+    const requestParts = getJakartaDateTimeParts(requestReceivedAt);
+    const scheduleParts = getJakartaDateTimeParts(assignment.startAt);
+
+    const dateHasPassed =
+      scheduleParts.year < requestParts.year ||
+      (scheduleParts.year === requestParts.year &&
+        scheduleParts.month < requestParts.month) ||
+      (scheduleParts.year === requestParts.year &&
+        scheduleParts.month === requestParts.month &&
+        scheduleParts.day < requestParts.day);
+
+    if (dateHasPassed) {
+      throw new Error("Batas waktu konfirmasi kehadiran telah berakhir");
     }
 
     const existingAttendance = await tx.attendance.findUnique({

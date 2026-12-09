@@ -1,5 +1,6 @@
 
 import prisma from "../../config/prisma";
+import { Prisma } from "../../generated/prisma/client";
 import { AppError } from "../../utils/appError";
 
 // Field notifikasi yang boleh dikirim ke frontend
@@ -13,6 +14,38 @@ const notificationSelect = {
   createdAt: true,
 } as const;
 
+
+// Membuat notifikasi untuk pengguna.
+// Dapat menggunakan transaksi yang sedang berjalan.
+export async function createNotification(
+  input: {
+    userId: number;
+    title: string;
+    body: string;
+    type?: string;
+    referenceId?: number;
+  },
+  tx: Prisma.TransactionClient = prisma
+) {
+  if (!Number.isInteger(input.userId) || input.userId <= 0) {
+    throw new AppError(400, "ID pengguna notifikasi tidak valid");
+  }
+
+  if (!input.title.trim() || !input.body.trim()) {
+    throw new AppError(400, "Judul dan isi notifikasi wajib diisi");
+  }
+
+  return tx.notification.create({
+    data: {
+      userId: input.userId,
+      title: input.title.trim(),
+      body: input.body.trim(),
+      type: input.type ?? null,
+      referenceId: input.referenceId ?? null,
+    },
+    select: notificationSelect,
+  });
+}
 // API 1: Mengambil daftar notifikasi milik pengguna
 export async function listNotificationsByUserId(
   userId: number,

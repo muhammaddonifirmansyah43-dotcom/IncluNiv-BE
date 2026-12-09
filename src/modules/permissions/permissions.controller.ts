@@ -1,10 +1,8 @@
-
 import { Request, Response } from "express";
 import { prisma } from "../../config/prisma";
 
 import {
   createPermission,
-  getMentorPermissionHistory,
   getAllPermissions,
 } from "./permissions.service";
 
@@ -21,9 +19,8 @@ export async function createPermissionController(
       });
     }
 
-    const { reason, startAt, endAt, assignmentId } = req.body;
+    const { reason, assignmentId } = req.body;
 
-    // Validasi alasan izin
     if (typeof reason !== "string" || !reason.trim()) {
       return res.status(400).json({
         success: false,
@@ -38,44 +35,17 @@ export async function createPermissionController(
       });
     }
 
-    // Validasi tanggal izin
     if (
-      typeof startAt !== "string" ||
-      typeof endAt !== "string" ||
-      !startAt.trim() ||
-      !endAt.trim()
+      (typeof assignmentId !== "number" &&
+        typeof assignmentId !== "string") ||
+      String(assignmentId).trim() === "" ||
+      !/^\d+$/.test(String(assignmentId).trim()) ||
+      !Number.isSafeInteger(Number(assignmentId)) ||
+      Number(assignmentId) <= 0
     ) {
       return res.status(400).json({
         success: false,
-        message: "Tanggal mulai dan selesai izin wajib diisi",
-      });
-    }
-
-    const parsedStartAt = new Date(startAt);
-    const parsedEndAt = new Date(endAt);
-
-    if (
-      Number.isNaN(parsedStartAt.getTime()) ||
-      Number.isNaN(parsedEndAt.getTime()) ||
-      parsedStartAt >= parsedEndAt
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "Rentang waktu izin tidak valid",
-      });
-    }
-
-    // Validasi ID penugasan jika disertakan
-    if (
-      assignmentId !== undefined &&
-      (
-        !Number.isInteger(Number(assignmentId)) ||
-        Number(assignmentId) <= 0
-      )
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "ID penugasan tidak valid",
+        message: "ID penugasan wajib diisi dan harus valid",
       });
     }
 
@@ -93,26 +63,38 @@ export async function createPermissionController(
     const permission = await createPermission(
       mentor.id,
       reason,
-      parsedStartAt,
-      parsedEndAt,
-      assignmentId === undefined
-        ? undefined
-        : Number(assignmentId)
+      Number(assignmentId)
     );
 
+    // Jangan tampilkan status Permission kepada Pendamping.
     return res.status(201).json({
       success: true,
       message: "Pengajuan izin berhasil dikirim",
-      data: permission,
+      data: {
+        id: permission.id,
+        assignmentId: permission.assignmentId,
+        reason: permission.reason,
+        startAt: permission.startAt,
+        endAt: permission.endAt,
+        createdAt: permission.createdAt,
+      },
     });
   } catch (error) {
     const message =
       error instanceof Error ? error.message : "Terjadi kesalahan";
 
-    const statusCode =
-      message === "Pendamping tidak ditemukan" ||
-      message ===
-        "Penugasan tidak ditemukan atau bukan milik pendamping tersebut"
+    const isConflict =
+      (typeof error === "object" &&
+        error !== null &&
+        "code" in error &&
+        error.code === "P2002") ||
+      message === "Pengajuan izin untuk penugasan ini masih diproses";
+
+    const statusCode = isConflict
+      ? 409
+      : message === "Pendamping tidak ditemukan" ||
+          message ===
+            "Penugasan tidak ditemukan atau bukan milik pendamping tersebut"
         ? 404
         : 400;
 
@@ -123,47 +105,6 @@ export async function createPermissionController(
   }
 }
 
-// Melihat riwayat izin pendamping yang sedang login
-export async function getMentorPermissionHistoryController(
-  req: Request,
-  res: Response
-) {
-  try {
-    if (!req.user || req.user.role !== "MENTOR") {
-      return res.status(403).json({
-        success: false,
-        message: "Hanya pendamping yang dapat melihat riwayat izinnya",
-      });
-    }
-
-    const mentor = await prisma.mentor.findUnique({
-      where: { userId: req.user.userId },
-    });
-
-    if (!mentor) {
-      return res.status(404).json({
-        success: false,
-        message: "Data pendamping tidak ditemukan",
-      });
-    }
-
-    const permissions = await getMentorPermissionHistory(mentor.id);
-
-    return res.status(200).json({
-      success: true,
-      message: "Riwayat izin berhasil diambil",
-      data: permissions,
-    });
-  } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Terjadi kesalahan";
-
-    return res.status(400).json({
-      success: false,
-      message,
-    });
-  }
-}
 
 // Admin memantau seluruh riwayat pengajuan izin
 export async function getPendingPermissionsController(
