@@ -29,6 +29,8 @@ export * from "./enums.js"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
+ * // Fetch zero or more Users
+ * const users = await prisma.user.findMany()
  * // Fetch zero or more Assignments
  * const assignments = await prisma.assignment.findMany()
  * ```
