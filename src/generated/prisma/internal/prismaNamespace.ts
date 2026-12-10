@@ -405,6 +405,7 @@ export const ModelName = {
   permission: 'permission',
   student: 'student',
   user: 'user',
+  replacementattempt: 'replacementattempt',
   PasswordResetToken: 'PasswordResetToken'
 } as const
 
@@ -421,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "assignment" | "attendance" | "classschedule" | "mentor" | "notification" | "permission" | "student" | "user" | "passwordResetToken"
+    modelProps: "assignment" | "attendance" | "classschedule" | "mentor" | "notification" | "permission" | "student" | "user" | "replacementattempt" | "passwordResetToken"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -953,6 +954,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    replacementattempt: {
+      payload: Prisma.$replacementattemptPayload<ExtArgs>
+      fields: Prisma.replacementattemptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.replacementattemptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$replacementattemptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.replacementattemptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$replacementattemptPayload>
+        }
+        findFirst: {
+          args: Prisma.replacementattemptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$replacementattemptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.replacementattemptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$replacementattemptPayload>
+        }
+        findMany: {
+          args: Prisma.replacementattemptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$replacementattemptPayload>[]
+        }
+        create: {
+          args: Prisma.replacementattemptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$replacementattemptPayload>
+        }
+        createMany: {
+          args: Prisma.replacementattemptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.replacementattemptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$replacementattemptPayload>
+        }
+        update: {
+          args: Prisma.replacementattemptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$replacementattemptPayload>
+        }
+        deleteMany: {
+          args: Prisma.replacementattemptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.replacementattemptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.replacementattemptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$replacementattemptPayload>
+        }
+        aggregate: {
+          args: Prisma.ReplacementattemptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReplacementattempt>
+        }
+        groupBy: {
+          args: Prisma.replacementattemptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReplacementattemptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.replacementattemptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReplacementattemptCountAggregateOutputType> | number
+        }
+      }
+    }
     PasswordResetToken: {
       payload: Prisma.$PasswordResetTokenPayload<ExtArgs>
       fields: Prisma.PasswordResetTokenFieldRefs
@@ -1131,7 +1198,10 @@ export const PermissionScalarFieldEnum = {
   startAt: 'startAt',
   endAt: 'endAt',
   status: 'status',
-  createdAt: 'createdAt'
+  processStatus: 'processStatus',
+  processToken: 'processToken',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type PermissionScalarFieldEnum = (typeof PermissionScalarFieldEnum)[keyof typeof PermissionScalarFieldEnum]
@@ -1162,6 +1232,19 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const ReplacementattemptScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  permissionId: 'permissionId',
+  mentorId: 'mentorId',
+  status: 'status',
+  offeredAt: 'offeredAt',
+  respondedAt: 'respondedAt'
+} as const
+
+export type ReplacementattemptScalarFieldEnum = (typeof ReplacementattemptScalarFieldEnum)[keyof typeof ReplacementattemptScalarFieldEnum]
 
 
 export const PasswordResetTokenScalarFieldEnum = {
@@ -1235,7 +1318,8 @@ export type notificationOrderByRelevanceFieldEnum = (typeof notificationOrderByR
 
 
 export const permissionOrderByRelevanceFieldEnum = {
-  reason: 'reason'
+  reason: 'reason',
+  processToken: 'processToken'
 } as const
 
 export type permissionOrderByRelevanceFieldEnum = (typeof permissionOrderByRelevanceFieldEnum)[keyof typeof permissionOrderByRelevanceFieldEnum]
@@ -1311,9 +1395,23 @@ export type Enumpermission_statusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'permission_process_status'
+ */
+export type Enumpermission_process_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'permission_process_status'>
+    
+
+
+/**
  * Reference to a field of type 'user_role'
  */
 export type Enumuser_roleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'user_role'>
+    
+
+
+/**
+ * Reference to a field of type 'replacement_attempt_status'
+ */
+export type Enumreplacement_attempt_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'replacement_attempt_status'>
     
 
 
@@ -1482,6 +1580,7 @@ export type GlobalOmitConfig = {
   permission?: Prisma.permissionOmit
   student?: Prisma.studentOmit
   user?: Prisma.userOmit
+  replacementattempt?: Prisma.replacementattemptOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit
 }
 

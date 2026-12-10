@@ -1,9 +1,8 @@
-﻿
+
 import { Router } from "express";
 
 import {
   createPermissionController,
-  getMentorPermissionHistoryController,
   getPendingPermissionsController,
 } from "./permissions.controller";
 
@@ -31,11 +30,5 @@ router.get(
   getPendingPermissionsController
 );
 
-// Riwayat izin hanya untuk pendamping
-router.get(
-  "/my-history",
-  authorizeRole("MENTOR"),
-  getMentorPermissionHistoryController
-);
 
 export default router;

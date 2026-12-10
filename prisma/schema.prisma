@@ -1,3 +1,7 @@
+// ==========================================
+// PRISMA CLIENT
+// ==========================================
+
 generator client {
   provider     = "prisma-client"
   output       = "../src/generated/prisma"
@@ -15,19 +19,20 @@ datasource db {
 model assignment {
   id               Int               @id @default(autoincrement())
   studentId        Int
-  mentorId         Int
+  mentorId         Int?
   startAt          DateTime
   endAt            DateTime
   location         String?
   status           assignment_status @default(PENDING)
   mentorAcceptedAt DateTime?
   createdAt        DateTime          @default(now())
-  updatedAt        DateTime
+  updatedAt        DateTime          @updatedAt
 
-  mentor     mentor       @relation(fields: [mentorId], references: [id], map: "Assignment_mentorId_fkey")
-  student    student      @relation(fields: [studentId], references: [id], map: "Assignment_studentId_fkey")
-  attendance attendance?
-  permission permission[]
+  mentor              mentor?             @relation(fields: [mentorId], references: [id], map: "Assignment_mentorId_fkey", onDelete: SetNull, onUpdate: Cascade)
+  student             student             @relation(fields: [studentId], references: [id], map: "Assignment_studentId_fkey", onDelete: Restrict, onUpdate: Cascade)
+  attendance          attendance?
+  permission          permission[]
+  replacementAttempts replacementattempt[]
 
   @@index([mentorId, startAt], map: "Assignment_mentorId_startAt_idx")
   @@index([studentId, startAt], map: "Assignment_studentId_startAt_idx")
@@ -76,8 +81,9 @@ model mentor {
   department  String?
   skills      String? @db.Text
 
-  assignment assignment[]
-  permission permission[]
+  assignment         assignment[]
+  permission         permission[]
+  replacementAttempts replacementattempt[]
 
   user user @relation(fields: [userId], references: [id], map: "Mentor_userId_fkey")
 }
@@ -112,13 +118,17 @@ model permission {
   reason       String            @db.Text
   startAt      DateTime
   endAt        DateTime
-  status       permission_status @default(PENDING)
+  status        permission_status         @default(PENDING)
+  processStatus permission_process_status @default(CHECKING)
+  processToken  String?                      @db.VarChar(36)
   createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @default(now()) @updatedAt
 
-  assignment assignment? @relation(fields: [assignmentId], references: [id], map: "Permission_assignmentId_fkey")
-  mentor     mentor      @relation(fields: [mentorId], references: [id], map: "Permission_mentorId_fkey")
+  assignment         assignment?         @relation(fields: [assignmentId], references: [id], map: "Permission_assignmentId_fkey", onDelete: SetNull, onUpdate: Cascade)
+  mentor             mentor              @relation(fields: [mentorId], references: [id], map: "Permission_mentorId_fkey", onDelete: Restrict, onUpdate: Cascade)
+  replacementAttempts replacementattempt[]
 
-  @@index([assignmentId], map: "Permission_assignmentId_fkey")
+  @@index([assignmentId, status], map: "Permission_assignmentId_status_idx")
   @@index([mentorId], map: "Permission_mentorId_fkey")
 }
 
@@ -151,7 +161,7 @@ model user {
   role         user_role
   photoUrl     String?
   createdAt    DateTime  @default(now())
-  updatedAt    DateTime
+  updatedAt    DateTime  @updatedAt
   phoneNumber  String?
 
   classschedule       classschedule[]
@@ -159,6 +169,28 @@ model user {
   notification        notification[]
   student             student?
   passwordResetTokens PasswordResetToken[]
+}
+
+// ==========================================
+// RIWAYAT PERCOBAAN PENDAMPING PENGGANTI
+// ==========================================
+
+model replacementattempt {
+  id           Int                       @id @default(autoincrement())
+  assignmentId Int
+  permissionId Int
+  mentorId     Int
+  status       replacement_attempt_status @default(OFFERED)
+  offeredAt    DateTime                  @default(now())
+  respondedAt  DateTime?
+
+  assignment assignment @relation(fields: [assignmentId], references: [id], map: "ReplacementAttempt_assignmentId_fkey", onDelete: Restrict, onUpdate: Cascade)
+  permission permission @relation(fields: [permissionId], references: [id], map: "ReplacementAttempt_permissionId_fkey", onDelete: Restrict, onUpdate: Cascade)
+  mentor     mentor     @relation(fields: [mentorId], references: [id], map: "ReplacementAttempt_mentorId_fkey", onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([permissionId, mentorId], map: "ReplacementAttempt_permissionId_mentorId_key")
+  @@index([assignmentId, status], map: "ReplacementAttempt_assignmentId_status_idx")
+  @@index([mentorId, status], map: "ReplacementAttempt_mentorId_status_idx")
 }
 
 // ==========================================
@@ -199,6 +231,7 @@ enum assignment_status {
   ONGOING
   COMPLETED
   CANCELLED
+  UNFULFILLED
 }
 
 // ==========================================
@@ -208,5 +241,24 @@ enum assignment_status {
 enum permission_status {
   PENDING
   APPROVED
-  REJECTED
+  APPROVED_NO_REPLACEMENT
+}
+
+enum permission_process_status {
+  CHECKING
+  SEARCHING
+  FINALIZING
+  COMPLETED
+  NO_REPLACEMENT
+}
+
+// ==========================================
+// ENUM STATUS PERCOBAAN PENGGANTI
+// ==========================================
+
+enum replacement_attempt_status {
+  OFFERED
+  DECLINED
+  ACCEPTED
+  EXPIRED
 }

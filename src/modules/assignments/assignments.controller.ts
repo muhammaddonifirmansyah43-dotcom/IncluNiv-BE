@@ -189,7 +189,8 @@ export async function acceptAssignmentController(
 
     if (
       message === "Penugasan tidak dapat diterima karena sudah diproses" ||
-      message === "Penugasan sudah diproses oleh permintaan lain"
+      message === "Penugasan sudah diproses oleh permintaan lain" ||
+      message === "Batas waktu persetujuan pendampingan telah berakhir"
     ) {
       return res.status(409).json({
         success: false,

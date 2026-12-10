@@ -443,14 +443,6 @@ export type notificationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type notificationCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.notificationCreateWithoutUserInput, Prisma.notificationUncheckedCreateWithoutUserInput> | Prisma.notificationCreateWithoutUserInput[] | Prisma.notificationUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.notificationCreateOrConnectWithoutUserInput | Prisma.notificationCreateOrConnectWithoutUserInput[]
