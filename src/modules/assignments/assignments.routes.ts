@@ -1,7 +1,10 @@
-﻿import { Router } from "express";
+﻿
+import { Router } from "express";
 import {
   getAssignmentsForMonitoringController,
   getMyAssignmentsController,
+  getMyAssignmentDetailController,
+  getStudentAssignmentHistoryController,
   acceptAssignmentController,
 } from "./assignments.controller";
 import {
@@ -32,6 +35,13 @@ router.get(
   "/monitoring",
   authorizeRole("ADMIN"),
   getAssignmentsForMonitoringController
+);
+
+// Riwayat pendampingan mahasiswa khusus admin
+router.get(
+  "/students/:studentId/history",
+  authorizeRole("ADMIN"),
+  getStudentAssignmentHistoryController
 );
 
 // Mentor menerima penugasan miliknya

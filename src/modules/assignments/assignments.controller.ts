@@ -1,9 +1,11 @@
-
+﻿
 import { Request, Response } from "express";
 import {
   getAssignmentsForMonitoring,
   getMyAssignments,
+  getAssignmentDetailForMentor,
   acceptAssignment,
+  getStudentAssignmentHistory,
 } from "./assignments.service";
 
 // Mengambil penugasan milik mahasiswa atau pendamping yang login
@@ -52,6 +54,66 @@ export async function getMyAssignmentsController(
     return res.status(500).json({
       success: false,
       message: "Terjadi kesalahan saat mengambil data penugasan",
+    });
+  }
+}
+
+// Mengambil detail penugasan milik pendamping yang login
+export async function getMyAssignmentDetailController(
+  req: Request,
+  res: Response
+) {
+  try {
+    const assignmentId = Number(req.params.id);
+    const userId = req.user?.userId;
+
+    if (!Number.isInteger(assignmentId) || assignmentId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "ID penugasan tidak valid",
+      });
+    }
+
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        message: "Autentikasi diperlukan",
+      });
+    }
+
+    const assignment = await getAssignmentDetailForMentor(
+      assignmentId,
+      userId
+    );
+
+    if (!assignment) {
+      return res.status(404).json({
+        success: false,
+        message: "Penugasan tidak ditemukan atau bukan milik Anda",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Detail penugasan berhasil diambil",
+      data: assignment,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Terjadi kesalahan";
+
+    console.error("Gagal mengambil detail penugasan:", error);
+
+    if (message === "Data pendamping tidak ditemukan") {
+      return res.status(404).json({
+        success: false,
+        message,
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message: "Terjadi kesalahan saat mengambil detail penugasan",
     });
   }
 }
@@ -139,6 +201,48 @@ export async function acceptAssignmentController(
     return res.status(500).json({
       success: false,
       message: "Terjadi kesalahan saat menerima penugasan",
+    });
+  }
+}
+
+// Mengambil riwayat pendampingan mahasiswa berdasarkan ID mahasiswa
+export async function getStudentAssignmentHistoryController(
+  req: Request,
+  res: Response
+) {
+  try {
+    const studentId = Number(req.params.studentId);
+
+    if (!Number.isInteger(studentId) || studentId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "ID mahasiswa tidak valid",
+      });
+    }
+
+    const assignments = await getStudentAssignmentHistory(studentId);
+
+    return res.status(200).json({
+      success: true,
+      message: "Riwayat pendampingan berhasil diambil",
+      data: assignments,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Terjadi kesalahan";
+
+    console.error("Gagal mengambil riwayat pendampingan:", error);
+
+    if (message === "Mahasiswa tidak ditemukan") {
+      return res.status(404).json({
+        success: false,
+        message,
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message: "Terjadi kesalahan saat mengambil riwayat pendampingan",
     });
   }
 }

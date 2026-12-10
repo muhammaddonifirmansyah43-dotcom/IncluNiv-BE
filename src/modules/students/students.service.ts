@@ -1,8 +1,12 @@
+
 import prisma from "../../config/prisma";
+import { user_role } from "../../generated/prisma/client";
 import { AppError } from "../../utils/appError";
 
-// Service tidak tahu apa-apa soal request/login. Ia hanya menerima userId,
-// sehingga mudah diuji dan tidak berubah saat auth asli dipasang.
+// ======================================
+// PROFIL MAHASISWA
+// ======================================
+
 export async function getStudentProfileByUserId(userId: number) {
   const student = await prisma.student.findUnique({
     where: { userId },
@@ -20,7 +24,6 @@ export async function getStudentProfileByUserId(userId: number) {
           phoneNumber: true,
           photoUrl: true,
           createdAt: true,
-          // passwordHash sengaja TIDAK dipilih
         },
       },
     },
@@ -44,6 +47,11 @@ export async function getStudentProfileByUserId(userId: number) {
     createdAt: student.user.createdAt,
   };
 }
+
+// ======================================
+// DATA MAHASISWA ADMIN
+// ======================================
+
 type StudentRow = {
   id: number;
   studentCode: string | null;
@@ -74,7 +82,6 @@ const studentAdminSelect = {
       phoneNumber: true,
       photoUrl: true,
       createdAt: true,
-      // passwordHash sengaja TIDAK dipilih
     },
   },
 } as const;
@@ -95,9 +102,16 @@ function mapStudentRow(s: StudentRow) {
   };
 }
 
-export async function listStudents(params: { page: number; limit: number; search: string }) {
+export async function listStudents(params: {
+  page: number;
+  limit: number;
+  search: string;
+}) {
   const { page, limit, search } = params;
-  const where = search ? { user: { fullName: { contains: search } } } : {};
+
+  const where = search
+    ? { user: { fullName: { contains: search } } }
+    : {};
 
   const [total, rows] = await Promise.all([
     prisma.student.count({ where }),
@@ -112,7 +126,12 @@ export async function listStudents(params: { page: number; limit: number; search
 
   return {
     items: rows.map(mapStudentRow),
-    pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+    },
   };
 }
 
@@ -121,8 +140,201 @@ export async function getStudentDetailById(studentId: number) {
     where: { id: studentId },
     select: studentAdminSelect,
   });
+
   if (!student) {
     throw new AppError(404, "Mahasiswa tidak ditemukan");
   }
+
   return mapStudentRow(student);
+}
+
+// ======================================
+// JADWAL KULIAH MAHASISWA
+// ======================================
+
+export async function getStudentSchedulesById(studentId: number) {
+  const student = await prisma.student.findUnique({
+    where: { id: studentId },
+    select: {
+      id: true,
+      userId: true,
+    },
+  });
+
+  if (!student) {
+    throw new AppError(404, "Mahasiswa tidak ditemukan");
+  }
+
+  return prisma.classschedule.findMany({
+    where: {
+      userId: student.userId,
+    },
+    orderBy: [
+      { dayOfWeek: "asc" },
+      { startTime: "asc" },
+    ],
+    select: {
+      id: true,
+      courseName: true,
+      dayOfWeek: true,
+      startTime: true,
+      endTime: true,
+      location: true,
+      createdAt: true,
+    },
+  });
+}
+
+// ======================================
+// PENGHAPUSAN MAHASISWA DAN PENDAMPING
+// ======================================
+
+export async function deleteAdminUser(userId: number) {
+  return prisma.$transaction(async (tx) => {
+    const user = await tx.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        role: true,
+      },
+    });
+
+    if (!user) {
+      throw new AppError(404, "Pengguna tidak ditemukan");
+    }
+
+    if (user.role === user_role.ADMIN) {
+      throw new AppError(403, "Akun admin tidak dapat dihapus");
+    }
+
+    // ----------------------------------
+    // PENGHAPUSAN MAHASISWA
+    // ----------------------------------
+
+    if (user.role === user_role.STUDENT) {
+      const student = await tx.student.findUnique({
+        where: { userId },
+        select: { id: true },
+      });
+
+      if (!student) {
+        throw new AppError(404, "Profil mahasiswa tidak ditemukan");
+      }
+
+      const assignments = await tx.assignment.findMany({
+        where: { studentId: student.id },
+        select: { id: true },
+      });
+
+      const assignmentIds = assignments.map(
+        (assignment) => assignment.id
+      );
+
+      if (assignmentIds.length > 0) {
+        await tx.attendance.deleteMany({
+          where: {
+            assignmentId: { in: assignmentIds },
+          },
+        });
+
+        await tx.permission.deleteMany({
+          where: {
+            assignmentId: { in: assignmentIds },
+          },
+        });
+
+        await tx.assignment.deleteMany({
+          where: {
+            id: { in: assignmentIds },
+          },
+        });
+      }
+
+      await tx.classschedule.deleteMany({
+        where: { userId },
+      });
+
+      await tx.notification.deleteMany({
+        where: { userId },
+      });
+
+      await tx.student.delete({
+        where: { id: student.id },
+      });
+    }
+
+    // ----------------------------------
+    // PENGHAPUSAN PENDAMPING
+    // ----------------------------------
+
+    else if (user.role === user_role.MENTOR) {
+      const mentor = await tx.mentor.findUnique({
+        where: { userId },
+        select: { id: true },
+      });
+
+      if (!mentor) {
+        throw new AppError(404, "Profil pendamping tidak ditemukan");
+      }
+
+      const assignments = await tx.assignment.findMany({
+        where: { mentorId: mentor.id },
+        select: { id: true },
+      });
+
+      const assignmentIds = assignments.map(
+        (assignment) => assignment.id
+      );
+
+      if (assignmentIds.length > 0) {
+        await tx.attendance.deleteMany({
+          where: {
+            assignmentId: { in: assignmentIds },
+          },
+        });
+      }
+
+      // Hapus seluruh permission milik pendamping.
+      await tx.permission.deleteMany({
+        where: { mentorId: mentor.id },
+      });
+
+      if (assignmentIds.length > 0) {
+        await tx.assignment.deleteMany({
+          where: {
+            id: { in: assignmentIds },
+          },
+        });
+      }
+
+      await tx.classschedule.deleteMany({
+        where: { userId },
+      });
+
+      await tx.notification.deleteMany({
+        where: { userId },
+      });
+
+      await tx.mentor.delete({
+        where: { id: mentor.id },
+      });
+    }
+
+    else {
+      throw new AppError(400, "Role pengguna tidak dikenali");
+    }
+
+    // ----------------------------------
+    // HAPUS AKUN USER
+    // ----------------------------------
+
+    await tx.user.delete({
+      where: { id: userId },
+    });
+
+    return {
+      userId,
+      role: user.role,
+    };
+  });
 }

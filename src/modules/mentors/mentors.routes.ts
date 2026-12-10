@@ -32,7 +32,7 @@ router.get(
 router.put(
   "/me",
   authenticate,
-  authorize(UserRole.MENTOR),
+  authorize("MENTOR"),
   uploadProfilePhoto.single("photo"),
   updateMyMentorProfile
 );
@@ -60,7 +60,7 @@ router.get(
 router.delete(
   "/me/schedules/:id",
   authenticate,
-  authorize(UserRole.MENTOR),
+  authorize("MENTOR"),
   deleteScheduleController
 );
 
