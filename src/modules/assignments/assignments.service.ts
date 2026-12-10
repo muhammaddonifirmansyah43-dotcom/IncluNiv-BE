@@ -1,3 +1,4 @@
+
 import { prisma } from "../../config/prisma";
 
 // ==========================================
@@ -524,6 +525,7 @@ export async function getAssignmentsForMonitoring() {
 }
 
 
+
   // ==========================================
   // DAFTAR PENUGASAN MILIK PENDAMPING
   // ==========================================
@@ -576,9 +578,7 @@ export async function getAssignmentDetailForMentor(
 ) {
   const mentor = await prisma.mentor.findUnique({
     where: { userId },
-    select: {
-      id: true,
-    },
+    select: { id: true },
   });
 
   if (!mentor) {
@@ -619,15 +619,48 @@ export async function getAssignmentDetailForMentor(
 }
 
 // ==========================================
-// PENDAMPING MENERIMA PENUGASAN
+// RIWAYAT PENUGASAN MAHASISWA UNTUK ADMIN
 // ==========================================
 
+export async function getStudentAssignmentHistory(studentId: number) {
+  const student = await prisma.student.findUnique({
+    where: { id: studentId },
+    select: { id: true },
+  });
+
+  if (!student) {
+    throw new Error("Mahasiswa tidak ditemukan");
+  }
+
+  return prisma.assignment.findMany({
+    where: { studentId },
+    include: {
+      mentor: {
+        include: {
+          user: {
+            select: {
+              id: true,
+              fullName: true,
+            },
+          },
+        },
+      },
+      attendance: true,
+    },
+    orderBy: {
+      startAt: "desc",
+    },
+  });
+}
+
+// ==========================================
+// PENDAMPING MENERIMA PENUGASAN
+// ==========================================
 
 export async function acceptAssignment(
   assignmentId: number,
   userId: number
 ) {
-  // Mengambil data mentor berdasarkan user login
   const mentor = await prisma.mentor.findUnique({
     where: {
       userId,
@@ -635,54 +668,41 @@ export async function acceptAssignment(
   });
 
   if (!mentor) {
-    throw new Error(
-      "Data pendamping tidak ditemukan"
-    );
+    throw new Error("Data pendamping tidak ditemukan");
   }
 
-  // Pastikan penugasan milik mentor tersebut
-  const assignment =
-    await prisma.assignment.findFirst({
-      where: {
-        id: assignmentId,
-        mentorId: mentor.id,
-      },
-    });
+  const assignment = await prisma.assignment.findFirst({
+    where: {
+      id: assignmentId,
+      mentorId: mentor.id,
+    },
+  });
 
   if (!assignment) {
-    throw new Error(
-      "Penugasan tidak ditemukan atau bukan milik Anda"
-    );
+    throw new Error("Penugasan tidak ditemukan atau bukan milik Anda");
   }
 
   if (assignment.status !== "PENDING") {
-    throw new Error(
-      "Penugasan tidak dapat diterima karena sudah diproses"
-    );
+    throw new Error("Penugasan tidak dapat diterima karena sudah diproses");
   }
 
-  // Mengubah status penugasan menjadi ACCEPTED
-  const result =
-    await prisma.assignment.updateMany({
-      where: {
-        id: assignmentId,
-        mentorId: mentor.id,
-        status: "PENDING",
-      },
-      data: {
-        status: "ACCEPTED",
-        mentorAcceptedAt: new Date(),
-        updatedAt: new Date(),
-      },
-    });
+  const result = await prisma.assignment.updateMany({
+    where: {
+      id: assignmentId,
+      mentorId: mentor.id,
+      status: "PENDING",
+    },
+    data: {
+      status: "ACCEPTED",
+      mentorAcceptedAt: new Date(),
+      updatedAt: new Date(),
+    },
+  });
 
   if (result.count === 0) {
-    throw new Error(
-      "Penugasan sudah diproses oleh permintaan lain"
-    );
+    throw new Error("Penugasan sudah diproses oleh permintaan lain");
   }
 
-  // Mengembalikan data terbaru
   return prisma.assignment.findUnique({
     where: {
       id: assignmentId,

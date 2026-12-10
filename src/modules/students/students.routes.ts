@@ -39,7 +39,7 @@ router.get(
 router.delete(
   "/me/schedules/:id",
   authenticate,
-  authorize(UserRole.STUDENT),
+  authorize("STUDENT"),
   deleteScheduleController
 );
 

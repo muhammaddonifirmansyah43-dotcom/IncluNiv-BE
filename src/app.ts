@@ -15,7 +15,11 @@ import dashboardRoutes from "./modules/dashboard/dashboard.routes";
 import recapsRoutes from "./modules/recaps/recaps.routes";
 import studentRoutes from "./modules/students/students.routes";
 import mentorsRoutes from "./modules/mentors/mentors.routes";
-import studentsAdminRoutes from "./modules/students/students.admin.routes";
+
+import studentsAdminRoutes, {
+  usersAdminRouter,
+} from "./modules/students/students.admin.routes";
+
 import mentorsAdminRoutes from "./modules/mentors/mentors.admin.routes";
 import notificationsRoutes from "./modules/notifications/notifications.routes";
 
@@ -79,6 +83,9 @@ app.use("/api/students", studentRoutes);
 
 // Admin Students
 app.use("/api/admin/students", studentsAdminRoutes);
+
+// Admin Users (penghapusan mahasiswa dan pendamping)
+app.use("/api/admin/users", usersAdminRouter);
 
 // Mentors
 app.use("/api/mentors", mentorsRoutes);
