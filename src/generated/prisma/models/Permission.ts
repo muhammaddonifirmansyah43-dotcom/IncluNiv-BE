@@ -242,7 +242,7 @@ export type PermissionGroupByOutputType = {
   _max: PermissionMaxAggregateOutputType | null
 }
 
-export type GetPermissionGroupByPayload<T extends PermissionGroupByArgs> = Prisma.PrismaPromise<
+export type GetPermissionGroupByPayload<T extends permissionGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<PermissionGroupByOutputType, T['by']> &
       {
@@ -275,6 +275,7 @@ export type permissionWhereInput = {
   assignment?: Prisma.XOR<Prisma.AssignmentNullableScalarRelationFilter, Prisma.assignmentWhereInput> | null
   mentor?: Prisma.XOR<Prisma.MentorScalarRelationFilter, Prisma.mentorWhereInput>
   replacementAttempts?: Prisma.ReplacementattemptListRelationFilter
+  replacementProcesses?: Prisma.ReplacementProcessListRelationFilter
 }
 
 export type permissionOrderByWithRelationInput = {
@@ -292,6 +293,7 @@ export type permissionOrderByWithRelationInput = {
   assignment?: Prisma.assignmentOrderByWithRelationInput
   mentor?: Prisma.mentorOrderByWithRelationInput
   replacementAttempts?: Prisma.replacementattemptOrderByRelationAggregateInput
+  replacementProcesses?: Prisma.ReplacementProcessOrderByRelationAggregateInput
   _relevance?: Prisma.permissionOrderByRelevanceInput
 }
 
@@ -313,6 +315,7 @@ export type permissionWhereUniqueInput = Prisma.AtLeast<{
   assignment?: Prisma.XOR<Prisma.AssignmentNullableScalarRelationFilter, Prisma.assignmentWhereInput> | null
   mentor?: Prisma.XOR<Prisma.MentorScalarRelationFilter, Prisma.mentorWhereInput>
   replacementAttempts?: Prisma.ReplacementattemptListRelationFilter
+  replacementProcesses?: Prisma.ReplacementProcessListRelationFilter
 }, "id">
 
 export type permissionOrderByWithAggregationInput = {
@@ -363,6 +366,7 @@ export type permissionCreateInput = {
   assignment?: Prisma.assignmentCreateNestedOneWithoutPermissionInput
   mentor: Prisma.mentorCreateNestedOneWithoutPermissionInput
   replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutPermissionInput
+  replacementProcesses?: Prisma.ReplacementProcessCreateNestedManyWithoutPermissionInput
 }
 
 export type permissionUncheckedCreateInput = {
@@ -378,6 +382,7 @@ export type permissionUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutPermissionInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutPermissionInput
 }
 
 export type permissionUpdateInput = {
@@ -392,6 +397,7 @@ export type permissionUpdateInput = {
   assignment?: Prisma.assignmentUpdateOneWithoutPermissionNestedInput
   mentor?: Prisma.mentorUpdateOneRequiredWithoutPermissionNestedInput
   replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutPermissionNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUpdateManyWithoutPermissionNestedInput
 }
 
 export type permissionUncheckedUpdateInput = {
@@ -407,6 +413,7 @@ export type permissionUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutPermissionNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutPermissionNestedInput
 }
 
 export type permissionCreateManyInput = {
@@ -518,9 +525,9 @@ export type permissionSumOrderByAggregateInput = {
   assignmentId?: Prisma.SortOrder
 }
 
-export type PermissionScalarRelationFilter = {
-  is?: Prisma.permissionWhereInput
-  isNot?: Prisma.permissionWhereInput
+export type PermissionNullableScalarRelationFilter = {
+  is?: Prisma.permissionWhereInput | null
+  isNot?: Prisma.permissionWhereInput | null
 }
 
 export type permissionCreateNestedManyWithoutAssignmentInput = {
@@ -621,12 +628,30 @@ export type permissionCreateNestedOneWithoutReplacementAttemptsInput = {
   connect?: Prisma.permissionWhereUniqueInput
 }
 
-export type permissionUpdateOneRequiredWithoutReplacementAttemptsNestedInput = {
+export type permissionUpdateOneWithoutReplacementAttemptsNestedInput = {
   create?: Prisma.XOR<Prisma.permissionCreateWithoutReplacementAttemptsInput, Prisma.permissionUncheckedCreateWithoutReplacementAttemptsInput>
   connectOrCreate?: Prisma.permissionCreateOrConnectWithoutReplacementAttemptsInput
   upsert?: Prisma.permissionUpsertWithoutReplacementAttemptsInput
+  disconnect?: Prisma.permissionWhereInput | boolean
+  delete?: Prisma.permissionWhereInput | boolean
   connect?: Prisma.permissionWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.permissionUpdateToOneWithWhereWithoutReplacementAttemptsInput, Prisma.permissionUpdateWithoutReplacementAttemptsInput>, Prisma.permissionUncheckedUpdateWithoutReplacementAttemptsInput>
+}
+
+export type permissionCreateNestedOneWithoutReplacementProcessesInput = {
+  create?: Prisma.XOR<Prisma.permissionCreateWithoutReplacementProcessesInput, Prisma.permissionUncheckedCreateWithoutReplacementProcessesInput>
+  connectOrCreate?: Prisma.permissionCreateOrConnectWithoutReplacementProcessesInput
+  connect?: Prisma.permissionWhereUniqueInput
+}
+
+export type permissionUpdateOneWithoutReplacementProcessesNestedInput = {
+  create?: Prisma.XOR<Prisma.permissionCreateWithoutReplacementProcessesInput, Prisma.permissionUncheckedCreateWithoutReplacementProcessesInput>
+  connectOrCreate?: Prisma.permissionCreateOrConnectWithoutReplacementProcessesInput
+  upsert?: Prisma.permissionUpsertWithoutReplacementProcessesInput
+  disconnect?: Prisma.permissionWhereInput | boolean
+  delete?: Prisma.permissionWhereInput | boolean
+  connect?: Prisma.permissionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.permissionUpdateToOneWithWhereWithoutReplacementProcessesInput, Prisma.permissionUpdateWithoutReplacementProcessesInput>, Prisma.permissionUncheckedUpdateWithoutReplacementProcessesInput>
 }
 
 export type permissionCreateWithoutAssignmentInput = {
@@ -640,6 +665,7 @@ export type permissionCreateWithoutAssignmentInput = {
   updatedAt?: Date | string
   mentor: Prisma.mentorCreateNestedOneWithoutPermissionInput
   replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutPermissionInput
+  replacementProcesses?: Prisma.ReplacementProcessCreateNestedManyWithoutPermissionInput
 }
 
 export type permissionUncheckedCreateWithoutAssignmentInput = {
@@ -654,6 +680,7 @@ export type permissionUncheckedCreateWithoutAssignmentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutPermissionInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutPermissionInput
 }
 
 export type permissionCreateOrConnectWithoutAssignmentInput = {
@@ -710,6 +737,7 @@ export type permissionCreateWithoutMentorInput = {
   updatedAt?: Date | string
   assignment?: Prisma.assignmentCreateNestedOneWithoutPermissionInput
   replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutPermissionInput
+  replacementProcesses?: Prisma.ReplacementProcessCreateNestedManyWithoutPermissionInput
 }
 
 export type permissionUncheckedCreateWithoutMentorInput = {
@@ -724,6 +752,7 @@ export type permissionUncheckedCreateWithoutMentorInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutPermissionInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutPermissionInput
 }
 
 export type permissionCreateOrConnectWithoutMentorInput = {
@@ -763,6 +792,7 @@ export type permissionCreateWithoutReplacementAttemptsInput = {
   updatedAt?: Date | string
   assignment?: Prisma.assignmentCreateNestedOneWithoutPermissionInput
   mentor: Prisma.mentorCreateNestedOneWithoutPermissionInput
+  replacementProcesses?: Prisma.ReplacementProcessCreateNestedManyWithoutPermissionInput
 }
 
 export type permissionUncheckedCreateWithoutReplacementAttemptsInput = {
@@ -777,6 +807,7 @@ export type permissionUncheckedCreateWithoutReplacementAttemptsInput = {
   processToken?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutPermissionInput
 }
 
 export type permissionCreateOrConnectWithoutReplacementAttemptsInput = {
@@ -806,6 +837,7 @@ export type permissionUpdateWithoutReplacementAttemptsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignment?: Prisma.assignmentUpdateOneWithoutPermissionNestedInput
   mentor?: Prisma.mentorUpdateOneRequiredWithoutPermissionNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUpdateManyWithoutPermissionNestedInput
 }
 
 export type permissionUncheckedUpdateWithoutReplacementAttemptsInput = {
@@ -820,6 +852,81 @@ export type permissionUncheckedUpdateWithoutReplacementAttemptsInput = {
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutPermissionNestedInput
+}
+
+export type permissionCreateWithoutReplacementProcessesInput = {
+  reason: string
+  startAt: Date | string
+  endAt: Date | string
+  status?: $Enums.permission_status
+  processStatus?: $Enums.permission_process_status
+  processToken?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignment?: Prisma.assignmentCreateNestedOneWithoutPermissionInput
+  mentor: Prisma.mentorCreateNestedOneWithoutPermissionInput
+  replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutPermissionInput
+}
+
+export type permissionUncheckedCreateWithoutReplacementProcessesInput = {
+  id?: number
+  mentorId: number
+  assignmentId?: number | null
+  reason: string
+  startAt: Date | string
+  endAt: Date | string
+  status?: $Enums.permission_status
+  processStatus?: $Enums.permission_process_status
+  processToken?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutPermissionInput
+}
+
+export type permissionCreateOrConnectWithoutReplacementProcessesInput = {
+  where: Prisma.permissionWhereUniqueInput
+  create: Prisma.XOR<Prisma.permissionCreateWithoutReplacementProcessesInput, Prisma.permissionUncheckedCreateWithoutReplacementProcessesInput>
+}
+
+export type permissionUpsertWithoutReplacementProcessesInput = {
+  update: Prisma.XOR<Prisma.permissionUpdateWithoutReplacementProcessesInput, Prisma.permissionUncheckedUpdateWithoutReplacementProcessesInput>
+  create: Prisma.XOR<Prisma.permissionCreateWithoutReplacementProcessesInput, Prisma.permissionUncheckedCreateWithoutReplacementProcessesInput>
+  where?: Prisma.permissionWhereInput
+}
+
+export type permissionUpdateToOneWithWhereWithoutReplacementProcessesInput = {
+  where?: Prisma.permissionWhereInput
+  data: Prisma.XOR<Prisma.permissionUpdateWithoutReplacementProcessesInput, Prisma.permissionUncheckedUpdateWithoutReplacementProcessesInput>
+}
+
+export type permissionUpdateWithoutReplacementProcessesInput = {
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
+  processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
+  processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignment?: Prisma.assignmentUpdateOneWithoutPermissionNestedInput
+  mentor?: Prisma.mentorUpdateOneRequiredWithoutPermissionNestedInput
+  replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutPermissionNestedInput
+}
+
+export type permissionUncheckedUpdateWithoutReplacementProcessesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  mentorId?: Prisma.IntFieldUpdateOperationsInput | number
+  assignmentId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reason?: Prisma.StringFieldUpdateOperationsInput | string
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
+  processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
+  processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutPermissionNestedInput
 }
 
 export type permissionCreateManyAssignmentInput = {
@@ -846,6 +953,7 @@ export type permissionUpdateWithoutAssignmentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mentor?: Prisma.mentorUpdateOneRequiredWithoutPermissionNestedInput
   replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutPermissionNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUpdateManyWithoutPermissionNestedInput
 }
 
 export type permissionUncheckedUpdateWithoutAssignmentInput = {
@@ -860,6 +968,7 @@ export type permissionUncheckedUpdateWithoutAssignmentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutPermissionNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutPermissionNestedInput
 }
 
 export type permissionUncheckedUpdateManyWithoutAssignmentInput = {
@@ -899,6 +1008,7 @@ export type permissionUpdateWithoutMentorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignment?: Prisma.assignmentUpdateOneWithoutPermissionNestedInput
   replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutPermissionNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUpdateManyWithoutPermissionNestedInput
 }
 
 export type permissionUncheckedUpdateWithoutMentorInput = {
@@ -913,6 +1023,7 @@ export type permissionUncheckedUpdateWithoutMentorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutPermissionNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutPermissionNestedInput
 }
 
 export type permissionUncheckedUpdateManyWithoutMentorInput = {
@@ -935,10 +1046,12 @@ export type permissionUncheckedUpdateManyWithoutMentorInput = {
 
 export type PermissionCountOutputType = {
   replacementAttempts: number
+  replacementProcesses: number
 }
 
 export type PermissionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   replacementAttempts?: boolean | PermissionCountOutputTypeCountReplacementAttemptsArgs
+  replacementProcesses?: boolean | PermissionCountOutputTypeCountReplacementProcessesArgs
 }
 
 /**
@@ -958,6 +1071,13 @@ export type PermissionCountOutputTypeCountReplacementAttemptsArgs<ExtArgs extend
   where?: Prisma.replacementattemptWhereInput
 }
 
+/**
+ * PermissionCountOutputType without action
+ */
+export type PermissionCountOutputTypeCountReplacementProcessesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReplacementProcessWhereInput
+}
+
 
 export type permissionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -974,6 +1094,7 @@ export type permissionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   assignment?: boolean | Prisma.permission$assignmentArgs<ExtArgs>
   mentor?: boolean | Prisma.mentorDefaultArgs<ExtArgs>
   replacementAttempts?: boolean | Prisma.permission$replacementAttemptsArgs<ExtArgs>
+  replacementProcesses?: boolean | Prisma.permission$replacementProcessesArgs<ExtArgs>
   _count?: boolean | Prisma.PermissionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["permission"]>
 
@@ -998,6 +1119,7 @@ export type permissionInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   assignment?: boolean | Prisma.permission$assignmentArgs<ExtArgs>
   mentor?: boolean | Prisma.mentorDefaultArgs<ExtArgs>
   replacementAttempts?: boolean | Prisma.permission$replacementAttemptsArgs<ExtArgs>
+  replacementProcesses?: boolean | Prisma.permission$replacementProcessesArgs<ExtArgs>
   _count?: boolean | Prisma.PermissionCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1007,6 +1129,7 @@ export type $permissionPayload<ExtArgs extends runtime.Types.Extensions.Internal
     assignment: Prisma.$assignmentPayload<ExtArgs> | null
     mentor: Prisma.$mentorPayload<ExtArgs>
     replacementAttempts: Prisma.$replacementattemptPayload<ExtArgs>[]
+    replacementProcesses: Prisma.$ReplacementProcessPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1363,6 +1486,7 @@ export interface Prisma__permissionClient<T, Null = never, ExtArgs extends runti
   assignment<T extends Prisma.permission$assignmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.permission$assignmentArgs<ExtArgs>>): Prisma.Prisma__assignmentClient<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   mentor<T extends Prisma.mentorDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.mentorDefaultArgs<ExtArgs>>): Prisma.Prisma__mentorClient<runtime.Types.Result.GetResult<Prisma.$mentorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   replacementAttempts<T extends Prisma.permission$replacementAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.permission$replacementAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$replacementattemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  replacementProcesses<T extends Prisma.permission$replacementProcessesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.permission$replacementProcessesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReplacementProcessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1602,7 +1726,7 @@ export type permissionFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
    * 
-   * Filter by unique combinations of Permissions.
+   * Filter by unique combinations of permissions.
    */
   distinct?: Prisma.PermissionScalarFieldEnum | Prisma.PermissionScalarFieldEnum[]
 }
@@ -1791,6 +1915,30 @@ export type permission$replacementAttemptsArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.ReplacementattemptScalarFieldEnum | Prisma.ReplacementattemptScalarFieldEnum[]
+}
+
+/**
+ * permission.replacementProcesses
+ */
+export type permission$replacementProcessesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReplacementProcess
+   */
+  select?: Prisma.ReplacementProcessSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReplacementProcess
+   */
+  omit?: Prisma.ReplacementProcessOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReplacementProcessInclude<ExtArgs> | null
+  where?: Prisma.ReplacementProcessWhereInput
+  orderBy?: Prisma.ReplacementProcessOrderByWithRelationInput | Prisma.ReplacementProcessOrderByWithRelationInput[]
+  cursor?: Prisma.ReplacementProcessWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReplacementProcessScalarFieldEnum | Prisma.ReplacementProcessScalarFieldEnum[]
 }
 
 /**

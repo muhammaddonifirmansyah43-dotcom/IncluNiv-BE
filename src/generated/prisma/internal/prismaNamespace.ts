@@ -399,6 +399,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   assignment: 'assignment',
   attendance: 'attendance',
+  Semester: 'Semester',
   classschedule: 'classschedule',
   mentor: 'mentor',
   notification: 'notification',
@@ -406,7 +407,13 @@ export const ModelName = {
   student: 'student',
   user: 'user',
   replacementattempt: 'replacementattempt',
-  PasswordResetToken: 'PasswordResetToken'
+  PasswordResetToken: 'PasswordResetToken',
+  ReplacementProcess: 'ReplacementProcess',
+  ReplacementProcessCandidateSnapshot: 'ReplacementProcessCandidateSnapshot',
+  ReplacementProcessCandidate: 'ReplacementProcessCandidate',
+  AssignmentMentorHistory: 'AssignmentMentorHistory',
+  InitialMatchingProcess: 'InitialMatchingProcess',
+  OutboxEvent: 'OutboxEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -422,7 +429,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "assignment" | "attendance" | "classschedule" | "mentor" | "notification" | "permission" | "student" | "user" | "replacementattempt" | "passwordResetToken"
+    modelProps: "assignment" | "attendance" | "semester" | "classschedule" | "mentor" | "notification" | "permission" | "student" | "user" | "replacementattempt" | "passwordResetToken" | "replacementProcess" | "replacementProcessCandidateSnapshot" | "replacementProcessCandidate" | "assignmentMentorHistory" | "initialMatchingProcess" | "outboxEvent"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -555,6 +562,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.attendanceCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.AttendanceCountAggregateOutputType> | number
+        }
+      }
+    }
+    Semester: {
+      payload: Prisma.$SemesterPayload<ExtArgs>
+      fields: Prisma.SemesterFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SemesterFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SemesterPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SemesterFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SemesterPayload>
+        }
+        findFirst: {
+          args: Prisma.SemesterFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SemesterPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SemesterFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SemesterPayload>
+        }
+        findMany: {
+          args: Prisma.SemesterFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SemesterPayload>[]
+        }
+        create: {
+          args: Prisma.SemesterCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SemesterPayload>
+        }
+        createMany: {
+          args: Prisma.SemesterCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SemesterDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SemesterPayload>
+        }
+        update: {
+          args: Prisma.SemesterUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SemesterPayload>
+        }
+        deleteMany: {
+          args: Prisma.SemesterDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SemesterUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SemesterUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SemesterPayload>
+        }
+        aggregate: {
+          args: Prisma.SemesterAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSemester>
+        }
+        groupBy: {
+          args: Prisma.SemesterGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SemesterGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SemesterCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SemesterCountAggregateOutputType> | number
         }
       }
     }
@@ -1086,6 +1159,402 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ReplacementProcess: {
+      payload: Prisma.$ReplacementProcessPayload<ExtArgs>
+      fields: Prisma.ReplacementProcessFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReplacementProcessFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReplacementProcessFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessPayload>
+        }
+        findFirst: {
+          args: Prisma.ReplacementProcessFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReplacementProcessFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessPayload>
+        }
+        findMany: {
+          args: Prisma.ReplacementProcessFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessPayload>[]
+        }
+        create: {
+          args: Prisma.ReplacementProcessCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessPayload>
+        }
+        createMany: {
+          args: Prisma.ReplacementProcessCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ReplacementProcessDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessPayload>
+        }
+        update: {
+          args: Prisma.ReplacementProcessUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReplacementProcessDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReplacementProcessUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ReplacementProcessUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessPayload>
+        }
+        aggregate: {
+          args: Prisma.ReplacementProcessAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReplacementProcess>
+        }
+        groupBy: {
+          args: Prisma.ReplacementProcessGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReplacementProcessGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReplacementProcessCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReplacementProcessCountAggregateOutputType> | number
+        }
+      }
+    }
+    ReplacementProcessCandidateSnapshot: {
+      payload: Prisma.$ReplacementProcessCandidateSnapshotPayload<ExtArgs>
+      fields: Prisma.ReplacementProcessCandidateSnapshotFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReplacementProcessCandidateSnapshotFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidateSnapshotPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReplacementProcessCandidateSnapshotFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidateSnapshotPayload>
+        }
+        findFirst: {
+          args: Prisma.ReplacementProcessCandidateSnapshotFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidateSnapshotPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReplacementProcessCandidateSnapshotFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidateSnapshotPayload>
+        }
+        findMany: {
+          args: Prisma.ReplacementProcessCandidateSnapshotFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidateSnapshotPayload>[]
+        }
+        create: {
+          args: Prisma.ReplacementProcessCandidateSnapshotCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidateSnapshotPayload>
+        }
+        createMany: {
+          args: Prisma.ReplacementProcessCandidateSnapshotCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ReplacementProcessCandidateSnapshotDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidateSnapshotPayload>
+        }
+        update: {
+          args: Prisma.ReplacementProcessCandidateSnapshotUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidateSnapshotPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReplacementProcessCandidateSnapshotDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReplacementProcessCandidateSnapshotUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ReplacementProcessCandidateSnapshotUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidateSnapshotPayload>
+        }
+        aggregate: {
+          args: Prisma.ReplacementProcessCandidateSnapshotAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReplacementProcessCandidateSnapshot>
+        }
+        groupBy: {
+          args: Prisma.ReplacementProcessCandidateSnapshotGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReplacementProcessCandidateSnapshotGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReplacementProcessCandidateSnapshotCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReplacementProcessCandidateSnapshotCountAggregateOutputType> | number
+        }
+      }
+    }
+    ReplacementProcessCandidate: {
+      payload: Prisma.$ReplacementProcessCandidatePayload<ExtArgs>
+      fields: Prisma.ReplacementProcessCandidateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReplacementProcessCandidateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReplacementProcessCandidateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidatePayload>
+        }
+        findFirst: {
+          args: Prisma.ReplacementProcessCandidateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReplacementProcessCandidateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidatePayload>
+        }
+        findMany: {
+          args: Prisma.ReplacementProcessCandidateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidatePayload>[]
+        }
+        create: {
+          args: Prisma.ReplacementProcessCandidateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidatePayload>
+        }
+        createMany: {
+          args: Prisma.ReplacementProcessCandidateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ReplacementProcessCandidateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidatePayload>
+        }
+        update: {
+          args: Prisma.ReplacementProcessCandidateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidatePayload>
+        }
+        deleteMany: {
+          args: Prisma.ReplacementProcessCandidateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReplacementProcessCandidateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ReplacementProcessCandidateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReplacementProcessCandidatePayload>
+        }
+        aggregate: {
+          args: Prisma.ReplacementProcessCandidateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReplacementProcessCandidate>
+        }
+        groupBy: {
+          args: Prisma.ReplacementProcessCandidateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReplacementProcessCandidateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReplacementProcessCandidateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReplacementProcessCandidateCountAggregateOutputType> | number
+        }
+      }
+    }
+    AssignmentMentorHistory: {
+      payload: Prisma.$AssignmentMentorHistoryPayload<ExtArgs>
+      fields: Prisma.AssignmentMentorHistoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AssignmentMentorHistoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssignmentMentorHistoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AssignmentMentorHistoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssignmentMentorHistoryPayload>
+        }
+        findFirst: {
+          args: Prisma.AssignmentMentorHistoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssignmentMentorHistoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AssignmentMentorHistoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssignmentMentorHistoryPayload>
+        }
+        findMany: {
+          args: Prisma.AssignmentMentorHistoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssignmentMentorHistoryPayload>[]
+        }
+        create: {
+          args: Prisma.AssignmentMentorHistoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssignmentMentorHistoryPayload>
+        }
+        createMany: {
+          args: Prisma.AssignmentMentorHistoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.AssignmentMentorHistoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssignmentMentorHistoryPayload>
+        }
+        update: {
+          args: Prisma.AssignmentMentorHistoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssignmentMentorHistoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.AssignmentMentorHistoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AssignmentMentorHistoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.AssignmentMentorHistoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AssignmentMentorHistoryPayload>
+        }
+        aggregate: {
+          args: Prisma.AssignmentMentorHistoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAssignmentMentorHistory>
+        }
+        groupBy: {
+          args: Prisma.AssignmentMentorHistoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AssignmentMentorHistoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AssignmentMentorHistoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AssignmentMentorHistoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    InitialMatchingProcess: {
+      payload: Prisma.$InitialMatchingProcessPayload<ExtArgs>
+      fields: Prisma.InitialMatchingProcessFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InitialMatchingProcessFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InitialMatchingProcessPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InitialMatchingProcessFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InitialMatchingProcessPayload>
+        }
+        findFirst: {
+          args: Prisma.InitialMatchingProcessFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InitialMatchingProcessPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InitialMatchingProcessFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InitialMatchingProcessPayload>
+        }
+        findMany: {
+          args: Prisma.InitialMatchingProcessFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InitialMatchingProcessPayload>[]
+        }
+        create: {
+          args: Prisma.InitialMatchingProcessCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InitialMatchingProcessPayload>
+        }
+        createMany: {
+          args: Prisma.InitialMatchingProcessCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.InitialMatchingProcessDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InitialMatchingProcessPayload>
+        }
+        update: {
+          args: Prisma.InitialMatchingProcessUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InitialMatchingProcessPayload>
+        }
+        deleteMany: {
+          args: Prisma.InitialMatchingProcessDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InitialMatchingProcessUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.InitialMatchingProcessUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InitialMatchingProcessPayload>
+        }
+        aggregate: {
+          args: Prisma.InitialMatchingProcessAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInitialMatchingProcess>
+        }
+        groupBy: {
+          args: Prisma.InitialMatchingProcessGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InitialMatchingProcessGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InitialMatchingProcessCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InitialMatchingProcessCountAggregateOutputType> | number
+        }
+      }
+    }
+    OutboxEvent: {
+      payload: Prisma.$OutboxEventPayload<ExtArgs>
+      fields: Prisma.OutboxEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OutboxEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OutboxEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxEventPayload>
+        }
+        findFirst: {
+          args: Prisma.OutboxEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OutboxEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxEventPayload>
+        }
+        findMany: {
+          args: Prisma.OutboxEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxEventPayload>[]
+        }
+        create: {
+          args: Prisma.OutboxEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxEventPayload>
+        }
+        createMany: {
+          args: Prisma.OutboxEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.OutboxEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxEventPayload>
+        }
+        update: {
+          args: Prisma.OutboxEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.OutboxEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OutboxEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.OutboxEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OutboxEventPayload>
+        }
+        aggregate: {
+          args: Prisma.OutboxEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOutboxEvent>
+        }
+        groupBy: {
+          args: Prisma.OutboxEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OutboxEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OutboxEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OutboxEventCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1128,6 +1597,8 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const AssignmentScalarFieldEnum = {
   id: 'id',
   studentId: 'studentId',
+  classScheduleId: 'classScheduleId',
+  occurrenceDate: 'occurrenceDate',
   mentorId: 'mentorId',
   startAt: 'startAt',
   endAt: 'endAt',
@@ -1135,7 +1606,11 @@ export const AssignmentScalarFieldEnum = {
   status: 'status',
   mentorAcceptedAt: 'mentorAcceptedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  replacementOwnerProcessId: 'replacementOwnerProcessId',
+  replacementLockToken: 'replacementLockToken',
+  replacementLockUntil: 'replacementLockUntil',
+  unfulfilledReason: 'unfulfilledReason'
 } as const
 
 export type AssignmentScalarFieldEnum = (typeof AssignmentScalarFieldEnum)[keyof typeof AssignmentScalarFieldEnum]
@@ -1151,9 +1626,23 @@ export const AttendanceScalarFieldEnum = {
 export type AttendanceScalarFieldEnum = (typeof AttendanceScalarFieldEnum)[keyof typeof AttendanceScalarFieldEnum]
 
 
+export const SemesterScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SemesterScalarFieldEnum = (typeof SemesterScalarFieldEnum)[keyof typeof SemesterScalarFieldEnum]
+
+
 export const ClassscheduleScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  semesterId: 'semesterId',
   courseName: 'courseName',
   dayOfWeek: 'dayOfWeek',
   startTime: 'startTime',
@@ -1183,6 +1672,7 @@ export const NotificationScalarFieldEnum = {
   body: 'body',
   type: 'type',
   referenceId: 'referenceId',
+  eventId: 'eventId',
   readAt: 'readAt',
   createdAt: 'createdAt'
 } as const
@@ -1239,6 +1729,7 @@ export const ReplacementattemptScalarFieldEnum = {
   assignmentId: 'assignmentId',
   permissionId: 'permissionId',
   mentorId: 'mentorId',
+  replacementProcessId: 'replacementProcessId',
   status: 'status',
   offeredAt: 'offeredAt',
   respondedAt: 'respondedAt'
@@ -1259,12 +1750,103 @@ export const PasswordResetTokenScalarFieldEnum = {
 export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
 
 
+export const ReplacementProcessScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  permissionId: 'permissionId',
+  triggerType: 'triggerType',
+  triggerEventId: 'triggerEventId',
+  status: 'status',
+  processLockToken: 'processLockToken',
+  processLockUntil: 'processLockUntil',
+  nextRetryAt: 'nextRetryAt',
+  technicalRetryMentorId: 'technicalRetryMentorId',
+  technicalRetryCount: 'technicalRetryCount',
+  technicalRecoveryPending: 'technicalRecoveryPending',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReplacementProcessScalarFieldEnum = (typeof ReplacementProcessScalarFieldEnum)[keyof typeof ReplacementProcessScalarFieldEnum]
+
+
+export const ReplacementProcessCandidateSnapshotScalarFieldEnum = {
+  replacementProcessId: 'replacementProcessId',
+  createdAt: 'createdAt'
+} as const
+
+export type ReplacementProcessCandidateSnapshotScalarFieldEnum = (typeof ReplacementProcessCandidateSnapshotScalarFieldEnum)[keyof typeof ReplacementProcessCandidateSnapshotScalarFieldEnum]
+
+
+export const ReplacementProcessCandidateScalarFieldEnum = {
+  replacementProcessId: 'replacementProcessId',
+  mentorId: 'mentorId',
+  position: 'position'
+} as const
+
+export type ReplacementProcessCandidateScalarFieldEnum = (typeof ReplacementProcessCandidateScalarFieldEnum)[keyof typeof ReplacementProcessCandidateScalarFieldEnum]
+
+
+export const AssignmentMentorHistoryScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  oldMentorId: 'oldMentorId',
+  newMentorId: 'newMentorId',
+  replacementProcessId: 'replacementProcessId',
+  transferredAt: 'transferredAt'
+} as const
+
+export type AssignmentMentorHistoryScalarFieldEnum = (typeof AssignmentMentorHistoryScalarFieldEnum)[keyof typeof AssignmentMentorHistoryScalarFieldEnum]
+
+
+export const InitialMatchingProcessScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  status: 'status',
+  processLockToken: 'processLockToken',
+  processLockUntil: 'processLockUntil',
+  nextRetryAt: 'nextRetryAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InitialMatchingProcessScalarFieldEnum = (typeof InitialMatchingProcessScalarFieldEnum)[keyof typeof InitialMatchingProcessScalarFieldEnum]
+
+
+export const OutboxEventScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  eventType: 'eventType',
+  payload: 'payload',
+  status: 'status',
+  claimToken: 'claimToken',
+  claimUntil: 'claimUntil',
+  attemptCount: 'attemptCount',
+  nextRetryAt: 'nextRetryAt',
+  lastError: 'lastError',
+  processedAt: 'processedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OutboxEventScalarFieldEnum = (typeof OutboxEventScalarFieldEnum)[keyof typeof OutboxEventScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullsOrder = {
@@ -1276,7 +1858,10 @@ export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 export const assignmentOrderByRelevanceFieldEnum = {
-  location: 'location'
+  location: 'location',
+  replacementOwnerProcessId: 'replacementOwnerProcessId',
+  replacementLockToken: 'replacementLockToken',
+  unfulfilledReason: 'unfulfilledReason'
 } as const
 
 export type assignmentOrderByRelevanceFieldEnum = (typeof assignmentOrderByRelevanceFieldEnum)[keyof typeof assignmentOrderByRelevanceFieldEnum]
@@ -1287,6 +1872,13 @@ export const attendanceOrderByRelevanceFieldEnum = {
 } as const
 
 export type attendanceOrderByRelevanceFieldEnum = (typeof attendanceOrderByRelevanceFieldEnum)[keyof typeof attendanceOrderByRelevanceFieldEnum]
+
+
+export const SemesterOrderByRelevanceFieldEnum = {
+  name: 'name'
+} as const
+
+export type SemesterOrderByRelevanceFieldEnum = (typeof SemesterOrderByRelevanceFieldEnum)[keyof typeof SemesterOrderByRelevanceFieldEnum]
 
 
 export const classscheduleOrderByRelevanceFieldEnum = {
@@ -1311,7 +1903,8 @@ export type mentorOrderByRelevanceFieldEnum = (typeof mentorOrderByRelevanceFiel
 export const notificationOrderByRelevanceFieldEnum = {
   title: 'title',
   body: 'body',
-  type: 'type'
+  type: 'type',
+  eventId: 'eventId'
 } as const
 
 export type notificationOrderByRelevanceFieldEnum = (typeof notificationOrderByRelevanceFieldEnum)[keyof typeof notificationOrderByRelevanceFieldEnum]
@@ -1346,11 +1939,84 @@ export const userOrderByRelevanceFieldEnum = {
 export type userOrderByRelevanceFieldEnum = (typeof userOrderByRelevanceFieldEnum)[keyof typeof userOrderByRelevanceFieldEnum]
 
 
+export const replacementattemptOrderByRelevanceFieldEnum = {
+  replacementProcessId: 'replacementProcessId'
+} as const
+
+export type replacementattemptOrderByRelevanceFieldEnum = (typeof replacementattemptOrderByRelevanceFieldEnum)[keyof typeof replacementattemptOrderByRelevanceFieldEnum]
+
+
 export const PasswordResetTokenOrderByRelevanceFieldEnum = {
   tokenHash: 'tokenHash'
 } as const
 
 export type PasswordResetTokenOrderByRelevanceFieldEnum = (typeof PasswordResetTokenOrderByRelevanceFieldEnum)[keyof typeof PasswordResetTokenOrderByRelevanceFieldEnum]
+
+
+export const ReplacementProcessOrderByRelevanceFieldEnum = {
+  id: 'id',
+  triggerEventId: 'triggerEventId',
+  processLockToken: 'processLockToken'
+} as const
+
+export type ReplacementProcessOrderByRelevanceFieldEnum = (typeof ReplacementProcessOrderByRelevanceFieldEnum)[keyof typeof ReplacementProcessOrderByRelevanceFieldEnum]
+
+
+export const ReplacementProcessCandidateSnapshotOrderByRelevanceFieldEnum = {
+  replacementProcessId: 'replacementProcessId'
+} as const
+
+export type ReplacementProcessCandidateSnapshotOrderByRelevanceFieldEnum = (typeof ReplacementProcessCandidateSnapshotOrderByRelevanceFieldEnum)[keyof typeof ReplacementProcessCandidateSnapshotOrderByRelevanceFieldEnum]
+
+
+export const ReplacementProcessCandidateOrderByRelevanceFieldEnum = {
+  replacementProcessId: 'replacementProcessId'
+} as const
+
+export type ReplacementProcessCandidateOrderByRelevanceFieldEnum = (typeof ReplacementProcessCandidateOrderByRelevanceFieldEnum)[keyof typeof ReplacementProcessCandidateOrderByRelevanceFieldEnum]
+
+
+export const AssignmentMentorHistoryOrderByRelevanceFieldEnum = {
+  replacementProcessId: 'replacementProcessId'
+} as const
+
+export type AssignmentMentorHistoryOrderByRelevanceFieldEnum = (typeof AssignmentMentorHistoryOrderByRelevanceFieldEnum)[keyof typeof AssignmentMentorHistoryOrderByRelevanceFieldEnum]
+
+
+export const InitialMatchingProcessOrderByRelevanceFieldEnum = {
+  id: 'id',
+  processLockToken: 'processLockToken'
+} as const
+
+export type InitialMatchingProcessOrderByRelevanceFieldEnum = (typeof InitialMatchingProcessOrderByRelevanceFieldEnum)[keyof typeof InitialMatchingProcessOrderByRelevanceFieldEnum]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const OutboxEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  eventType: 'eventType',
+  claimToken: 'claimToken',
+  lastError: 'lastError'
+} as const
+
+export type OutboxEventOrderByRelevanceFieldEnum = (typeof OutboxEventOrderByRelevanceFieldEnum)[keyof typeof OutboxEventOrderByRelevanceFieldEnum]
 
 
 
@@ -1388,6 +2054,13 @@ export type Enumassignment_statusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'semester_status'
+ */
+export type Enumsemester_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'semester_status'>
+    
+
+
+/**
  * Reference to a field of type 'permission_status'
  */
 export type Enumpermission_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'permission_status'>
@@ -1412,6 +2085,55 @@ export type Enumuser_roleFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
  * Reference to a field of type 'replacement_attempt_status'
  */
 export type Enumreplacement_attempt_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'replacement_attempt_status'>
+    
+
+
+/**
+ * Reference to a field of type 'replacement_trigger_type'
+ */
+export type Enumreplacement_trigger_typeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'replacement_trigger_type'>
+    
+
+
+/**
+ * Reference to a field of type 'replacement_process_status'
+ */
+export type Enumreplacement_process_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'replacement_process_status'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'initial_matching_status'
+ */
+export type Enuminitial_matching_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'initial_matching_status'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'outbox_status'
+ */
+export type Enumoutbox_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'outbox_status'>
     
 
 
@@ -1574,6 +2296,7 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   assignment?: Prisma.assignmentOmit
   attendance?: Prisma.attendanceOmit
+  semester?: Prisma.SemesterOmit
   classschedule?: Prisma.classscheduleOmit
   mentor?: Prisma.mentorOmit
   notification?: Prisma.notificationOmit
@@ -1582,6 +2305,12 @@ export type GlobalOmitConfig = {
   user?: Prisma.userOmit
   replacementattempt?: Prisma.replacementattemptOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit
+  replacementProcess?: Prisma.ReplacementProcessOmit
+  replacementProcessCandidateSnapshot?: Prisma.ReplacementProcessCandidateSnapshotOmit
+  replacementProcessCandidate?: Prisma.ReplacementProcessCandidateOmit
+  assignmentMentorHistory?: Prisma.AssignmentMentorHistoryOmit
+  initialMatchingProcess?: Prisma.InitialMatchingProcessOmit
+  outboxEvent?: Prisma.OutboxEventOmit
 }
 
 /* Types for Logging */

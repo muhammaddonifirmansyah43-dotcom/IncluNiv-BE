@@ -29,18 +29,22 @@ export type AggregateAssignment = {
 export type AssignmentAvgAggregateOutputType = {
   id: number | null
   studentId: number | null
+  classScheduleId: number | null
   mentorId: number | null
 }
 
 export type AssignmentSumAggregateOutputType = {
   id: number | null
   studentId: number | null
+  classScheduleId: number | null
   mentorId: number | null
 }
 
 export type AssignmentMinAggregateOutputType = {
   id: number | null
   studentId: number | null
+  classScheduleId: number | null
+  occurrenceDate: Date | null
   mentorId: number | null
   startAt: Date | null
   endAt: Date | null
@@ -49,11 +53,17 @@ export type AssignmentMinAggregateOutputType = {
   mentorAcceptedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
+  replacementOwnerProcessId: string | null
+  replacementLockToken: string | null
+  replacementLockUntil: Date | null
+  unfulfilledReason: string | null
 }
 
 export type AssignmentMaxAggregateOutputType = {
   id: number | null
   studentId: number | null
+  classScheduleId: number | null
+  occurrenceDate: Date | null
   mentorId: number | null
   startAt: Date | null
   endAt: Date | null
@@ -62,11 +72,17 @@ export type AssignmentMaxAggregateOutputType = {
   mentorAcceptedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
+  replacementOwnerProcessId: string | null
+  replacementLockToken: string | null
+  replacementLockUntil: Date | null
+  unfulfilledReason: string | null
 }
 
 export type AssignmentCountAggregateOutputType = {
   id: number
   studentId: number
+  classScheduleId: number
+  occurrenceDate: number
   mentorId: number
   startAt: number
   endAt: number
@@ -75,6 +91,10 @@ export type AssignmentCountAggregateOutputType = {
   mentorAcceptedAt: number
   createdAt: number
   updatedAt: number
+  replacementOwnerProcessId: number
+  replacementLockToken: number
+  replacementLockUntil: number
+  unfulfilledReason: number
   _all: number
 }
 
@@ -82,18 +102,22 @@ export type AssignmentCountAggregateOutputType = {
 export type AssignmentAvgAggregateInputType = {
   id?: true
   studentId?: true
+  classScheduleId?: true
   mentorId?: true
 }
 
 export type AssignmentSumAggregateInputType = {
   id?: true
   studentId?: true
+  classScheduleId?: true
   mentorId?: true
 }
 
 export type AssignmentMinAggregateInputType = {
   id?: true
   studentId?: true
+  classScheduleId?: true
+  occurrenceDate?: true
   mentorId?: true
   startAt?: true
   endAt?: true
@@ -102,11 +126,17 @@ export type AssignmentMinAggregateInputType = {
   mentorAcceptedAt?: true
   createdAt?: true
   updatedAt?: true
+  replacementOwnerProcessId?: true
+  replacementLockToken?: true
+  replacementLockUntil?: true
+  unfulfilledReason?: true
 }
 
 export type AssignmentMaxAggregateInputType = {
   id?: true
   studentId?: true
+  classScheduleId?: true
+  occurrenceDate?: true
   mentorId?: true
   startAt?: true
   endAt?: true
@@ -115,11 +145,17 @@ export type AssignmentMaxAggregateInputType = {
   mentorAcceptedAt?: true
   createdAt?: true
   updatedAt?: true
+  replacementOwnerProcessId?: true
+  replacementLockToken?: true
+  replacementLockUntil?: true
+  unfulfilledReason?: true
 }
 
 export type AssignmentCountAggregateInputType = {
   id?: true
   studentId?: true
+  classScheduleId?: true
+  occurrenceDate?: true
   mentorId?: true
   startAt?: true
   endAt?: true
@@ -128,6 +164,10 @@ export type AssignmentCountAggregateInputType = {
   mentorAcceptedAt?: true
   createdAt?: true
   updatedAt?: true
+  replacementOwnerProcessId?: true
+  replacementLockToken?: true
+  replacementLockUntil?: true
+  unfulfilledReason?: true
   _all?: true
 }
 
@@ -220,6 +260,8 @@ export type assignmentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type AssignmentGroupByOutputType = {
   id: number
   studentId: number
+  classScheduleId: number | null
+  occurrenceDate: Date | null
   mentorId: number | null
   startAt: Date
   endAt: Date
@@ -228,6 +270,10 @@ export type AssignmentGroupByOutputType = {
   mentorAcceptedAt: Date | null
   createdAt: Date
   updatedAt: Date
+  replacementOwnerProcessId: string | null
+  replacementLockToken: string | null
+  replacementLockUntil: Date | null
+  unfulfilledReason: string | null
   _count: AssignmentCountAggregateOutputType | null
   _avg: AssignmentAvgAggregateOutputType | null
   _sum: AssignmentSumAggregateOutputType | null
@@ -235,7 +281,7 @@ export type AssignmentGroupByOutputType = {
   _max: AssignmentMaxAggregateOutputType | null
 }
 
-export type GetAssignmentGroupByPayload<T extends AssignmentGroupByArgs> = Prisma.PrismaPromise<
+export type GetAssignmentGroupByPayload<T extends assignmentGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<AssignmentGroupByOutputType, T['by']> &
       {
@@ -256,6 +302,8 @@ export type assignmentWhereInput = {
   NOT?: Prisma.assignmentWhereInput | Prisma.assignmentWhereInput[]
   id?: Prisma.IntFilter<"assignment"> | number
   studentId?: Prisma.IntFilter<"assignment"> | number
+  classScheduleId?: Prisma.IntNullableFilter<"assignment"> | number | null
+  occurrenceDate?: Prisma.DateTimeNullableFilter<"assignment"> | Date | string | null
   mentorId?: Prisma.IntNullableFilter<"assignment"> | number | null
   startAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
   endAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
@@ -264,16 +312,27 @@ export type assignmentWhereInput = {
   mentorAcceptedAt?: Prisma.DateTimeNullableFilter<"assignment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  replacementOwnerProcessId?: Prisma.StringNullableFilter<"assignment"> | string | null
+  replacementLockToken?: Prisma.StringNullableFilter<"assignment"> | string | null
+  replacementLockUntil?: Prisma.DateTimeNullableFilter<"assignment"> | Date | string | null
+  unfulfilledReason?: Prisma.StringNullableFilter<"assignment"> | string | null
   mentor?: Prisma.XOR<Prisma.MentorNullableScalarRelationFilter, Prisma.mentorWhereInput> | null
   student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.studentWhereInput>
+  classSchedule?: Prisma.XOR<Prisma.ClassscheduleNullableScalarRelationFilter, Prisma.classscheduleWhereInput> | null
+  initialMatchingProcess?: Prisma.XOR<Prisma.InitialMatchingProcessNullableScalarRelationFilter, Prisma.InitialMatchingProcessWhereInput> | null
   attendance?: Prisma.XOR<Prisma.AttendanceNullableScalarRelationFilter, Prisma.attendanceWhereInput> | null
   permission?: Prisma.PermissionListRelationFilter
   replacementAttempts?: Prisma.ReplacementattemptListRelationFilter
+  replacementProcesses?: Prisma.ReplacementProcessListRelationFilter
+  replacementOwnerProcess?: Prisma.XOR<Prisma.ReplacementProcessNullableScalarRelationFilter, Prisma.ReplacementProcessWhereInput> | null
+  mentorHistory?: Prisma.AssignmentMentorHistoryListRelationFilter
 }
 
 export type assignmentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  classScheduleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  occurrenceDate?: Prisma.SortOrderInput | Prisma.SortOrder
   mentorId?: Prisma.SortOrderInput | Prisma.SortOrder
   startAt?: Prisma.SortOrder
   endAt?: Prisma.SortOrder
@@ -282,20 +341,32 @@ export type assignmentOrderByWithRelationInput = {
   mentorAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  replacementOwnerProcessId?: Prisma.SortOrderInput | Prisma.SortOrder
+  replacementLockToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  replacementLockUntil?: Prisma.SortOrderInput | Prisma.SortOrder
+  unfulfilledReason?: Prisma.SortOrderInput | Prisma.SortOrder
   mentor?: Prisma.mentorOrderByWithRelationInput
   student?: Prisma.studentOrderByWithRelationInput
+  classSchedule?: Prisma.classscheduleOrderByWithRelationInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessOrderByWithRelationInput
   attendance?: Prisma.attendanceOrderByWithRelationInput
   permission?: Prisma.permissionOrderByRelationAggregateInput
   replacementAttempts?: Prisma.replacementattemptOrderByRelationAggregateInput
+  replacementProcesses?: Prisma.ReplacementProcessOrderByRelationAggregateInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessOrderByWithRelationInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryOrderByRelationAggregateInput
   _relevance?: Prisma.assignmentOrderByRelevanceInput
 }
 
 export type assignmentWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  classScheduleId_occurrenceDate?: Prisma.assignmentClassScheduleIdOccurrenceDateCompoundUniqueInput
   AND?: Prisma.assignmentWhereInput | Prisma.assignmentWhereInput[]
   OR?: Prisma.assignmentWhereInput[]
   NOT?: Prisma.assignmentWhereInput | Prisma.assignmentWhereInput[]
   studentId?: Prisma.IntFilter<"assignment"> | number
+  classScheduleId?: Prisma.IntNullableFilter<"assignment"> | number | null
+  occurrenceDate?: Prisma.DateTimeNullableFilter<"assignment"> | Date | string | null
   mentorId?: Prisma.IntNullableFilter<"assignment"> | number | null
   startAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
   endAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
@@ -304,16 +375,27 @@ export type assignmentWhereUniqueInput = Prisma.AtLeast<{
   mentorAcceptedAt?: Prisma.DateTimeNullableFilter<"assignment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  replacementOwnerProcessId?: Prisma.StringNullableFilter<"assignment"> | string | null
+  replacementLockToken?: Prisma.StringNullableFilter<"assignment"> | string | null
+  replacementLockUntil?: Prisma.DateTimeNullableFilter<"assignment"> | Date | string | null
+  unfulfilledReason?: Prisma.StringNullableFilter<"assignment"> | string | null
   mentor?: Prisma.XOR<Prisma.MentorNullableScalarRelationFilter, Prisma.mentorWhereInput> | null
   student?: Prisma.XOR<Prisma.StudentScalarRelationFilter, Prisma.studentWhereInput>
+  classSchedule?: Prisma.XOR<Prisma.ClassscheduleNullableScalarRelationFilter, Prisma.classscheduleWhereInput> | null
+  initialMatchingProcess?: Prisma.XOR<Prisma.InitialMatchingProcessNullableScalarRelationFilter, Prisma.InitialMatchingProcessWhereInput> | null
   attendance?: Prisma.XOR<Prisma.AttendanceNullableScalarRelationFilter, Prisma.attendanceWhereInput> | null
   permission?: Prisma.PermissionListRelationFilter
   replacementAttempts?: Prisma.ReplacementattemptListRelationFilter
-}, "id">
+  replacementProcesses?: Prisma.ReplacementProcessListRelationFilter
+  replacementOwnerProcess?: Prisma.XOR<Prisma.ReplacementProcessNullableScalarRelationFilter, Prisma.ReplacementProcessWhereInput> | null
+  mentorHistory?: Prisma.AssignmentMentorHistoryListRelationFilter
+}, "id" | "classScheduleId_occurrenceDate">
 
 export type assignmentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  classScheduleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  occurrenceDate?: Prisma.SortOrderInput | Prisma.SortOrder
   mentorId?: Prisma.SortOrderInput | Prisma.SortOrder
   startAt?: Prisma.SortOrder
   endAt?: Prisma.SortOrder
@@ -322,6 +404,10 @@ export type assignmentOrderByWithAggregationInput = {
   mentorAcceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  replacementOwnerProcessId?: Prisma.SortOrderInput | Prisma.SortOrder
+  replacementLockToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  replacementLockUntil?: Prisma.SortOrderInput | Prisma.SortOrder
+  unfulfilledReason?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.assignmentCountOrderByAggregateInput
   _avg?: Prisma.assignmentAvgOrderByAggregateInput
   _max?: Prisma.assignmentMaxOrderByAggregateInput
@@ -335,6 +421,8 @@ export type assignmentScalarWhereWithAggregatesInput = {
   NOT?: Prisma.assignmentScalarWhereWithAggregatesInput | Prisma.assignmentScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"assignment"> | number
   studentId?: Prisma.IntWithAggregatesFilter<"assignment"> | number
+  classScheduleId?: Prisma.IntNullableWithAggregatesFilter<"assignment"> | number | null
+  occurrenceDate?: Prisma.DateTimeNullableWithAggregatesFilter<"assignment"> | Date | string | null
   mentorId?: Prisma.IntNullableWithAggregatesFilter<"assignment"> | number | null
   startAt?: Prisma.DateTimeWithAggregatesFilter<"assignment"> | Date | string
   endAt?: Prisma.DateTimeWithAggregatesFilter<"assignment"> | Date | string
@@ -343,9 +431,14 @@ export type assignmentScalarWhereWithAggregatesInput = {
   mentorAcceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"assignment"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"assignment"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"assignment"> | Date | string
+  replacementOwnerProcessId?: Prisma.StringNullableWithAggregatesFilter<"assignment"> | string | null
+  replacementLockToken?: Prisma.StringNullableWithAggregatesFilter<"assignment"> | string | null
+  replacementLockUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"assignment"> | Date | string | null
+  unfulfilledReason?: Prisma.StringNullableWithAggregatesFilter<"assignment"> | string | null
 }
 
 export type assignmentCreateInput = {
+  occurrenceDate?: Date | string | null
   startAt: Date | string
   endAt: Date | string
   location?: string | null
@@ -353,16 +446,26 @@ export type assignmentCreateInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
   mentor?: Prisma.mentorCreateNestedOneWithoutAssignmentInput
   student: Prisma.studentCreateNestedOneWithoutAssignmentInput
+  classSchedule?: Prisma.classscheduleCreateNestedOneWithoutAssignmentsInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessCreateNestedOneWithoutAssignmentInput
   attendance?: Prisma.attendanceCreateNestedOneWithoutAssignmentInput
   permission?: Prisma.permissionCreateNestedManyWithoutAssignmentInput
   replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessCreateNestedManyWithoutAssignmentInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessCreateNestedOneWithoutOwnedAssignmentsInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryCreateNestedManyWithoutAssignmentInput
 }
 
 export type assignmentUncheckedCreateInput = {
   id?: number
   studentId: number
+  classScheduleId?: number | null
+  occurrenceDate?: Date | string | null
   mentorId?: number | null
   startAt: Date | string
   endAt: Date | string
@@ -371,12 +474,20 @@ export type assignmentUncheckedCreateInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementOwnerProcessId?: string | null
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedCreateNestedOneWithoutAssignmentInput
   attendance?: Prisma.attendanceUncheckedCreateNestedOneWithoutAssignmentInput
   permission?: Prisma.permissionUncheckedCreateNestedManyWithoutAssignmentInput
   replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutAssignmentInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type assignmentUpdateInput = {
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -384,16 +495,26 @@ export type assignmentUpdateInput = {
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mentor?: Prisma.mentorUpdateOneWithoutAssignmentNestedInput
   student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
+  classSchedule?: Prisma.classscheduleUpdateOneWithoutAssignmentsNestedInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUpdateOneWithoutAssignmentNestedInput
   attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
   permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
   replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUpdateManyWithoutAssignmentNestedInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessUpdateOneWithoutOwnedAssignmentsNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUpdateManyWithoutAssignmentNestedInput
 }
 
 export type assignmentUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  classScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mentorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -402,14 +523,23 @@ export type assignmentUncheckedUpdateInput = {
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementOwnerProcessId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedUpdateOneWithoutAssignmentNestedInput
   attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
   permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
   replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutAssignmentNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type assignmentCreateManyInput = {
   id?: number
   studentId: number
+  classScheduleId?: number | null
+  occurrenceDate?: Date | string | null
   mentorId?: number | null
   startAt: Date | string
   endAt: Date | string
@@ -418,9 +548,14 @@ export type assignmentCreateManyInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementOwnerProcessId?: string | null
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
 }
 
 export type assignmentUpdateManyMutationInput = {
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -428,11 +563,16 @@ export type assignmentUpdateManyMutationInput = {
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type assignmentUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  classScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mentorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -441,6 +581,10 @@ export type assignmentUncheckedUpdateManyInput = {
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementOwnerProcessId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type assignmentOrderByRelevanceInput = {
@@ -449,9 +593,16 @@ export type assignmentOrderByRelevanceInput = {
   search: string
 }
 
+export type assignmentClassScheduleIdOccurrenceDateCompoundUniqueInput = {
+  classScheduleId: number
+  occurrenceDate: Date | string
+}
+
 export type assignmentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  classScheduleId?: Prisma.SortOrder
+  occurrenceDate?: Prisma.SortOrder
   mentorId?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
   endAt?: Prisma.SortOrder
@@ -460,17 +611,24 @@ export type assignmentCountOrderByAggregateInput = {
   mentorAcceptedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  replacementOwnerProcessId?: Prisma.SortOrder
+  replacementLockToken?: Prisma.SortOrder
+  replacementLockUntil?: Prisma.SortOrder
+  unfulfilledReason?: Prisma.SortOrder
 }
 
 export type assignmentAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  classScheduleId?: Prisma.SortOrder
   mentorId?: Prisma.SortOrder
 }
 
 export type assignmentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  classScheduleId?: Prisma.SortOrder
+  occurrenceDate?: Prisma.SortOrder
   mentorId?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
   endAt?: Prisma.SortOrder
@@ -479,11 +637,17 @@ export type assignmentMaxOrderByAggregateInput = {
   mentorAcceptedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  replacementOwnerProcessId?: Prisma.SortOrder
+  replacementLockToken?: Prisma.SortOrder
+  replacementLockUntil?: Prisma.SortOrder
+  unfulfilledReason?: Prisma.SortOrder
 }
 
 export type assignmentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  classScheduleId?: Prisma.SortOrder
+  occurrenceDate?: Prisma.SortOrder
   mentorId?: Prisma.SortOrder
   startAt?: Prisma.SortOrder
   endAt?: Prisma.SortOrder
@@ -492,11 +656,16 @@ export type assignmentMinOrderByAggregateInput = {
   mentorAcceptedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  replacementOwnerProcessId?: Prisma.SortOrder
+  replacementLockToken?: Prisma.SortOrder
+  replacementLockUntil?: Prisma.SortOrder
+  unfulfilledReason?: Prisma.SortOrder
 }
 
 export type assignmentSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   studentId?: Prisma.SortOrder
+  classScheduleId?: Prisma.SortOrder
   mentorId?: Prisma.SortOrder
 }
 
@@ -520,6 +689,10 @@ export type AssignmentNullableScalarRelationFilter = {
   isNot?: Prisma.assignmentWhereInput | null
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
@@ -530,10 +703,6 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type Enumassignment_statusFieldUpdateOperationsInput = {
   set?: $Enums.assignment_status
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -564,6 +733,48 @@ export type assignmentUpdateOneRequiredWithoutAttendanceNestedInput = {
   upsert?: Prisma.assignmentUpsertWithoutAttendanceInput
   connect?: Prisma.assignmentWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.assignmentUpdateToOneWithWhereWithoutAttendanceInput, Prisma.assignmentUpdateWithoutAttendanceInput>, Prisma.assignmentUncheckedUpdateWithoutAttendanceInput>
+}
+
+export type assignmentCreateNestedManyWithoutClassScheduleInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutClassScheduleInput, Prisma.assignmentUncheckedCreateWithoutClassScheduleInput> | Prisma.assignmentCreateWithoutClassScheduleInput[] | Prisma.assignmentUncheckedCreateWithoutClassScheduleInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutClassScheduleInput | Prisma.assignmentCreateOrConnectWithoutClassScheduleInput[]
+  createMany?: Prisma.assignmentCreateManyClassScheduleInputEnvelope
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+}
+
+export type assignmentUncheckedCreateNestedManyWithoutClassScheduleInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutClassScheduleInput, Prisma.assignmentUncheckedCreateWithoutClassScheduleInput> | Prisma.assignmentCreateWithoutClassScheduleInput[] | Prisma.assignmentUncheckedCreateWithoutClassScheduleInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutClassScheduleInput | Prisma.assignmentCreateOrConnectWithoutClassScheduleInput[]
+  createMany?: Prisma.assignmentCreateManyClassScheduleInputEnvelope
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+}
+
+export type assignmentUpdateManyWithoutClassScheduleNestedInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutClassScheduleInput, Prisma.assignmentUncheckedCreateWithoutClassScheduleInput> | Prisma.assignmentCreateWithoutClassScheduleInput[] | Prisma.assignmentUncheckedCreateWithoutClassScheduleInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutClassScheduleInput | Prisma.assignmentCreateOrConnectWithoutClassScheduleInput[]
+  upsert?: Prisma.assignmentUpsertWithWhereUniqueWithoutClassScheduleInput | Prisma.assignmentUpsertWithWhereUniqueWithoutClassScheduleInput[]
+  createMany?: Prisma.assignmentCreateManyClassScheduleInputEnvelope
+  set?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  disconnect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  delete?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  update?: Prisma.assignmentUpdateWithWhereUniqueWithoutClassScheduleInput | Prisma.assignmentUpdateWithWhereUniqueWithoutClassScheduleInput[]
+  updateMany?: Prisma.assignmentUpdateManyWithWhereWithoutClassScheduleInput | Prisma.assignmentUpdateManyWithWhereWithoutClassScheduleInput[]
+  deleteMany?: Prisma.assignmentScalarWhereInput | Prisma.assignmentScalarWhereInput[]
+}
+
+export type assignmentUncheckedUpdateManyWithoutClassScheduleNestedInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutClassScheduleInput, Prisma.assignmentUncheckedCreateWithoutClassScheduleInput> | Prisma.assignmentCreateWithoutClassScheduleInput[] | Prisma.assignmentUncheckedCreateWithoutClassScheduleInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutClassScheduleInput | Prisma.assignmentCreateOrConnectWithoutClassScheduleInput[]
+  upsert?: Prisma.assignmentUpsertWithWhereUniqueWithoutClassScheduleInput | Prisma.assignmentUpsertWithWhereUniqueWithoutClassScheduleInput[]
+  createMany?: Prisma.assignmentCreateManyClassScheduleInputEnvelope
+  set?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  disconnect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  delete?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  update?: Prisma.assignmentUpdateWithWhereUniqueWithoutClassScheduleInput | Prisma.assignmentUpdateWithWhereUniqueWithoutClassScheduleInput[]
+  updateMany?: Prisma.assignmentUpdateManyWithWhereWithoutClassScheduleInput | Prisma.assignmentUpdateManyWithWhereWithoutClassScheduleInput[]
+  deleteMany?: Prisma.assignmentScalarWhereInput | Prisma.assignmentScalarWhereInput[]
 }
 
 export type assignmentCreateNestedManyWithoutMentorInput = {
@@ -680,7 +891,92 @@ export type assignmentUpdateOneRequiredWithoutReplacementAttemptsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.assignmentUpdateToOneWithWhereWithoutReplacementAttemptsInput, Prisma.assignmentUpdateWithoutReplacementAttemptsInput>, Prisma.assignmentUncheckedUpdateWithoutReplacementAttemptsInput>
 }
 
+export type assignmentCreateNestedOneWithoutReplacementProcessesInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutReplacementProcessesInput, Prisma.assignmentUncheckedCreateWithoutReplacementProcessesInput>
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutReplacementProcessesInput
+  connect?: Prisma.assignmentWhereUniqueInput
+}
+
+export type assignmentCreateNestedManyWithoutReplacementOwnerProcessInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutReplacementOwnerProcessInput, Prisma.assignmentUncheckedCreateWithoutReplacementOwnerProcessInput> | Prisma.assignmentCreateWithoutReplacementOwnerProcessInput[] | Prisma.assignmentUncheckedCreateWithoutReplacementOwnerProcessInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutReplacementOwnerProcessInput | Prisma.assignmentCreateOrConnectWithoutReplacementOwnerProcessInput[]
+  createMany?: Prisma.assignmentCreateManyReplacementOwnerProcessInputEnvelope
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+}
+
+export type assignmentUncheckedCreateNestedManyWithoutReplacementOwnerProcessInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutReplacementOwnerProcessInput, Prisma.assignmentUncheckedCreateWithoutReplacementOwnerProcessInput> | Prisma.assignmentCreateWithoutReplacementOwnerProcessInput[] | Prisma.assignmentUncheckedCreateWithoutReplacementOwnerProcessInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutReplacementOwnerProcessInput | Prisma.assignmentCreateOrConnectWithoutReplacementOwnerProcessInput[]
+  createMany?: Prisma.assignmentCreateManyReplacementOwnerProcessInputEnvelope
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+}
+
+export type assignmentUpdateOneRequiredWithoutReplacementProcessesNestedInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutReplacementProcessesInput, Prisma.assignmentUncheckedCreateWithoutReplacementProcessesInput>
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutReplacementProcessesInput
+  upsert?: Prisma.assignmentUpsertWithoutReplacementProcessesInput
+  connect?: Prisma.assignmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.assignmentUpdateToOneWithWhereWithoutReplacementProcessesInput, Prisma.assignmentUpdateWithoutReplacementProcessesInput>, Prisma.assignmentUncheckedUpdateWithoutReplacementProcessesInput>
+}
+
+export type assignmentUpdateManyWithoutReplacementOwnerProcessNestedInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutReplacementOwnerProcessInput, Prisma.assignmentUncheckedCreateWithoutReplacementOwnerProcessInput> | Prisma.assignmentCreateWithoutReplacementOwnerProcessInput[] | Prisma.assignmentUncheckedCreateWithoutReplacementOwnerProcessInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutReplacementOwnerProcessInput | Prisma.assignmentCreateOrConnectWithoutReplacementOwnerProcessInput[]
+  upsert?: Prisma.assignmentUpsertWithWhereUniqueWithoutReplacementOwnerProcessInput | Prisma.assignmentUpsertWithWhereUniqueWithoutReplacementOwnerProcessInput[]
+  createMany?: Prisma.assignmentCreateManyReplacementOwnerProcessInputEnvelope
+  set?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  disconnect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  delete?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  update?: Prisma.assignmentUpdateWithWhereUniqueWithoutReplacementOwnerProcessInput | Prisma.assignmentUpdateWithWhereUniqueWithoutReplacementOwnerProcessInput[]
+  updateMany?: Prisma.assignmentUpdateManyWithWhereWithoutReplacementOwnerProcessInput | Prisma.assignmentUpdateManyWithWhereWithoutReplacementOwnerProcessInput[]
+  deleteMany?: Prisma.assignmentScalarWhereInput | Prisma.assignmentScalarWhereInput[]
+}
+
+export type assignmentUncheckedUpdateManyWithoutReplacementOwnerProcessNestedInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutReplacementOwnerProcessInput, Prisma.assignmentUncheckedCreateWithoutReplacementOwnerProcessInput> | Prisma.assignmentCreateWithoutReplacementOwnerProcessInput[] | Prisma.assignmentUncheckedCreateWithoutReplacementOwnerProcessInput[]
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutReplacementOwnerProcessInput | Prisma.assignmentCreateOrConnectWithoutReplacementOwnerProcessInput[]
+  upsert?: Prisma.assignmentUpsertWithWhereUniqueWithoutReplacementOwnerProcessInput | Prisma.assignmentUpsertWithWhereUniqueWithoutReplacementOwnerProcessInput[]
+  createMany?: Prisma.assignmentCreateManyReplacementOwnerProcessInputEnvelope
+  set?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  disconnect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  delete?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  connect?: Prisma.assignmentWhereUniqueInput | Prisma.assignmentWhereUniqueInput[]
+  update?: Prisma.assignmentUpdateWithWhereUniqueWithoutReplacementOwnerProcessInput | Prisma.assignmentUpdateWithWhereUniqueWithoutReplacementOwnerProcessInput[]
+  updateMany?: Prisma.assignmentUpdateManyWithWhereWithoutReplacementOwnerProcessInput | Prisma.assignmentUpdateManyWithWhereWithoutReplacementOwnerProcessInput[]
+  deleteMany?: Prisma.assignmentScalarWhereInput | Prisma.assignmentScalarWhereInput[]
+}
+
+export type assignmentCreateNestedOneWithoutMentorHistoryInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutMentorHistoryInput, Prisma.assignmentUncheckedCreateWithoutMentorHistoryInput>
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutMentorHistoryInput
+  connect?: Prisma.assignmentWhereUniqueInput
+}
+
+export type assignmentUpdateOneRequiredWithoutMentorHistoryNestedInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutMentorHistoryInput, Prisma.assignmentUncheckedCreateWithoutMentorHistoryInput>
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutMentorHistoryInput
+  upsert?: Prisma.assignmentUpsertWithoutMentorHistoryInput
+  connect?: Prisma.assignmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.assignmentUpdateToOneWithWhereWithoutMentorHistoryInput, Prisma.assignmentUpdateWithoutMentorHistoryInput>, Prisma.assignmentUncheckedUpdateWithoutMentorHistoryInput>
+}
+
+export type assignmentCreateNestedOneWithoutInitialMatchingProcessInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutInitialMatchingProcessInput, Prisma.assignmentUncheckedCreateWithoutInitialMatchingProcessInput>
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutInitialMatchingProcessInput
+  connect?: Prisma.assignmentWhereUniqueInput
+}
+
+export type assignmentUpdateOneRequiredWithoutInitialMatchingProcessNestedInput = {
+  create?: Prisma.XOR<Prisma.assignmentCreateWithoutInitialMatchingProcessInput, Prisma.assignmentUncheckedCreateWithoutInitialMatchingProcessInput>
+  connectOrCreate?: Prisma.assignmentCreateOrConnectWithoutInitialMatchingProcessInput
+  upsert?: Prisma.assignmentUpsertWithoutInitialMatchingProcessInput
+  connect?: Prisma.assignmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.assignmentUpdateToOneWithWhereWithoutInitialMatchingProcessInput, Prisma.assignmentUpdateWithoutInitialMatchingProcessInput>, Prisma.assignmentUncheckedUpdateWithoutInitialMatchingProcessInput>
+}
+
 export type assignmentCreateWithoutAttendanceInput = {
+  occurrenceDate?: Date | string | null
   startAt: Date | string
   endAt: Date | string
   location?: string | null
@@ -688,15 +984,25 @@ export type assignmentCreateWithoutAttendanceInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
   mentor?: Prisma.mentorCreateNestedOneWithoutAssignmentInput
   student: Prisma.studentCreateNestedOneWithoutAssignmentInput
+  classSchedule?: Prisma.classscheduleCreateNestedOneWithoutAssignmentsInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessCreateNestedOneWithoutAssignmentInput
   permission?: Prisma.permissionCreateNestedManyWithoutAssignmentInput
   replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessCreateNestedManyWithoutAssignmentInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessCreateNestedOneWithoutOwnedAssignmentsInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryCreateNestedManyWithoutAssignmentInput
 }
 
 export type assignmentUncheckedCreateWithoutAttendanceInput = {
   id?: number
   studentId: number
+  classScheduleId?: number | null
+  occurrenceDate?: Date | string | null
   mentorId?: number | null
   startAt: Date | string
   endAt: Date | string
@@ -705,8 +1011,15 @@ export type assignmentUncheckedCreateWithoutAttendanceInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementOwnerProcessId?: string | null
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedCreateNestedOneWithoutAssignmentInput
   permission?: Prisma.permissionUncheckedCreateNestedManyWithoutAssignmentInput
   replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutAssignmentInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type assignmentCreateOrConnectWithoutAttendanceInput = {
@@ -726,6 +1039,7 @@ export type assignmentUpdateToOneWithWhereWithoutAttendanceInput = {
 }
 
 export type assignmentUpdateWithoutAttendanceInput = {
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -733,15 +1047,25 @@ export type assignmentUpdateWithoutAttendanceInput = {
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mentor?: Prisma.mentorUpdateOneWithoutAssignmentNestedInput
   student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
+  classSchedule?: Prisma.classscheduleUpdateOneWithoutAssignmentsNestedInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUpdateOneWithoutAssignmentNestedInput
   permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
   replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUpdateManyWithoutAssignmentNestedInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessUpdateOneWithoutOwnedAssignmentsNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUpdateManyWithoutAssignmentNestedInput
 }
 
 export type assignmentUncheckedUpdateWithoutAttendanceInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  classScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mentorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -750,11 +1074,19 @@ export type assignmentUncheckedUpdateWithoutAttendanceInput = {
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementOwnerProcessId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedUpdateOneWithoutAssignmentNestedInput
   permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
   replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutAssignmentNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
-export type assignmentCreateWithoutMentorInput = {
+export type assignmentCreateWithoutClassScheduleInput = {
+  occurrenceDate?: Date | string | null
   startAt: Date | string
   endAt: Date | string
   location?: string | null
@@ -762,15 +1094,120 @@ export type assignmentCreateWithoutMentorInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  mentor?: Prisma.mentorCreateNestedOneWithoutAssignmentInput
   student: Prisma.studentCreateNestedOneWithoutAssignmentInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessCreateNestedOneWithoutAssignmentInput
   attendance?: Prisma.attendanceCreateNestedOneWithoutAssignmentInput
   permission?: Prisma.permissionCreateNestedManyWithoutAssignmentInput
   replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessCreateNestedManyWithoutAssignmentInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessCreateNestedOneWithoutOwnedAssignmentsInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryCreateNestedManyWithoutAssignmentInput
+}
+
+export type assignmentUncheckedCreateWithoutClassScheduleInput = {
+  id?: number
+  studentId: number
+  occurrenceDate?: Date | string | null
+  mentorId?: number | null
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  replacementOwnerProcessId?: string | null
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedCreateNestedOneWithoutAssignmentInput
+  attendance?: Prisma.attendanceUncheckedCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutAssignmentInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedCreateNestedManyWithoutAssignmentInput
+}
+
+export type assignmentCreateOrConnectWithoutClassScheduleInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutClassScheduleInput, Prisma.assignmentUncheckedCreateWithoutClassScheduleInput>
+}
+
+export type assignmentCreateManyClassScheduleInputEnvelope = {
+  data: Prisma.assignmentCreateManyClassScheduleInput | Prisma.assignmentCreateManyClassScheduleInput[]
+  skipDuplicates?: boolean
+}
+
+export type assignmentUpsertWithWhereUniqueWithoutClassScheduleInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.assignmentUpdateWithoutClassScheduleInput, Prisma.assignmentUncheckedUpdateWithoutClassScheduleInput>
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutClassScheduleInput, Prisma.assignmentUncheckedCreateWithoutClassScheduleInput>
+}
+
+export type assignmentUpdateWithWhereUniqueWithoutClassScheduleInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.assignmentUpdateWithoutClassScheduleInput, Prisma.assignmentUncheckedUpdateWithoutClassScheduleInput>
+}
+
+export type assignmentUpdateManyWithWhereWithoutClassScheduleInput = {
+  where: Prisma.assignmentScalarWhereInput
+  data: Prisma.XOR<Prisma.assignmentUpdateManyMutationInput, Prisma.assignmentUncheckedUpdateManyWithoutClassScheduleInput>
+}
+
+export type assignmentScalarWhereInput = {
+  AND?: Prisma.assignmentScalarWhereInput | Prisma.assignmentScalarWhereInput[]
+  OR?: Prisma.assignmentScalarWhereInput[]
+  NOT?: Prisma.assignmentScalarWhereInput | Prisma.assignmentScalarWhereInput[]
+  id?: Prisma.IntFilter<"assignment"> | number
+  studentId?: Prisma.IntFilter<"assignment"> | number
+  classScheduleId?: Prisma.IntNullableFilter<"assignment"> | number | null
+  occurrenceDate?: Prisma.DateTimeNullableFilter<"assignment"> | Date | string | null
+  mentorId?: Prisma.IntNullableFilter<"assignment"> | number | null
+  startAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  endAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  location?: Prisma.StringNullableFilter<"assignment"> | string | null
+  status?: Prisma.Enumassignment_statusFilter<"assignment"> | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.DateTimeNullableFilter<"assignment"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
+  replacementOwnerProcessId?: Prisma.StringNullableFilter<"assignment"> | string | null
+  replacementLockToken?: Prisma.StringNullableFilter<"assignment"> | string | null
+  replacementLockUntil?: Prisma.DateTimeNullableFilter<"assignment"> | Date | string | null
+  unfulfilledReason?: Prisma.StringNullableFilter<"assignment"> | string | null
+}
+
+export type assignmentCreateWithoutMentorInput = {
+  occurrenceDate?: Date | string | null
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  student: Prisma.studentCreateNestedOneWithoutAssignmentInput
+  classSchedule?: Prisma.classscheduleCreateNestedOneWithoutAssignmentsInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessCreateNestedOneWithoutAssignmentInput
+  attendance?: Prisma.attendanceCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionCreateNestedManyWithoutAssignmentInput
+  replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessCreateNestedManyWithoutAssignmentInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessCreateNestedOneWithoutOwnedAssignmentsInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryCreateNestedManyWithoutAssignmentInput
 }
 
 export type assignmentUncheckedCreateWithoutMentorInput = {
   id?: number
   studentId: number
+  classScheduleId?: number | null
+  occurrenceDate?: Date | string | null
   startAt: Date | string
   endAt: Date | string
   location?: string | null
@@ -778,9 +1215,16 @@ export type assignmentUncheckedCreateWithoutMentorInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementOwnerProcessId?: string | null
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedCreateNestedOneWithoutAssignmentInput
   attendance?: Prisma.attendanceUncheckedCreateNestedOneWithoutAssignmentInput
   permission?: Prisma.permissionUncheckedCreateNestedManyWithoutAssignmentInput
   replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutAssignmentInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type assignmentCreateOrConnectWithoutMentorInput = {
@@ -809,23 +1253,8 @@ export type assignmentUpdateManyWithWhereWithoutMentorInput = {
   data: Prisma.XOR<Prisma.assignmentUpdateManyMutationInput, Prisma.assignmentUncheckedUpdateManyWithoutMentorInput>
 }
 
-export type assignmentScalarWhereInput = {
-  AND?: Prisma.assignmentScalarWhereInput | Prisma.assignmentScalarWhereInput[]
-  OR?: Prisma.assignmentScalarWhereInput[]
-  NOT?: Prisma.assignmentScalarWhereInput | Prisma.assignmentScalarWhereInput[]
-  id?: Prisma.IntFilter<"assignment"> | number
-  studentId?: Prisma.IntFilter<"assignment"> | number
-  mentorId?: Prisma.IntNullableFilter<"assignment"> | number | null
-  startAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
-  endAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
-  location?: Prisma.StringNullableFilter<"assignment"> | string | null
-  status?: Prisma.Enumassignment_statusFilter<"assignment"> | $Enums.assignment_status
-  mentorAcceptedAt?: Prisma.DateTimeNullableFilter<"assignment"> | Date | string | null
-  createdAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"assignment"> | Date | string
-}
-
 export type assignmentCreateWithoutPermissionInput = {
+  occurrenceDate?: Date | string | null
   startAt: Date | string
   endAt: Date | string
   location?: string | null
@@ -833,15 +1262,25 @@ export type assignmentCreateWithoutPermissionInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
   mentor?: Prisma.mentorCreateNestedOneWithoutAssignmentInput
   student: Prisma.studentCreateNestedOneWithoutAssignmentInput
+  classSchedule?: Prisma.classscheduleCreateNestedOneWithoutAssignmentsInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessCreateNestedOneWithoutAssignmentInput
   attendance?: Prisma.attendanceCreateNestedOneWithoutAssignmentInput
   replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessCreateNestedManyWithoutAssignmentInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessCreateNestedOneWithoutOwnedAssignmentsInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryCreateNestedManyWithoutAssignmentInput
 }
 
 export type assignmentUncheckedCreateWithoutPermissionInput = {
   id?: number
   studentId: number
+  classScheduleId?: number | null
+  occurrenceDate?: Date | string | null
   mentorId?: number | null
   startAt: Date | string
   endAt: Date | string
@@ -850,8 +1289,15 @@ export type assignmentUncheckedCreateWithoutPermissionInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementOwnerProcessId?: string | null
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedCreateNestedOneWithoutAssignmentInput
   attendance?: Prisma.attendanceUncheckedCreateNestedOneWithoutAssignmentInput
   replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutAssignmentInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type assignmentCreateOrConnectWithoutPermissionInput = {
@@ -871,6 +1317,7 @@ export type assignmentUpdateToOneWithWhereWithoutPermissionInput = {
 }
 
 export type assignmentUpdateWithoutPermissionInput = {
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -878,15 +1325,25 @@ export type assignmentUpdateWithoutPermissionInput = {
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mentor?: Prisma.mentorUpdateOneWithoutAssignmentNestedInput
   student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
+  classSchedule?: Prisma.classscheduleUpdateOneWithoutAssignmentsNestedInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUpdateOneWithoutAssignmentNestedInput
   attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
   replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUpdateManyWithoutAssignmentNestedInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessUpdateOneWithoutOwnedAssignmentsNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUpdateManyWithoutAssignmentNestedInput
 }
 
 export type assignmentUncheckedUpdateWithoutPermissionInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  classScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mentorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -895,11 +1352,19 @@ export type assignmentUncheckedUpdateWithoutPermissionInput = {
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementOwnerProcessId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedUpdateOneWithoutAssignmentNestedInput
   attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
   replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutAssignmentNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type assignmentCreateWithoutStudentInput = {
+  occurrenceDate?: Date | string | null
   startAt: Date | string
   endAt: Date | string
   location?: string | null
@@ -907,14 +1372,24 @@ export type assignmentCreateWithoutStudentInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
   mentor?: Prisma.mentorCreateNestedOneWithoutAssignmentInput
+  classSchedule?: Prisma.classscheduleCreateNestedOneWithoutAssignmentsInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessCreateNestedOneWithoutAssignmentInput
   attendance?: Prisma.attendanceCreateNestedOneWithoutAssignmentInput
   permission?: Prisma.permissionCreateNestedManyWithoutAssignmentInput
   replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessCreateNestedManyWithoutAssignmentInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessCreateNestedOneWithoutOwnedAssignmentsInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryCreateNestedManyWithoutAssignmentInput
 }
 
 export type assignmentUncheckedCreateWithoutStudentInput = {
   id?: number
+  classScheduleId?: number | null
+  occurrenceDate?: Date | string | null
   mentorId?: number | null
   startAt: Date | string
   endAt: Date | string
@@ -923,9 +1398,16 @@ export type assignmentUncheckedCreateWithoutStudentInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementOwnerProcessId?: string | null
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedCreateNestedOneWithoutAssignmentInput
   attendance?: Prisma.attendanceUncheckedCreateNestedOneWithoutAssignmentInput
   permission?: Prisma.permissionUncheckedCreateNestedManyWithoutAssignmentInput
   replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutAssignmentInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type assignmentCreateOrConnectWithoutStudentInput = {
@@ -955,6 +1437,7 @@ export type assignmentUpdateManyWithWhereWithoutStudentInput = {
 }
 
 export type assignmentCreateWithoutReplacementAttemptsInput = {
+  occurrenceDate?: Date | string | null
   startAt: Date | string
   endAt: Date | string
   location?: string | null
@@ -962,15 +1445,25 @@ export type assignmentCreateWithoutReplacementAttemptsInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
   mentor?: Prisma.mentorCreateNestedOneWithoutAssignmentInput
   student: Prisma.studentCreateNestedOneWithoutAssignmentInput
+  classSchedule?: Prisma.classscheduleCreateNestedOneWithoutAssignmentsInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessCreateNestedOneWithoutAssignmentInput
   attendance?: Prisma.attendanceCreateNestedOneWithoutAssignmentInput
   permission?: Prisma.permissionCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessCreateNestedManyWithoutAssignmentInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessCreateNestedOneWithoutOwnedAssignmentsInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryCreateNestedManyWithoutAssignmentInput
 }
 
 export type assignmentUncheckedCreateWithoutReplacementAttemptsInput = {
   id?: number
   studentId: number
+  classScheduleId?: number | null
+  occurrenceDate?: Date | string | null
   mentorId?: number | null
   startAt: Date | string
   endAt: Date | string
@@ -979,8 +1472,15 @@ export type assignmentUncheckedCreateWithoutReplacementAttemptsInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementOwnerProcessId?: string | null
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedCreateNestedOneWithoutAssignmentInput
   attendance?: Prisma.attendanceUncheckedCreateNestedOneWithoutAssignmentInput
   permission?: Prisma.permissionUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutAssignmentInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
 export type assignmentCreateOrConnectWithoutReplacementAttemptsInput = {
@@ -1000,6 +1500,7 @@ export type assignmentUpdateToOneWithWhereWithoutReplacementAttemptsInput = {
 }
 
 export type assignmentUpdateWithoutReplacementAttemptsInput = {
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1007,15 +1508,25 @@ export type assignmentUpdateWithoutReplacementAttemptsInput = {
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mentor?: Prisma.mentorUpdateOneWithoutAssignmentNestedInput
   student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
+  classSchedule?: Prisma.classscheduleUpdateOneWithoutAssignmentsNestedInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUpdateOneWithoutAssignmentNestedInput
   attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
   permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUpdateManyWithoutAssignmentNestedInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessUpdateOneWithoutOwnedAssignmentsNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUpdateManyWithoutAssignmentNestedInput
 }
 
 export type assignmentUncheckedUpdateWithoutReplacementAttemptsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  classScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mentorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1024,13 +1535,19 @@ export type assignmentUncheckedUpdateWithoutReplacementAttemptsInput = {
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementOwnerProcessId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedUpdateOneWithoutAssignmentNestedInput
   attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
   permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutAssignmentNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
-export type assignmentCreateManyMentorInput = {
-  id?: number
-  studentId: number
+export type assignmentCreateWithoutReplacementProcessesInput = {
+  occurrenceDate?: Date | string | null
   startAt: Date | string
   endAt: Date | string
   location?: string | null
@@ -1038,51 +1555,25 @@ export type assignmentCreateManyMentorInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  mentor?: Prisma.mentorCreateNestedOneWithoutAssignmentInput
+  student: Prisma.studentCreateNestedOneWithoutAssignmentInput
+  classSchedule?: Prisma.classscheduleCreateNestedOneWithoutAssignmentsInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessCreateNestedOneWithoutAssignmentInput
+  attendance?: Prisma.attendanceCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionCreateNestedManyWithoutAssignmentInput
+  replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutAssignmentInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessCreateNestedOneWithoutOwnedAssignmentsInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryCreateNestedManyWithoutAssignmentInput
 }
 
-export type assignmentUpdateWithoutMentorInput = {
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
-  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
-  attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
-  permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
-  replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutAssignmentNestedInput
-}
-
-export type assignmentUncheckedUpdateWithoutMentorInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  studentId?: Prisma.IntFieldUpdateOperationsInput | number
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
-  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
-  permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
-  replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutAssignmentNestedInput
-}
-
-export type assignmentUncheckedUpdateManyWithoutMentorInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  studentId?: Prisma.IntFieldUpdateOperationsInput | number
-  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
-  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type assignmentCreateManyStudentInput = {
+export type assignmentUncheckedCreateWithoutReplacementProcessesInput = {
   id?: number
+  studentId: number
+  classScheduleId?: number | null
+  occurrenceDate?: Date | string | null
   mentorId?: number | null
   startAt: Date | string
   endAt: Date | string
@@ -1091,9 +1582,92 @@ export type assignmentCreateManyStudentInput = {
   mentorAcceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  replacementOwnerProcessId?: string | null
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedCreateNestedOneWithoutAssignmentInput
+  attendance?: Prisma.attendanceUncheckedCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutAssignmentInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedCreateNestedManyWithoutAssignmentInput
 }
 
-export type assignmentUpdateWithoutStudentInput = {
+export type assignmentCreateOrConnectWithoutReplacementProcessesInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutReplacementProcessesInput, Prisma.assignmentUncheckedCreateWithoutReplacementProcessesInput>
+}
+
+export type assignmentCreateWithoutReplacementOwnerProcessInput = {
+  occurrenceDate?: Date | string | null
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  mentor?: Prisma.mentorCreateNestedOneWithoutAssignmentInput
+  student: Prisma.studentCreateNestedOneWithoutAssignmentInput
+  classSchedule?: Prisma.classscheduleCreateNestedOneWithoutAssignmentsInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessCreateNestedOneWithoutAssignmentInput
+  attendance?: Prisma.attendanceCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionCreateNestedManyWithoutAssignmentInput
+  replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessCreateNestedManyWithoutAssignmentInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryCreateNestedManyWithoutAssignmentInput
+}
+
+export type assignmentUncheckedCreateWithoutReplacementOwnerProcessInput = {
+  id?: number
+  studentId: number
+  classScheduleId?: number | null
+  occurrenceDate?: Date | string | null
+  mentorId?: number | null
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedCreateNestedOneWithoutAssignmentInput
+  attendance?: Prisma.attendanceUncheckedCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutAssignmentInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedCreateNestedManyWithoutAssignmentInput
+}
+
+export type assignmentCreateOrConnectWithoutReplacementOwnerProcessInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutReplacementOwnerProcessInput, Prisma.assignmentUncheckedCreateWithoutReplacementOwnerProcessInput>
+}
+
+export type assignmentCreateManyReplacementOwnerProcessInputEnvelope = {
+  data: Prisma.assignmentCreateManyReplacementOwnerProcessInput | Prisma.assignmentCreateManyReplacementOwnerProcessInput[]
+  skipDuplicates?: boolean
+}
+
+export type assignmentUpsertWithoutReplacementProcessesInput = {
+  update: Prisma.XOR<Prisma.assignmentUpdateWithoutReplacementProcessesInput, Prisma.assignmentUncheckedUpdateWithoutReplacementProcessesInput>
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutReplacementProcessesInput, Prisma.assignmentUncheckedCreateWithoutReplacementProcessesInput>
+  where?: Prisma.assignmentWhereInput
+}
+
+export type assignmentUpdateToOneWithWhereWithoutReplacementProcessesInput = {
+  where?: Prisma.assignmentWhereInput
+  data: Prisma.XOR<Prisma.assignmentUpdateWithoutReplacementProcessesInput, Prisma.assignmentUncheckedUpdateWithoutReplacementProcessesInput>
+}
+
+export type assignmentUpdateWithoutReplacementProcessesInput = {
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1101,14 +1675,491 @@ export type assignmentUpdateWithoutStudentInput = {
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mentor?: Prisma.mentorUpdateOneWithoutAssignmentNestedInput
+  student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
+  classSchedule?: Prisma.classscheduleUpdateOneWithoutAssignmentsNestedInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUpdateOneWithoutAssignmentNestedInput
   attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
   permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
   replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutAssignmentNestedInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessUpdateOneWithoutOwnedAssignmentsNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentUncheckedUpdateWithoutReplacementProcessesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  classScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mentorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementOwnerProcessId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedUpdateOneWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutAssignmentNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentUpsertWithWhereUniqueWithoutReplacementOwnerProcessInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.assignmentUpdateWithoutReplacementOwnerProcessInput, Prisma.assignmentUncheckedUpdateWithoutReplacementOwnerProcessInput>
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutReplacementOwnerProcessInput, Prisma.assignmentUncheckedCreateWithoutReplacementOwnerProcessInput>
+}
+
+export type assignmentUpdateWithWhereUniqueWithoutReplacementOwnerProcessInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.assignmentUpdateWithoutReplacementOwnerProcessInput, Prisma.assignmentUncheckedUpdateWithoutReplacementOwnerProcessInput>
+}
+
+export type assignmentUpdateManyWithWhereWithoutReplacementOwnerProcessInput = {
+  where: Prisma.assignmentScalarWhereInput
+  data: Prisma.XOR<Prisma.assignmentUpdateManyMutationInput, Prisma.assignmentUncheckedUpdateManyWithoutReplacementOwnerProcessInput>
+}
+
+export type assignmentCreateWithoutMentorHistoryInput = {
+  occurrenceDate?: Date | string | null
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  mentor?: Prisma.mentorCreateNestedOneWithoutAssignmentInput
+  student: Prisma.studentCreateNestedOneWithoutAssignmentInput
+  classSchedule?: Prisma.classscheduleCreateNestedOneWithoutAssignmentsInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessCreateNestedOneWithoutAssignmentInput
+  attendance?: Prisma.attendanceCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionCreateNestedManyWithoutAssignmentInput
+  replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessCreateNestedManyWithoutAssignmentInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessCreateNestedOneWithoutOwnedAssignmentsInput
+}
+
+export type assignmentUncheckedCreateWithoutMentorHistoryInput = {
+  id?: number
+  studentId: number
+  classScheduleId?: number | null
+  occurrenceDate?: Date | string | null
+  mentorId?: number | null
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  replacementOwnerProcessId?: string | null
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedCreateNestedOneWithoutAssignmentInput
+  attendance?: Prisma.attendanceUncheckedCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutAssignmentInput
+}
+
+export type assignmentCreateOrConnectWithoutMentorHistoryInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutMentorHistoryInput, Prisma.assignmentUncheckedCreateWithoutMentorHistoryInput>
+}
+
+export type assignmentUpsertWithoutMentorHistoryInput = {
+  update: Prisma.XOR<Prisma.assignmentUpdateWithoutMentorHistoryInput, Prisma.assignmentUncheckedUpdateWithoutMentorHistoryInput>
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutMentorHistoryInput, Prisma.assignmentUncheckedCreateWithoutMentorHistoryInput>
+  where?: Prisma.assignmentWhereInput
+}
+
+export type assignmentUpdateToOneWithWhereWithoutMentorHistoryInput = {
+  where?: Prisma.assignmentWhereInput
+  data: Prisma.XOR<Prisma.assignmentUpdateWithoutMentorHistoryInput, Prisma.assignmentUncheckedUpdateWithoutMentorHistoryInput>
+}
+
+export type assignmentUpdateWithoutMentorHistoryInput = {
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mentor?: Prisma.mentorUpdateOneWithoutAssignmentNestedInput
+  student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
+  classSchedule?: Prisma.classscheduleUpdateOneWithoutAssignmentsNestedInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUpdateOneWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
+  replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUpdateManyWithoutAssignmentNestedInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessUpdateOneWithoutOwnedAssignmentsNestedInput
+}
+
+export type assignmentUncheckedUpdateWithoutMentorHistoryInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  classScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mentorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementOwnerProcessId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedUpdateOneWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentCreateWithoutInitialMatchingProcessInput = {
+  occurrenceDate?: Date | string | null
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  mentor?: Prisma.mentorCreateNestedOneWithoutAssignmentInput
+  student: Prisma.studentCreateNestedOneWithoutAssignmentInput
+  classSchedule?: Prisma.classscheduleCreateNestedOneWithoutAssignmentsInput
+  attendance?: Prisma.attendanceCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionCreateNestedManyWithoutAssignmentInput
+  replacementAttempts?: Prisma.replacementattemptCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessCreateNestedManyWithoutAssignmentInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessCreateNestedOneWithoutOwnedAssignmentsInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryCreateNestedManyWithoutAssignmentInput
+}
+
+export type assignmentUncheckedCreateWithoutInitialMatchingProcessInput = {
+  id?: number
+  studentId: number
+  classScheduleId?: number | null
+  occurrenceDate?: Date | string | null
+  mentorId?: number | null
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  replacementOwnerProcessId?: string | null
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+  attendance?: Prisma.attendanceUncheckedCreateNestedOneWithoutAssignmentInput
+  permission?: Prisma.permissionUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutAssignmentInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutAssignmentInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedCreateNestedManyWithoutAssignmentInput
+}
+
+export type assignmentCreateOrConnectWithoutInitialMatchingProcessInput = {
+  where: Prisma.assignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutInitialMatchingProcessInput, Prisma.assignmentUncheckedCreateWithoutInitialMatchingProcessInput>
+}
+
+export type assignmentUpsertWithoutInitialMatchingProcessInput = {
+  update: Prisma.XOR<Prisma.assignmentUpdateWithoutInitialMatchingProcessInput, Prisma.assignmentUncheckedUpdateWithoutInitialMatchingProcessInput>
+  create: Prisma.XOR<Prisma.assignmentCreateWithoutInitialMatchingProcessInput, Prisma.assignmentUncheckedCreateWithoutInitialMatchingProcessInput>
+  where?: Prisma.assignmentWhereInput
+}
+
+export type assignmentUpdateToOneWithWhereWithoutInitialMatchingProcessInput = {
+  where?: Prisma.assignmentWhereInput
+  data: Prisma.XOR<Prisma.assignmentUpdateWithoutInitialMatchingProcessInput, Prisma.assignmentUncheckedUpdateWithoutInitialMatchingProcessInput>
+}
+
+export type assignmentUpdateWithoutInitialMatchingProcessInput = {
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mentor?: Prisma.mentorUpdateOneWithoutAssignmentNestedInput
+  student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
+  classSchedule?: Prisma.classscheduleUpdateOneWithoutAssignmentsNestedInput
+  attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
+  replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUpdateManyWithoutAssignmentNestedInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessUpdateOneWithoutOwnedAssignmentsNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentUncheckedUpdateWithoutInitialMatchingProcessInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  classScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mentorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementOwnerProcessId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutAssignmentNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentCreateManyClassScheduleInput = {
+  id?: number
+  studentId: number
+  occurrenceDate?: Date | string | null
+  mentorId?: number | null
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  replacementOwnerProcessId?: string | null
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+}
+
+export type assignmentUpdateWithoutClassScheduleInput = {
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mentor?: Prisma.mentorUpdateOneWithoutAssignmentNestedInput
+  student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUpdateOneWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
+  replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUpdateManyWithoutAssignmentNestedInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessUpdateOneWithoutOwnedAssignmentsNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentUncheckedUpdateWithoutClassScheduleInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mentorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementOwnerProcessId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedUpdateOneWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutAssignmentNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentUncheckedUpdateManyWithoutClassScheduleInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mentorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementOwnerProcessId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type assignmentCreateManyMentorInput = {
+  id?: number
+  studentId: number
+  classScheduleId?: number | null
+  occurrenceDate?: Date | string | null
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  replacementOwnerProcessId?: string | null
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+}
+
+export type assignmentUpdateWithoutMentorInput = {
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
+  classSchedule?: Prisma.classscheduleUpdateOneWithoutAssignmentsNestedInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUpdateOneWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
+  replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUpdateManyWithoutAssignmentNestedInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessUpdateOneWithoutOwnedAssignmentsNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentUncheckedUpdateWithoutMentorInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  classScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementOwnerProcessId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedUpdateOneWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutAssignmentNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentUncheckedUpdateManyWithoutMentorInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  classScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementOwnerProcessId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type assignmentCreateManyStudentInput = {
+  id?: number
+  classScheduleId?: number | null
+  occurrenceDate?: Date | string | null
+  mentorId?: number | null
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  replacementOwnerProcessId?: string | null
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+}
+
+export type assignmentUpdateWithoutStudentInput = {
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mentor?: Prisma.mentorUpdateOneWithoutAssignmentNestedInput
+  classSchedule?: Prisma.classscheduleUpdateOneWithoutAssignmentsNestedInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUpdateOneWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
+  replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUpdateManyWithoutAssignmentNestedInput
+  replacementOwnerProcess?: Prisma.ReplacementProcessUpdateOneWithoutOwnedAssignmentsNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUpdateManyWithoutAssignmentNestedInput
 }
 
 export type assignmentUncheckedUpdateWithoutStudentInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  classScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mentorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1117,13 +2168,22 @@ export type assignmentUncheckedUpdateWithoutStudentInput = {
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementOwnerProcessId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedUpdateOneWithoutAssignmentNestedInput
   attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
   permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
   replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutAssignmentNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type assignmentUncheckedUpdateManyWithoutStudentInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  classScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   mentorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1132,6 +2192,93 @@ export type assignmentUncheckedUpdateManyWithoutStudentInput = {
   mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementOwnerProcessId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type assignmentCreateManyReplacementOwnerProcessInput = {
+  id?: number
+  studentId: number
+  classScheduleId?: number | null
+  occurrenceDate?: Date | string | null
+  mentorId?: number | null
+  startAt: Date | string
+  endAt: Date | string
+  location?: string | null
+  status?: $Enums.assignment_status
+  mentorAcceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  replacementLockToken?: string | null
+  replacementLockUntil?: Date | string | null
+  unfulfilledReason?: string | null
+}
+
+export type assignmentUpdateWithoutReplacementOwnerProcessInput = {
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mentor?: Prisma.mentorUpdateOneWithoutAssignmentNestedInput
+  student?: Prisma.studentUpdateOneRequiredWithoutAssignmentNestedInput
+  classSchedule?: Prisma.classscheduleUpdateOneWithoutAssignmentsNestedInput
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUpdateOneWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUpdateManyWithoutAssignmentNestedInput
+  replacementAttempts?: Prisma.replacementattemptUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUpdateManyWithoutAssignmentNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentUncheckedUpdateWithoutReplacementOwnerProcessInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  classScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mentorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  initialMatchingProcess?: Prisma.InitialMatchingProcessUncheckedUpdateOneWithoutAssignmentNestedInput
+  attendance?: Prisma.attendanceUncheckedUpdateOneWithoutAssignmentNestedInput
+  permission?: Prisma.permissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutAssignmentNestedInput
+  replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutAssignmentNestedInput
+  mentorHistory?: Prisma.AssignmentMentorHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
+}
+
+export type assignmentUncheckedUpdateManyWithoutReplacementOwnerProcessInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  studentId?: Prisma.IntFieldUpdateOperationsInput | number
+  classScheduleId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  occurrenceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mentorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  startAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.Enumassignment_statusFieldUpdateOperationsInput | $Enums.assignment_status
+  mentorAcceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  replacementLockToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  replacementLockUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  unfulfilledReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1142,11 +2289,15 @@ export type assignmentUncheckedUpdateManyWithoutStudentInput = {
 export type AssignmentCountOutputType = {
   permission: number
   replacementAttempts: number
+  replacementProcesses: number
+  mentorHistory: number
 }
 
 export type AssignmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   permission?: boolean | AssignmentCountOutputTypeCountPermissionArgs
   replacementAttempts?: boolean | AssignmentCountOutputTypeCountReplacementAttemptsArgs
+  replacementProcesses?: boolean | AssignmentCountOutputTypeCountReplacementProcessesArgs
+  mentorHistory?: boolean | AssignmentCountOutputTypeCountMentorHistoryArgs
 }
 
 /**
@@ -1173,10 +2324,26 @@ export type AssignmentCountOutputTypeCountReplacementAttemptsArgs<ExtArgs extend
   where?: Prisma.replacementattemptWhereInput
 }
 
+/**
+ * AssignmentCountOutputType without action
+ */
+export type AssignmentCountOutputTypeCountReplacementProcessesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReplacementProcessWhereInput
+}
+
+/**
+ * AssignmentCountOutputType without action
+ */
+export type AssignmentCountOutputTypeCountMentorHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AssignmentMentorHistoryWhereInput
+}
+
 
 export type assignmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   studentId?: boolean
+  classScheduleId?: boolean
+  occurrenceDate?: boolean
   mentorId?: boolean
   startAt?: boolean
   endAt?: boolean
@@ -1185,11 +2352,20 @@ export type assignmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   mentorAcceptedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  replacementOwnerProcessId?: boolean
+  replacementLockToken?: boolean
+  replacementLockUntil?: boolean
+  unfulfilledReason?: boolean
   mentor?: boolean | Prisma.assignment$mentorArgs<ExtArgs>
   student?: boolean | Prisma.studentDefaultArgs<ExtArgs>
+  classSchedule?: boolean | Prisma.assignment$classScheduleArgs<ExtArgs>
+  initialMatchingProcess?: boolean | Prisma.assignment$initialMatchingProcessArgs<ExtArgs>
   attendance?: boolean | Prisma.assignment$attendanceArgs<ExtArgs>
   permission?: boolean | Prisma.assignment$permissionArgs<ExtArgs>
   replacementAttempts?: boolean | Prisma.assignment$replacementAttemptsArgs<ExtArgs>
+  replacementProcesses?: boolean | Prisma.assignment$replacementProcessesArgs<ExtArgs>
+  replacementOwnerProcess?: boolean | Prisma.assignment$replacementOwnerProcessArgs<ExtArgs>
+  mentorHistory?: boolean | Prisma.assignment$mentorHistoryArgs<ExtArgs>
   _count?: boolean | Prisma.AssignmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["assignment"]>
 
@@ -1198,6 +2374,8 @@ export type assignmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type assignmentSelectScalar = {
   id?: boolean
   studentId?: boolean
+  classScheduleId?: boolean
+  occurrenceDate?: boolean
   mentorId?: boolean
   startAt?: boolean
   endAt?: boolean
@@ -1206,15 +2384,24 @@ export type assignmentSelectScalar = {
   mentorAcceptedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  replacementOwnerProcessId?: boolean
+  replacementLockToken?: boolean
+  replacementLockUntil?: boolean
+  unfulfilledReason?: boolean
 }
 
-export type assignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studentId" | "mentorId" | "startAt" | "endAt" | "location" | "status" | "mentorAcceptedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["assignment"]>
+export type assignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studentId" | "classScheduleId" | "occurrenceDate" | "mentorId" | "startAt" | "endAt" | "location" | "status" | "mentorAcceptedAt" | "createdAt" | "updatedAt" | "replacementOwnerProcessId" | "replacementLockToken" | "replacementLockUntil" | "unfulfilledReason", ExtArgs["result"]["assignment"]>
 export type assignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   mentor?: boolean | Prisma.assignment$mentorArgs<ExtArgs>
   student?: boolean | Prisma.studentDefaultArgs<ExtArgs>
+  classSchedule?: boolean | Prisma.assignment$classScheduleArgs<ExtArgs>
+  initialMatchingProcess?: boolean | Prisma.assignment$initialMatchingProcessArgs<ExtArgs>
   attendance?: boolean | Prisma.assignment$attendanceArgs<ExtArgs>
   permission?: boolean | Prisma.assignment$permissionArgs<ExtArgs>
   replacementAttempts?: boolean | Prisma.assignment$replacementAttemptsArgs<ExtArgs>
+  replacementProcesses?: boolean | Prisma.assignment$replacementProcessesArgs<ExtArgs>
+  replacementOwnerProcess?: boolean | Prisma.assignment$replacementOwnerProcessArgs<ExtArgs>
+  mentorHistory?: boolean | Prisma.assignment$mentorHistoryArgs<ExtArgs>
   _count?: boolean | Prisma.AssignmentCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1223,13 +2410,20 @@ export type $assignmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     mentor: Prisma.$mentorPayload<ExtArgs> | null
     student: Prisma.$studentPayload<ExtArgs>
+    classSchedule: Prisma.$classschedulePayload<ExtArgs> | null
+    initialMatchingProcess: Prisma.$InitialMatchingProcessPayload<ExtArgs> | null
     attendance: Prisma.$attendancePayload<ExtArgs> | null
     permission: Prisma.$permissionPayload<ExtArgs>[]
     replacementAttempts: Prisma.$replacementattemptPayload<ExtArgs>[]
+    replacementProcesses: Prisma.$ReplacementProcessPayload<ExtArgs>[]
+    replacementOwnerProcess: Prisma.$ReplacementProcessPayload<ExtArgs> | null
+    mentorHistory: Prisma.$AssignmentMentorHistoryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     studentId: number
+    classScheduleId: number | null
+    occurrenceDate: Date | null
     mentorId: number | null
     startAt: Date
     endAt: Date
@@ -1238,6 +2432,10 @@ export type $assignmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     mentorAcceptedAt: Date | null
     createdAt: Date
     updatedAt: Date
+    replacementOwnerProcessId: string | null
+    replacementLockToken: string | null
+    replacementLockUntil: Date | null
+    unfulfilledReason: string | null
   }, ExtArgs["result"]["assignment"]>
   composites: {}
 }
@@ -1580,9 +2778,14 @@ export interface Prisma__assignmentClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   mentor<T extends Prisma.assignment$mentorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.assignment$mentorArgs<ExtArgs>>): Prisma.Prisma__mentorClient<runtime.Types.Result.GetResult<Prisma.$mentorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   student<T extends Prisma.studentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.studentDefaultArgs<ExtArgs>>): Prisma.Prisma__studentClient<runtime.Types.Result.GetResult<Prisma.$studentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  classSchedule<T extends Prisma.assignment$classScheduleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.assignment$classScheduleArgs<ExtArgs>>): Prisma.Prisma__classscheduleClient<runtime.Types.Result.GetResult<Prisma.$classschedulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  initialMatchingProcess<T extends Prisma.assignment$initialMatchingProcessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.assignment$initialMatchingProcessArgs<ExtArgs>>): Prisma.Prisma__InitialMatchingProcessClient<runtime.Types.Result.GetResult<Prisma.$InitialMatchingProcessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   attendance<T extends Prisma.assignment$attendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.assignment$attendanceArgs<ExtArgs>>): Prisma.Prisma__attendanceClient<runtime.Types.Result.GetResult<Prisma.$attendancePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   permission<T extends Prisma.assignment$permissionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.assignment$permissionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$permissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   replacementAttempts<T extends Prisma.assignment$replacementAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.assignment$replacementAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$replacementattemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  replacementProcesses<T extends Prisma.assignment$replacementProcessesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.assignment$replacementProcessesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReplacementProcessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  replacementOwnerProcess<T extends Prisma.assignment$replacementOwnerProcessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.assignment$replacementOwnerProcessArgs<ExtArgs>>): Prisma.Prisma__ReplacementProcessClient<runtime.Types.Result.GetResult<Prisma.$ReplacementProcessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  mentorHistory<T extends Prisma.assignment$mentorHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.assignment$mentorHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentMentorHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1614,6 +2817,8 @@ export interface Prisma__assignmentClient<T, Null = never, ExtArgs extends runti
 export interface assignmentFieldRefs {
   readonly id: Prisma.FieldRef<"assignment", 'Int'>
   readonly studentId: Prisma.FieldRef<"assignment", 'Int'>
+  readonly classScheduleId: Prisma.FieldRef<"assignment", 'Int'>
+  readonly occurrenceDate: Prisma.FieldRef<"assignment", 'DateTime'>
   readonly mentorId: Prisma.FieldRef<"assignment", 'Int'>
   readonly startAt: Prisma.FieldRef<"assignment", 'DateTime'>
   readonly endAt: Prisma.FieldRef<"assignment", 'DateTime'>
@@ -1622,6 +2827,10 @@ export interface assignmentFieldRefs {
   readonly mentorAcceptedAt: Prisma.FieldRef<"assignment", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"assignment", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"assignment", 'DateTime'>
+  readonly replacementOwnerProcessId: Prisma.FieldRef<"assignment", 'String'>
+  readonly replacementLockToken: Prisma.FieldRef<"assignment", 'String'>
+  readonly replacementLockUntil: Prisma.FieldRef<"assignment", 'DateTime'>
+  readonly unfulfilledReason: Prisma.FieldRef<"assignment", 'String'>
 }
     
 
@@ -1821,7 +3030,7 @@ export type assignmentFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
    * 
-   * Filter by unique combinations of Assignments.
+   * Filter by unique combinations of assignments.
    */
   distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
 }
@@ -1989,6 +3198,44 @@ export type assignment$mentorArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * assignment.classSchedule
+ */
+export type assignment$classScheduleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the classschedule
+   */
+  select?: Prisma.classscheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the classschedule
+   */
+  omit?: Prisma.classscheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.classscheduleInclude<ExtArgs> | null
+  where?: Prisma.classscheduleWhereInput
+}
+
+/**
+ * assignment.initialMatchingProcess
+ */
+export type assignment$initialMatchingProcessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InitialMatchingProcess
+   */
+  select?: Prisma.InitialMatchingProcessSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InitialMatchingProcess
+   */
+  omit?: Prisma.InitialMatchingProcessOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InitialMatchingProcessInclude<ExtArgs> | null
+  where?: Prisma.InitialMatchingProcessWhereInput
+}
+
+/**
  * assignment.attendance
  */
 export type assignment$attendanceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2053,6 +3300,73 @@ export type assignment$replacementAttemptsArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.ReplacementattemptScalarFieldEnum | Prisma.ReplacementattemptScalarFieldEnum[]
+}
+
+/**
+ * assignment.replacementProcesses
+ */
+export type assignment$replacementProcessesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReplacementProcess
+   */
+  select?: Prisma.ReplacementProcessSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReplacementProcess
+   */
+  omit?: Prisma.ReplacementProcessOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReplacementProcessInclude<ExtArgs> | null
+  where?: Prisma.ReplacementProcessWhereInput
+  orderBy?: Prisma.ReplacementProcessOrderByWithRelationInput | Prisma.ReplacementProcessOrderByWithRelationInput[]
+  cursor?: Prisma.ReplacementProcessWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReplacementProcessScalarFieldEnum | Prisma.ReplacementProcessScalarFieldEnum[]
+}
+
+/**
+ * assignment.replacementOwnerProcess
+ */
+export type assignment$replacementOwnerProcessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReplacementProcess
+   */
+  select?: Prisma.ReplacementProcessSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReplacementProcess
+   */
+  omit?: Prisma.ReplacementProcessOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReplacementProcessInclude<ExtArgs> | null
+  where?: Prisma.ReplacementProcessWhereInput
+}
+
+/**
+ * assignment.mentorHistory
+ */
+export type assignment$mentorHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AssignmentMentorHistory
+   */
+  select?: Prisma.AssignmentMentorHistorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AssignmentMentorHistory
+   */
+  omit?: Prisma.AssignmentMentorHistoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentMentorHistoryInclude<ExtArgs> | null
+  where?: Prisma.AssignmentMentorHistoryWhereInput
+  orderBy?: Prisma.AssignmentMentorHistoryOrderByWithRelationInput | Prisma.AssignmentMentorHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.AssignmentMentorHistoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AssignmentMentorHistoryScalarFieldEnum | Prisma.AssignmentMentorHistoryScalarFieldEnum[]
 }
 
 /**

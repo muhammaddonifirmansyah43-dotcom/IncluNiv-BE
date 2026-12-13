@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   assignment: 'assignment',
   attendance: 'attendance',
+  Semester: 'Semester',
   classschedule: 'classschedule',
   mentor: 'mentor',
   notification: 'notification',
@@ -60,7 +61,13 @@ export const ModelName = {
   student: 'student',
   user: 'user',
   replacementattempt: 'replacementattempt',
-  PasswordResetToken: 'PasswordResetToken'
+  PasswordResetToken: 'PasswordResetToken',
+  ReplacementProcess: 'ReplacementProcess',
+  ReplacementProcessCandidateSnapshot: 'ReplacementProcessCandidateSnapshot',
+  ReplacementProcessCandidate: 'ReplacementProcessCandidate',
+  AssignmentMentorHistory: 'AssignmentMentorHistory',
+  InitialMatchingProcess: 'InitialMatchingProcess',
+  OutboxEvent: 'OutboxEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -82,6 +89,8 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const AssignmentScalarFieldEnum = {
   id: 'id',
   studentId: 'studentId',
+  classScheduleId: 'classScheduleId',
+  occurrenceDate: 'occurrenceDate',
   mentorId: 'mentorId',
   startAt: 'startAt',
   endAt: 'endAt',
@@ -89,7 +98,11 @@ export const AssignmentScalarFieldEnum = {
   status: 'status',
   mentorAcceptedAt: 'mentorAcceptedAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  replacementOwnerProcessId: 'replacementOwnerProcessId',
+  replacementLockToken: 'replacementLockToken',
+  replacementLockUntil: 'replacementLockUntil',
+  unfulfilledReason: 'unfulfilledReason'
 } as const
 
 export type AssignmentScalarFieldEnum = (typeof AssignmentScalarFieldEnum)[keyof typeof AssignmentScalarFieldEnum]
@@ -105,9 +118,23 @@ export const AttendanceScalarFieldEnum = {
 export type AttendanceScalarFieldEnum = (typeof AttendanceScalarFieldEnum)[keyof typeof AttendanceScalarFieldEnum]
 
 
+export const SemesterScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SemesterScalarFieldEnum = (typeof SemesterScalarFieldEnum)[keyof typeof SemesterScalarFieldEnum]
+
+
 export const ClassscheduleScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  semesterId: 'semesterId',
   courseName: 'courseName',
   dayOfWeek: 'dayOfWeek',
   startTime: 'startTime',
@@ -137,6 +164,7 @@ export const NotificationScalarFieldEnum = {
   body: 'body',
   type: 'type',
   referenceId: 'referenceId',
+  eventId: 'eventId',
   readAt: 'readAt',
   createdAt: 'createdAt'
 } as const
@@ -193,6 +221,7 @@ export const ReplacementattemptScalarFieldEnum = {
   assignmentId: 'assignmentId',
   permissionId: 'permissionId',
   mentorId: 'mentorId',
+  replacementProcessId: 'replacementProcessId',
   status: 'status',
   offeredAt: 'offeredAt',
   respondedAt: 'respondedAt'
@@ -213,12 +242,103 @@ export const PasswordResetTokenScalarFieldEnum = {
 export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
 
 
+export const ReplacementProcessScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  permissionId: 'permissionId',
+  triggerType: 'triggerType',
+  triggerEventId: 'triggerEventId',
+  status: 'status',
+  processLockToken: 'processLockToken',
+  processLockUntil: 'processLockUntil',
+  nextRetryAt: 'nextRetryAt',
+  technicalRetryMentorId: 'technicalRetryMentorId',
+  technicalRetryCount: 'technicalRetryCount',
+  technicalRecoveryPending: 'technicalRecoveryPending',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReplacementProcessScalarFieldEnum = (typeof ReplacementProcessScalarFieldEnum)[keyof typeof ReplacementProcessScalarFieldEnum]
+
+
+export const ReplacementProcessCandidateSnapshotScalarFieldEnum = {
+  replacementProcessId: 'replacementProcessId',
+  createdAt: 'createdAt'
+} as const
+
+export type ReplacementProcessCandidateSnapshotScalarFieldEnum = (typeof ReplacementProcessCandidateSnapshotScalarFieldEnum)[keyof typeof ReplacementProcessCandidateSnapshotScalarFieldEnum]
+
+
+export const ReplacementProcessCandidateScalarFieldEnum = {
+  replacementProcessId: 'replacementProcessId',
+  mentorId: 'mentorId',
+  position: 'position'
+} as const
+
+export type ReplacementProcessCandidateScalarFieldEnum = (typeof ReplacementProcessCandidateScalarFieldEnum)[keyof typeof ReplacementProcessCandidateScalarFieldEnum]
+
+
+export const AssignmentMentorHistoryScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  oldMentorId: 'oldMentorId',
+  newMentorId: 'newMentorId',
+  replacementProcessId: 'replacementProcessId',
+  transferredAt: 'transferredAt'
+} as const
+
+export type AssignmentMentorHistoryScalarFieldEnum = (typeof AssignmentMentorHistoryScalarFieldEnum)[keyof typeof AssignmentMentorHistoryScalarFieldEnum]
+
+
+export const InitialMatchingProcessScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  status: 'status',
+  processLockToken: 'processLockToken',
+  processLockUntil: 'processLockUntil',
+  nextRetryAt: 'nextRetryAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InitialMatchingProcessScalarFieldEnum = (typeof InitialMatchingProcessScalarFieldEnum)[keyof typeof InitialMatchingProcessScalarFieldEnum]
+
+
+export const OutboxEventScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  eventType: 'eventType',
+  payload: 'payload',
+  status: 'status',
+  claimToken: 'claimToken',
+  claimUntil: 'claimUntil',
+  attemptCount: 'attemptCount',
+  nextRetryAt: 'nextRetryAt',
+  lastError: 'lastError',
+  processedAt: 'processedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OutboxEventScalarFieldEnum = (typeof OutboxEventScalarFieldEnum)[keyof typeof OutboxEventScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullsOrder = {
@@ -230,7 +350,10 @@ export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 export const assignmentOrderByRelevanceFieldEnum = {
-  location: 'location'
+  location: 'location',
+  replacementOwnerProcessId: 'replacementOwnerProcessId',
+  replacementLockToken: 'replacementLockToken',
+  unfulfilledReason: 'unfulfilledReason'
 } as const
 
 export type assignmentOrderByRelevanceFieldEnum = (typeof assignmentOrderByRelevanceFieldEnum)[keyof typeof assignmentOrderByRelevanceFieldEnum]
@@ -241,6 +364,13 @@ export const attendanceOrderByRelevanceFieldEnum = {
 } as const
 
 export type attendanceOrderByRelevanceFieldEnum = (typeof attendanceOrderByRelevanceFieldEnum)[keyof typeof attendanceOrderByRelevanceFieldEnum]
+
+
+export const SemesterOrderByRelevanceFieldEnum = {
+  name: 'name'
+} as const
+
+export type SemesterOrderByRelevanceFieldEnum = (typeof SemesterOrderByRelevanceFieldEnum)[keyof typeof SemesterOrderByRelevanceFieldEnum]
 
 
 export const classscheduleOrderByRelevanceFieldEnum = {
@@ -265,7 +395,8 @@ export type mentorOrderByRelevanceFieldEnum = (typeof mentorOrderByRelevanceFiel
 export const notificationOrderByRelevanceFieldEnum = {
   title: 'title',
   body: 'body',
-  type: 'type'
+  type: 'type',
+  eventId: 'eventId'
 } as const
 
 export type notificationOrderByRelevanceFieldEnum = (typeof notificationOrderByRelevanceFieldEnum)[keyof typeof notificationOrderByRelevanceFieldEnum]
@@ -300,9 +431,82 @@ export const userOrderByRelevanceFieldEnum = {
 export type userOrderByRelevanceFieldEnum = (typeof userOrderByRelevanceFieldEnum)[keyof typeof userOrderByRelevanceFieldEnum]
 
 
+export const replacementattemptOrderByRelevanceFieldEnum = {
+  replacementProcessId: 'replacementProcessId'
+} as const
+
+export type replacementattemptOrderByRelevanceFieldEnum = (typeof replacementattemptOrderByRelevanceFieldEnum)[keyof typeof replacementattemptOrderByRelevanceFieldEnum]
+
+
 export const PasswordResetTokenOrderByRelevanceFieldEnum = {
   tokenHash: 'tokenHash'
 } as const
 
 export type PasswordResetTokenOrderByRelevanceFieldEnum = (typeof PasswordResetTokenOrderByRelevanceFieldEnum)[keyof typeof PasswordResetTokenOrderByRelevanceFieldEnum]
+
+
+export const ReplacementProcessOrderByRelevanceFieldEnum = {
+  id: 'id',
+  triggerEventId: 'triggerEventId',
+  processLockToken: 'processLockToken'
+} as const
+
+export type ReplacementProcessOrderByRelevanceFieldEnum = (typeof ReplacementProcessOrderByRelevanceFieldEnum)[keyof typeof ReplacementProcessOrderByRelevanceFieldEnum]
+
+
+export const ReplacementProcessCandidateSnapshotOrderByRelevanceFieldEnum = {
+  replacementProcessId: 'replacementProcessId'
+} as const
+
+export type ReplacementProcessCandidateSnapshotOrderByRelevanceFieldEnum = (typeof ReplacementProcessCandidateSnapshotOrderByRelevanceFieldEnum)[keyof typeof ReplacementProcessCandidateSnapshotOrderByRelevanceFieldEnum]
+
+
+export const ReplacementProcessCandidateOrderByRelevanceFieldEnum = {
+  replacementProcessId: 'replacementProcessId'
+} as const
+
+export type ReplacementProcessCandidateOrderByRelevanceFieldEnum = (typeof ReplacementProcessCandidateOrderByRelevanceFieldEnum)[keyof typeof ReplacementProcessCandidateOrderByRelevanceFieldEnum]
+
+
+export const AssignmentMentorHistoryOrderByRelevanceFieldEnum = {
+  replacementProcessId: 'replacementProcessId'
+} as const
+
+export type AssignmentMentorHistoryOrderByRelevanceFieldEnum = (typeof AssignmentMentorHistoryOrderByRelevanceFieldEnum)[keyof typeof AssignmentMentorHistoryOrderByRelevanceFieldEnum]
+
+
+export const InitialMatchingProcessOrderByRelevanceFieldEnum = {
+  id: 'id',
+  processLockToken: 'processLockToken'
+} as const
+
+export type InitialMatchingProcessOrderByRelevanceFieldEnum = (typeof InitialMatchingProcessOrderByRelevanceFieldEnum)[keyof typeof InitialMatchingProcessOrderByRelevanceFieldEnum]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const OutboxEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  eventType: 'eventType',
+  claimToken: 'claimToken',
+  lastError: 'lastError'
+} as const
+
+export type OutboxEventOrderByRelevanceFieldEnum = (typeof OutboxEventOrderByRelevanceFieldEnum)[keyof typeof OutboxEventOrderByRelevanceFieldEnum]
 
