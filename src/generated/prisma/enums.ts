@@ -54,7 +54,58 @@ export const replacement_attempt_status = {
   OFFERED: 'OFFERED',
   DECLINED: 'DECLINED',
   ACCEPTED: 'ACCEPTED',
-  EXPIRED: 'EXPIRED'
+  EXPIRED: 'EXPIRED',
+  REJECTED: 'REJECTED',
+  TRANSFERRED: 'TRANSFERRED'
 } as const
 
 export type replacement_attempt_status = (typeof replacement_attempt_status)[keyof typeof replacement_attempt_status]
+
+
+export const replacement_trigger_type = {
+  PERMISSION: 'PERMISSION',
+  ACTIVITY_CONFLICT: 'ACTIVITY_CONFLICT'
+} as const
+
+export type replacement_trigger_type = (typeof replacement_trigger_type)[keyof typeof replacement_trigger_type]
+
+
+export const replacement_process_status = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  RETRY_WAIT: 'RETRY_WAIT',
+  REPLACED: 'REPLACED',
+  RELEASED_WITHOUT_REPLACEMENT: 'RELEASED_WITHOUT_REPLACEMENT',
+  SUPERSEDED: 'SUPERSEDED'
+} as const
+
+export type replacement_process_status = (typeof replacement_process_status)[keyof typeof replacement_process_status]
+
+
+export const outbox_status = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  RETRY_WAIT: 'RETRY_WAIT',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED'
+} as const
+
+export type outbox_status = (typeof outbox_status)[keyof typeof outbox_status]
+
+
+export const semester_status = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type semester_status = (typeof semester_status)[keyof typeof semester_status]
+
+
+export const initial_matching_status = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  RETRY_WAIT: 'RETRY_WAIT',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type initial_matching_status = (typeof initial_matching_status)[keyof typeof initial_matching_status]

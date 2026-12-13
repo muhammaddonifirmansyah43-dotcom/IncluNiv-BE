@@ -29,18 +29,21 @@ export type AggregateClassschedule = {
 export type ClassscheduleAvgAggregateOutputType = {
   id: number | null
   userId: number | null
+  semesterId: number | null
   dayOfWeek: number | null
 }
 
 export type ClassscheduleSumAggregateOutputType = {
   id: number | null
   userId: number | null
+  semesterId: number | null
   dayOfWeek: number | null
 }
 
 export type ClassscheduleMinAggregateOutputType = {
   id: number | null
   userId: number | null
+  semesterId: number | null
   courseName: string | null
   dayOfWeek: number | null
   startTime: string | null
@@ -52,6 +55,7 @@ export type ClassscheduleMinAggregateOutputType = {
 export type ClassscheduleMaxAggregateOutputType = {
   id: number | null
   userId: number | null
+  semesterId: number | null
   courseName: string | null
   dayOfWeek: number | null
   startTime: string | null
@@ -63,6 +67,7 @@ export type ClassscheduleMaxAggregateOutputType = {
 export type ClassscheduleCountAggregateOutputType = {
   id: number
   userId: number
+  semesterId: number
   courseName: number
   dayOfWeek: number
   startTime: number
@@ -76,18 +81,21 @@ export type ClassscheduleCountAggregateOutputType = {
 export type ClassscheduleAvgAggregateInputType = {
   id?: true
   userId?: true
+  semesterId?: true
   dayOfWeek?: true
 }
 
 export type ClassscheduleSumAggregateInputType = {
   id?: true
   userId?: true
+  semesterId?: true
   dayOfWeek?: true
 }
 
 export type ClassscheduleMinAggregateInputType = {
   id?: true
   userId?: true
+  semesterId?: true
   courseName?: true
   dayOfWeek?: true
   startTime?: true
@@ -99,6 +107,7 @@ export type ClassscheduleMinAggregateInputType = {
 export type ClassscheduleMaxAggregateInputType = {
   id?: true
   userId?: true
+  semesterId?: true
   courseName?: true
   dayOfWeek?: true
   startTime?: true
@@ -110,6 +119,7 @@ export type ClassscheduleMaxAggregateInputType = {
 export type ClassscheduleCountAggregateInputType = {
   id?: true
   userId?: true
+  semesterId?: true
   courseName?: true
   dayOfWeek?: true
   startTime?: true
@@ -208,6 +218,7 @@ export type classscheduleGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 export type ClassscheduleGroupByOutputType = {
   id: number
   userId: number
+  semesterId: number | null
   courseName: string
   dayOfWeek: number
   startTime: string
@@ -221,7 +232,7 @@ export type ClassscheduleGroupByOutputType = {
   _max: ClassscheduleMaxAggregateOutputType | null
 }
 
-export type GetClassScheduleGroupByPayload<T extends ClassScheduleGroupByArgs> = Prisma.PrismaPromise<
+export type GetClassscheduleGroupByPayload<T extends classscheduleGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<ClassscheduleGroupByOutputType, T['by']> &
       {
@@ -242,6 +253,7 @@ export type classscheduleWhereInput = {
   NOT?: Prisma.classscheduleWhereInput | Prisma.classscheduleWhereInput[]
   id?: Prisma.IntFilter<"classschedule"> | number
   userId?: Prisma.IntFilter<"classschedule"> | number
+  semesterId?: Prisma.IntNullableFilter<"classschedule"> | number | null
   courseName?: Prisma.StringFilter<"classschedule"> | string
   dayOfWeek?: Prisma.IntFilter<"classschedule"> | number
   startTime?: Prisma.StringFilter<"classschedule"> | string
@@ -249,11 +261,14 @@ export type classscheduleWhereInput = {
   location?: Prisma.StringNullableFilter<"classschedule"> | string | null
   createdAt?: Prisma.DateTimeFilter<"classschedule"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
+  semester?: Prisma.XOR<Prisma.SemesterNullableScalarRelationFilter, Prisma.SemesterWhereInput> | null
+  assignments?: Prisma.AssignmentListRelationFilter
 }
 
 export type classscheduleOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  semesterId?: Prisma.SortOrderInput | Prisma.SortOrder
   courseName?: Prisma.SortOrder
   dayOfWeek?: Prisma.SortOrder
   startTime?: Prisma.SortOrder
@@ -261,6 +276,8 @@ export type classscheduleOrderByWithRelationInput = {
   location?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   user?: Prisma.userOrderByWithRelationInput
+  semester?: Prisma.SemesterOrderByWithRelationInput
+  assignments?: Prisma.assignmentOrderByRelationAggregateInput
   _relevance?: Prisma.classscheduleOrderByRelevanceInput
 }
 
@@ -270,6 +287,7 @@ export type classscheduleWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.classscheduleWhereInput[]
   NOT?: Prisma.classscheduleWhereInput | Prisma.classscheduleWhereInput[]
   userId?: Prisma.IntFilter<"classschedule"> | number
+  semesterId?: Prisma.IntNullableFilter<"classschedule"> | number | null
   courseName?: Prisma.StringFilter<"classschedule"> | string
   dayOfWeek?: Prisma.IntFilter<"classschedule"> | number
   startTime?: Prisma.StringFilter<"classschedule"> | string
@@ -277,11 +295,14 @@ export type classscheduleWhereUniqueInput = Prisma.AtLeast<{
   location?: Prisma.StringNullableFilter<"classschedule"> | string | null
   createdAt?: Prisma.DateTimeFilter<"classschedule"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
+  semester?: Prisma.XOR<Prisma.SemesterNullableScalarRelationFilter, Prisma.SemesterWhereInput> | null
+  assignments?: Prisma.AssignmentListRelationFilter
 }, "id">
 
 export type classscheduleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  semesterId?: Prisma.SortOrderInput | Prisma.SortOrder
   courseName?: Prisma.SortOrder
   dayOfWeek?: Prisma.SortOrder
   startTime?: Prisma.SortOrder
@@ -301,6 +322,7 @@ export type classscheduleScalarWhereWithAggregatesInput = {
   NOT?: Prisma.classscheduleScalarWhereWithAggregatesInput | Prisma.classscheduleScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"classschedule"> | number
   userId?: Prisma.IntWithAggregatesFilter<"classschedule"> | number
+  semesterId?: Prisma.IntNullableWithAggregatesFilter<"classschedule"> | number | null
   courseName?: Prisma.StringWithAggregatesFilter<"classschedule"> | string
   dayOfWeek?: Prisma.IntWithAggregatesFilter<"classschedule"> | number
   startTime?: Prisma.StringWithAggregatesFilter<"classschedule"> | string
@@ -317,17 +339,21 @@ export type classscheduleCreateInput = {
   location?: string | null
   createdAt?: Date | string
   user: Prisma.userCreateNestedOneWithoutClassscheduleInput
+  semester?: Prisma.SemesterCreateNestedOneWithoutClassSchedulesInput
+  assignments?: Prisma.assignmentCreateNestedManyWithoutClassScheduleInput
 }
 
 export type classscheduleUncheckedCreateInput = {
   id?: number
   userId: number
+  semesterId?: number | null
   courseName: string
   dayOfWeek: number
   startTime: string
   endTime: string
   location?: string | null
   createdAt?: Date | string
+  assignments?: Prisma.assignmentUncheckedCreateNestedManyWithoutClassScheduleInput
 }
 
 export type classscheduleUpdateInput = {
@@ -338,22 +364,27 @@ export type classscheduleUpdateInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.userUpdateOneRequiredWithoutClassscheduleNestedInput
+  semester?: Prisma.SemesterUpdateOneWithoutClassSchedulesNestedInput
+  assignments?: Prisma.assignmentUpdateManyWithoutClassScheduleNestedInput
 }
 
 export type classscheduleUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
+  semesterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   courseName?: Prisma.StringFieldUpdateOperationsInput | string
   dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.assignmentUncheckedUpdateManyWithoutClassScheduleNestedInput
 }
 
 export type classscheduleCreateManyInput = {
   id?: number
   userId: number
+  semesterId?: number | null
   courseName: string
   dayOfWeek: number
   startTime: string
@@ -374,6 +405,7 @@ export type classscheduleUpdateManyMutationInput = {
 export type classscheduleUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
+  semesterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   courseName?: Prisma.StringFieldUpdateOperationsInput | string
   dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
@@ -382,55 +414,9 @@ export type classscheduleUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type classscheduleOrderByRelevanceInput = {
-  fields: Prisma.classscheduleOrderByRelevanceFieldEnum | Prisma.classscheduleOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
-}
-
-export type classscheduleCountOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  courseName?: Prisma.SortOrder
-  dayOfWeek?: Prisma.SortOrder
-  startTime?: Prisma.SortOrder
-  endTime?: Prisma.SortOrder
-  location?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-}
-
-export type classscheduleAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  dayOfWeek?: Prisma.SortOrder
-}
-
-export type classscheduleMaxOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  courseName?: Prisma.SortOrder
-  dayOfWeek?: Prisma.SortOrder
-  startTime?: Prisma.SortOrder
-  endTime?: Prisma.SortOrder
-  location?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-}
-
-export type classscheduleMinOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  courseName?: Prisma.SortOrder
-  dayOfWeek?: Prisma.SortOrder
-  startTime?: Prisma.SortOrder
-  endTime?: Prisma.SortOrder
-  location?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-}
-
-export type classscheduleSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  dayOfWeek?: Prisma.SortOrder
+export type ClassscheduleNullableScalarRelationFilter = {
+  is?: Prisma.classscheduleWhereInput | null
+  isNot?: Prisma.classscheduleWhereInput | null
 }
 
 export type ClassscheduleListRelationFilter = {
@@ -443,8 +429,118 @@ export type classscheduleOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type StringFieldUpdateOperationsInput = {
-  set?: string
+export type classscheduleOrderByRelevanceInput = {
+  fields: Prisma.classscheduleOrderByRelevanceFieldEnum | Prisma.classscheduleOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
+}
+
+export type classscheduleCountOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  semesterId?: Prisma.SortOrder
+  courseName?: Prisma.SortOrder
+  dayOfWeek?: Prisma.SortOrder
+  startTime?: Prisma.SortOrder
+  endTime?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type classscheduleAvgOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  semesterId?: Prisma.SortOrder
+  dayOfWeek?: Prisma.SortOrder
+}
+
+export type classscheduleMaxOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  semesterId?: Prisma.SortOrder
+  courseName?: Prisma.SortOrder
+  dayOfWeek?: Prisma.SortOrder
+  startTime?: Prisma.SortOrder
+  endTime?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type classscheduleMinOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  semesterId?: Prisma.SortOrder
+  courseName?: Prisma.SortOrder
+  dayOfWeek?: Prisma.SortOrder
+  startTime?: Prisma.SortOrder
+  endTime?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+}
+
+export type classscheduleSumOrderByAggregateInput = {
+  id?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  semesterId?: Prisma.SortOrder
+  dayOfWeek?: Prisma.SortOrder
+}
+
+export type classscheduleCreateNestedOneWithoutAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.classscheduleCreateWithoutAssignmentsInput, Prisma.classscheduleUncheckedCreateWithoutAssignmentsInput>
+  connectOrCreate?: Prisma.classscheduleCreateOrConnectWithoutAssignmentsInput
+  connect?: Prisma.classscheduleWhereUniqueInput
+}
+
+export type classscheduleUpdateOneWithoutAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.classscheduleCreateWithoutAssignmentsInput, Prisma.classscheduleUncheckedCreateWithoutAssignmentsInput>
+  connectOrCreate?: Prisma.classscheduleCreateOrConnectWithoutAssignmentsInput
+  upsert?: Prisma.classscheduleUpsertWithoutAssignmentsInput
+  disconnect?: Prisma.classscheduleWhereInput | boolean
+  delete?: Prisma.classscheduleWhereInput | boolean
+  connect?: Prisma.classscheduleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.classscheduleUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.classscheduleUpdateWithoutAssignmentsInput>, Prisma.classscheduleUncheckedUpdateWithoutAssignmentsInput>
+}
+
+export type classscheduleCreateNestedManyWithoutSemesterInput = {
+  create?: Prisma.XOR<Prisma.classscheduleCreateWithoutSemesterInput, Prisma.classscheduleUncheckedCreateWithoutSemesterInput> | Prisma.classscheduleCreateWithoutSemesterInput[] | Prisma.classscheduleUncheckedCreateWithoutSemesterInput[]
+  connectOrCreate?: Prisma.classscheduleCreateOrConnectWithoutSemesterInput | Prisma.classscheduleCreateOrConnectWithoutSemesterInput[]
+  createMany?: Prisma.classscheduleCreateManySemesterInputEnvelope
+  connect?: Prisma.classscheduleWhereUniqueInput | Prisma.classscheduleWhereUniqueInput[]
+}
+
+export type classscheduleUncheckedCreateNestedManyWithoutSemesterInput = {
+  create?: Prisma.XOR<Prisma.classscheduleCreateWithoutSemesterInput, Prisma.classscheduleUncheckedCreateWithoutSemesterInput> | Prisma.classscheduleCreateWithoutSemesterInput[] | Prisma.classscheduleUncheckedCreateWithoutSemesterInput[]
+  connectOrCreate?: Prisma.classscheduleCreateOrConnectWithoutSemesterInput | Prisma.classscheduleCreateOrConnectWithoutSemesterInput[]
+  createMany?: Prisma.classscheduleCreateManySemesterInputEnvelope
+  connect?: Prisma.classscheduleWhereUniqueInput | Prisma.classscheduleWhereUniqueInput[]
+}
+
+export type classscheduleUpdateManyWithoutSemesterNestedInput = {
+  create?: Prisma.XOR<Prisma.classscheduleCreateWithoutSemesterInput, Prisma.classscheduleUncheckedCreateWithoutSemesterInput> | Prisma.classscheduleCreateWithoutSemesterInput[] | Prisma.classscheduleUncheckedCreateWithoutSemesterInput[]
+  connectOrCreate?: Prisma.classscheduleCreateOrConnectWithoutSemesterInput | Prisma.classscheduleCreateOrConnectWithoutSemesterInput[]
+  upsert?: Prisma.classscheduleUpsertWithWhereUniqueWithoutSemesterInput | Prisma.classscheduleUpsertWithWhereUniqueWithoutSemesterInput[]
+  createMany?: Prisma.classscheduleCreateManySemesterInputEnvelope
+  set?: Prisma.classscheduleWhereUniqueInput | Prisma.classscheduleWhereUniqueInput[]
+  disconnect?: Prisma.classscheduleWhereUniqueInput | Prisma.classscheduleWhereUniqueInput[]
+  delete?: Prisma.classscheduleWhereUniqueInput | Prisma.classscheduleWhereUniqueInput[]
+  connect?: Prisma.classscheduleWhereUniqueInput | Prisma.classscheduleWhereUniqueInput[]
+  update?: Prisma.classscheduleUpdateWithWhereUniqueWithoutSemesterInput | Prisma.classscheduleUpdateWithWhereUniqueWithoutSemesterInput[]
+  updateMany?: Prisma.classscheduleUpdateManyWithWhereWithoutSemesterInput | Prisma.classscheduleUpdateManyWithWhereWithoutSemesterInput[]
+  deleteMany?: Prisma.classscheduleScalarWhereInput | Prisma.classscheduleScalarWhereInput[]
+}
+
+export type classscheduleUncheckedUpdateManyWithoutSemesterNestedInput = {
+  create?: Prisma.XOR<Prisma.classscheduleCreateWithoutSemesterInput, Prisma.classscheduleUncheckedCreateWithoutSemesterInput> | Prisma.classscheduleCreateWithoutSemesterInput[] | Prisma.classscheduleUncheckedCreateWithoutSemesterInput[]
+  connectOrCreate?: Prisma.classscheduleCreateOrConnectWithoutSemesterInput | Prisma.classscheduleCreateOrConnectWithoutSemesterInput[]
+  upsert?: Prisma.classscheduleUpsertWithWhereUniqueWithoutSemesterInput | Prisma.classscheduleUpsertWithWhereUniqueWithoutSemesterInput[]
+  createMany?: Prisma.classscheduleCreateManySemesterInputEnvelope
+  set?: Prisma.classscheduleWhereUniqueInput | Prisma.classscheduleWhereUniqueInput[]
+  disconnect?: Prisma.classscheduleWhereUniqueInput | Prisma.classscheduleWhereUniqueInput[]
+  delete?: Prisma.classscheduleWhereUniqueInput | Prisma.classscheduleWhereUniqueInput[]
+  connect?: Prisma.classscheduleWhereUniqueInput | Prisma.classscheduleWhereUniqueInput[]
+  update?: Prisma.classscheduleUpdateWithWhereUniqueWithoutSemesterInput | Prisma.classscheduleUpdateWithWhereUniqueWithoutSemesterInput[]
+  updateMany?: Prisma.classscheduleUpdateManyWithWhereWithoutSemesterInput | Prisma.classscheduleUpdateManyWithWhereWithoutSemesterInput[]
+  deleteMany?: Prisma.classscheduleScalarWhereInput | Prisma.classscheduleScalarWhereInput[]
 }
 
 export type classscheduleCreateNestedManyWithoutUserInput = {
@@ -489,7 +585,21 @@ export type classscheduleUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.classscheduleScalarWhereInput | Prisma.classscheduleScalarWhereInput[]
 }
 
-export type classscheduleCreateWithoutUserInput = {
+export type classscheduleCreateWithoutAssignmentsInput = {
+  courseName: string
+  dayOfWeek: number
+  startTime: string
+  endTime: string
+  location?: string | null
+  createdAt?: Date | string
+  user: Prisma.userCreateNestedOneWithoutClassscheduleInput
+  semester?: Prisma.SemesterCreateNestedOneWithoutClassSchedulesInput
+}
+
+export type classscheduleUncheckedCreateWithoutAssignmentsInput = {
+  id?: number
+  userId: number
+  semesterId?: number | null
   courseName: string
   dayOfWeek: number
   startTime: string
@@ -498,14 +608,130 @@ export type classscheduleCreateWithoutUserInput = {
   createdAt?: Date | string
 }
 
-export type classscheduleUncheckedCreateWithoutUserInput = {
-  id?: number
+export type classscheduleCreateOrConnectWithoutAssignmentsInput = {
+  where: Prisma.classscheduleWhereUniqueInput
+  create: Prisma.XOR<Prisma.classscheduleCreateWithoutAssignmentsInput, Prisma.classscheduleUncheckedCreateWithoutAssignmentsInput>
+}
+
+export type classscheduleUpsertWithoutAssignmentsInput = {
+  update: Prisma.XOR<Prisma.classscheduleUpdateWithoutAssignmentsInput, Prisma.classscheduleUncheckedUpdateWithoutAssignmentsInput>
+  create: Prisma.XOR<Prisma.classscheduleCreateWithoutAssignmentsInput, Prisma.classscheduleUncheckedCreateWithoutAssignmentsInput>
+  where?: Prisma.classscheduleWhereInput
+}
+
+export type classscheduleUpdateToOneWithWhereWithoutAssignmentsInput = {
+  where?: Prisma.classscheduleWhereInput
+  data: Prisma.XOR<Prisma.classscheduleUpdateWithoutAssignmentsInput, Prisma.classscheduleUncheckedUpdateWithoutAssignmentsInput>
+}
+
+export type classscheduleUpdateWithoutAssignmentsInput = {
+  courseName?: Prisma.StringFieldUpdateOperationsInput | string
+  dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
+  startTime?: Prisma.StringFieldUpdateOperationsInput | string
+  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.userUpdateOneRequiredWithoutClassscheduleNestedInput
+  semester?: Prisma.SemesterUpdateOneWithoutClassSchedulesNestedInput
+}
+
+export type classscheduleUncheckedUpdateWithoutAssignmentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  semesterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  courseName?: Prisma.StringFieldUpdateOperationsInput | string
+  dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
+  startTime?: Prisma.StringFieldUpdateOperationsInput | string
+  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type classscheduleCreateWithoutSemesterInput = {
   courseName: string
   dayOfWeek: number
   startTime: string
   endTime: string
   location?: string | null
   createdAt?: Date | string
+  user: Prisma.userCreateNestedOneWithoutClassscheduleInput
+  assignments?: Prisma.assignmentCreateNestedManyWithoutClassScheduleInput
+}
+
+export type classscheduleUncheckedCreateWithoutSemesterInput = {
+  id?: number
+  userId: number
+  courseName: string
+  dayOfWeek: number
+  startTime: string
+  endTime: string
+  location?: string | null
+  createdAt?: Date | string
+  assignments?: Prisma.assignmentUncheckedCreateNestedManyWithoutClassScheduleInput
+}
+
+export type classscheduleCreateOrConnectWithoutSemesterInput = {
+  where: Prisma.classscheduleWhereUniqueInput
+  create: Prisma.XOR<Prisma.classscheduleCreateWithoutSemesterInput, Prisma.classscheduleUncheckedCreateWithoutSemesterInput>
+}
+
+export type classscheduleCreateManySemesterInputEnvelope = {
+  data: Prisma.classscheduleCreateManySemesterInput | Prisma.classscheduleCreateManySemesterInput[]
+  skipDuplicates?: boolean
+}
+
+export type classscheduleUpsertWithWhereUniqueWithoutSemesterInput = {
+  where: Prisma.classscheduleWhereUniqueInput
+  update: Prisma.XOR<Prisma.classscheduleUpdateWithoutSemesterInput, Prisma.classscheduleUncheckedUpdateWithoutSemesterInput>
+  create: Prisma.XOR<Prisma.classscheduleCreateWithoutSemesterInput, Prisma.classscheduleUncheckedCreateWithoutSemesterInput>
+}
+
+export type classscheduleUpdateWithWhereUniqueWithoutSemesterInput = {
+  where: Prisma.classscheduleWhereUniqueInput
+  data: Prisma.XOR<Prisma.classscheduleUpdateWithoutSemesterInput, Prisma.classscheduleUncheckedUpdateWithoutSemesterInput>
+}
+
+export type classscheduleUpdateManyWithWhereWithoutSemesterInput = {
+  where: Prisma.classscheduleScalarWhereInput
+  data: Prisma.XOR<Prisma.classscheduleUpdateManyMutationInput, Prisma.classscheduleUncheckedUpdateManyWithoutSemesterInput>
+}
+
+export type classscheduleScalarWhereInput = {
+  AND?: Prisma.classscheduleScalarWhereInput | Prisma.classscheduleScalarWhereInput[]
+  OR?: Prisma.classscheduleScalarWhereInput[]
+  NOT?: Prisma.classscheduleScalarWhereInput | Prisma.classscheduleScalarWhereInput[]
+  id?: Prisma.IntFilter<"classschedule"> | number
+  userId?: Prisma.IntFilter<"classschedule"> | number
+  semesterId?: Prisma.IntNullableFilter<"classschedule"> | number | null
+  courseName?: Prisma.StringFilter<"classschedule"> | string
+  dayOfWeek?: Prisma.IntFilter<"classschedule"> | number
+  startTime?: Prisma.StringFilter<"classschedule"> | string
+  endTime?: Prisma.StringFilter<"classschedule"> | string
+  location?: Prisma.StringNullableFilter<"classschedule"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"classschedule"> | Date | string
+}
+
+export type classscheduleCreateWithoutUserInput = {
+  courseName: string
+  dayOfWeek: number
+  startTime: string
+  endTime: string
+  location?: string | null
+  createdAt?: Date | string
+  semester?: Prisma.SemesterCreateNestedOneWithoutClassSchedulesInput
+  assignments?: Prisma.assignmentCreateNestedManyWithoutClassScheduleInput
+}
+
+export type classscheduleUncheckedCreateWithoutUserInput = {
+  id?: number
+  semesterId?: number | null
+  courseName: string
+  dayOfWeek: number
+  startTime: string
+  endTime: string
+  location?: string | null
+  createdAt?: Date | string
+  assignments?: Prisma.assignmentUncheckedCreateNestedManyWithoutClassScheduleInput
 }
 
 export type classscheduleCreateOrConnectWithoutUserInput = {
@@ -534,22 +760,54 @@ export type classscheduleUpdateManyWithWhereWithoutUserInput = {
   data: Prisma.XOR<Prisma.classscheduleUpdateManyMutationInput, Prisma.classscheduleUncheckedUpdateManyWithoutUserInput>
 }
 
-export type classscheduleScalarWhereInput = {
-  AND?: Prisma.classscheduleScalarWhereInput | Prisma.classscheduleScalarWhereInput[]
-  OR?: Prisma.classscheduleScalarWhereInput[]
-  NOT?: Prisma.classscheduleScalarWhereInput | Prisma.classscheduleScalarWhereInput[]
-  id?: Prisma.IntFilter<"classschedule"> | number
-  userId?: Prisma.IntFilter<"classschedule"> | number
-  courseName?: Prisma.StringFilter<"classschedule"> | string
-  dayOfWeek?: Prisma.IntFilter<"classschedule"> | number
-  startTime?: Prisma.StringFilter<"classschedule"> | string
-  endTime?: Prisma.StringFilter<"classschedule"> | string
-  location?: Prisma.StringNullableFilter<"classschedule"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"classschedule"> | Date | string
+export type classscheduleCreateManySemesterInput = {
+  id?: number
+  userId: number
+  courseName: string
+  dayOfWeek: number
+  startTime: string
+  endTime: string
+  location?: string | null
+  createdAt?: Date | string
+}
+
+export type classscheduleUpdateWithoutSemesterInput = {
+  courseName?: Prisma.StringFieldUpdateOperationsInput | string
+  dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
+  startTime?: Prisma.StringFieldUpdateOperationsInput | string
+  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.userUpdateOneRequiredWithoutClassscheduleNestedInput
+  assignments?: Prisma.assignmentUpdateManyWithoutClassScheduleNestedInput
+}
+
+export type classscheduleUncheckedUpdateWithoutSemesterInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  courseName?: Prisma.StringFieldUpdateOperationsInput | string
+  dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
+  startTime?: Prisma.StringFieldUpdateOperationsInput | string
+  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.assignmentUncheckedUpdateManyWithoutClassScheduleNestedInput
+}
+
+export type classscheduleUncheckedUpdateManyWithoutSemesterInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  courseName?: Prisma.StringFieldUpdateOperationsInput | string
+  dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
+  startTime?: Prisma.StringFieldUpdateOperationsInput | string
+  endTime?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type classscheduleCreateManyUserInput = {
   id?: number
+  semesterId?: number | null
   courseName: string
   dayOfWeek: number
   startTime: string
@@ -565,20 +823,25 @@ export type classscheduleUpdateWithoutUserInput = {
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  semester?: Prisma.SemesterUpdateOneWithoutClassSchedulesNestedInput
+  assignments?: Prisma.assignmentUpdateManyWithoutClassScheduleNestedInput
 }
 
 export type classscheduleUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  semesterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   courseName?: Prisma.StringFieldUpdateOperationsInput | string
   dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.assignmentUncheckedUpdateManyWithoutClassScheduleNestedInput
 }
 
 export type classscheduleUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  semesterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   courseName?: Prisma.StringFieldUpdateOperationsInput | string
   dayOfWeek?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
@@ -587,11 +850,41 @@ export type classscheduleUncheckedUpdateManyWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type ClassscheduleCountOutputType
+ */
+
+export type ClassscheduleCountOutputType = {
+  assignments: number
+}
+
+export type ClassscheduleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  assignments?: boolean | ClassscheduleCountOutputTypeCountAssignmentsArgs
+}
+
+/**
+ * ClassscheduleCountOutputType without action
+ */
+export type ClassscheduleCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassscheduleCountOutputType
+   */
+  select?: Prisma.ClassscheduleCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ClassscheduleCountOutputType without action
+ */
+export type ClassscheduleCountOutputTypeCountAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.assignmentWhereInput
+}
 
 
 export type classscheduleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  semesterId?: boolean
   courseName?: boolean
   dayOfWeek?: boolean
   startTime?: boolean
@@ -599,6 +892,9 @@ export type classscheduleSelect<ExtArgs extends runtime.Types.Extensions.Interna
   location?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
+  semester?: boolean | Prisma.classschedule$semesterArgs<ExtArgs>
+  assignments?: boolean | Prisma.classschedule$assignmentsArgs<ExtArgs>
+  _count?: boolean | Prisma.ClassscheduleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["classschedule"]>
 
 
@@ -606,6 +902,7 @@ export type classscheduleSelect<ExtArgs extends runtime.Types.Extensions.Interna
 export type classscheduleSelectScalar = {
   id?: boolean
   userId?: boolean
+  semesterId?: boolean
   courseName?: boolean
   dayOfWeek?: boolean
   startTime?: boolean
@@ -614,19 +911,25 @@ export type classscheduleSelectScalar = {
   createdAt?: boolean
 }
 
-export type classscheduleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "courseName" | "dayOfWeek" | "startTime" | "endTime" | "location" | "createdAt", ExtArgs["result"]["classschedule"]>
+export type classscheduleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "semesterId" | "courseName" | "dayOfWeek" | "startTime" | "endTime" | "location" | "createdAt", ExtArgs["result"]["classschedule"]>
 export type classscheduleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
+  semester?: boolean | Prisma.classschedule$semesterArgs<ExtArgs>
+  assignments?: boolean | Prisma.classschedule$assignmentsArgs<ExtArgs>
+  _count?: boolean | Prisma.ClassscheduleCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $classschedulePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "classschedule"
   objects: {
     user: Prisma.$userPayload<ExtArgs>
+    semester: Prisma.$SemesterPayload<ExtArgs> | null
+    assignments: Prisma.$assignmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     userId: number
+    semesterId: number | null
     courseName: string
     dayOfWeek: number
     startTime: string
@@ -974,6 +1277,8 @@ readonly fields: classscheduleFieldRefs;
 export interface Prisma__classscheduleClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.userDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.userDefaultArgs<ExtArgs>>): Prisma.Prisma__userClient<runtime.Types.Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  semester<T extends Prisma.classschedule$semesterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.classschedule$semesterArgs<ExtArgs>>): Prisma.Prisma__SemesterClient<runtime.Types.Result.GetResult<Prisma.$SemesterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  assignments<T extends Prisma.classschedule$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.classschedule$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$assignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1005,6 +1310,7 @@ export interface Prisma__classscheduleClient<T, Null = never, ExtArgs extends ru
 export interface classscheduleFieldRefs {
   readonly id: Prisma.FieldRef<"classschedule", 'Int'>
   readonly userId: Prisma.FieldRef<"classschedule", 'Int'>
+  readonly semesterId: Prisma.FieldRef<"classschedule", 'Int'>
   readonly courseName: Prisma.FieldRef<"classschedule", 'String'>
   readonly dayOfWeek: Prisma.FieldRef<"classschedule", 'Int'>
   readonly startTime: Prisma.FieldRef<"classschedule", 'String'>
@@ -1210,9 +1516,9 @@ export type classscheduleFindManyArgs<ExtArgs extends runtime.Types.Extensions.I
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
    * 
-   * Filter by unique combinations of ClassSchedules.
+   * Filter by unique combinations of classschedules.
    */
-  distinct?: Prisma.ClassScheduleScalarFieldEnum | Prisma.ClassScheduleScalarFieldEnum[]
+  distinct?: Prisma.ClassscheduleScalarFieldEnum | Prisma.ClassscheduleScalarFieldEnum[]
 }
 
 /**
@@ -1356,6 +1662,49 @@ export type classscheduleDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many classschedules to delete.
    */
   limit?: number
+}
+
+/**
+ * classschedule.semester
+ */
+export type classschedule$semesterArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Semester
+   */
+  select?: Prisma.SemesterSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Semester
+   */
+  omit?: Prisma.SemesterOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SemesterInclude<ExtArgs> | null
+  where?: Prisma.SemesterWhereInput
+}
+
+/**
+ * classschedule.assignments
+ */
+export type classschedule$assignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the assignment
+   */
+  select?: Prisma.assignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the assignment
+   */
+  omit?: Prisma.assignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.assignmentInclude<ExtArgs> | null
+  where?: Prisma.assignmentWhereInput
+  orderBy?: Prisma.assignmentOrderByWithRelationInput | Prisma.assignmentOrderByWithRelationInput[]
+  cursor?: Prisma.assignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
 }
 
 /**

@@ -29,8 +29,6 @@ export * from "./enums.js"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
  * // Fetch zero or more Assignments
  * const assignments = await prisma.assignment.findMany()
  * ```
@@ -51,6 +49,11 @@ export type assignment = Prisma.assignmentModel
  * 
  */
 export type attendance = Prisma.attendanceModel
+/**
+ * Model Semester
+ * 
+ */
+export type Semester = Prisma.SemesterModel
 /**
  * Model classschedule
  * 
@@ -91,3 +94,33 @@ export type replacementattempt = Prisma.replacementattemptModel
  * 
  */
 export type PasswordResetToken = Prisma.PasswordResetTokenModel
+/**
+ * Model ReplacementProcess
+ * 
+ */
+export type ReplacementProcess = Prisma.ReplacementProcessModel
+/**
+ * Model ReplacementProcessCandidateSnapshot
+ * 
+ */
+export type ReplacementProcessCandidateSnapshot = Prisma.ReplacementProcessCandidateSnapshotModel
+/**
+ * Model ReplacementProcessCandidate
+ * 
+ */
+export type ReplacementProcessCandidate = Prisma.ReplacementProcessCandidateModel
+/**
+ * Model AssignmentMentorHistory
+ * 
+ */
+export type AssignmentMentorHistory = Prisma.AssignmentMentorHistoryModel
+/**
+ * Model InitialMatchingProcess
+ * 
+ */
+export type InitialMatchingProcess = Prisma.InitialMatchingProcessModel
+/**
+ * Model OutboxEvent
+ * 
+ */
+export type OutboxEvent = Prisma.OutboxEventModel
