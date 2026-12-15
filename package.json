@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "test": "node --import tsx --test src/modules/notifications/notification.pipeline.test.ts src/modules/notifications/notification.retry.test.ts src/modules/notifications/notification.error-classifier.test.ts src/modules/notifications/notification.templates.test.ts src/modules/notifications/notification.validator.strictness.test.ts src/modules/notifications/notification.validator.recipient-rules.test.ts src/modules/notifications/notification.dispatcher.rendering.test.ts"
   },
   "keywords": [],
   "author": "",

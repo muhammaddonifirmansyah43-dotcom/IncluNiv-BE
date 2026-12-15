@@ -164,6 +164,18 @@ export async function markNotificationAsRead(
   );
 }
 
+// Menghitung notifikasi yang belum dibaca milik pengguna.
+export async function countUnreadNotifications(userId: number) {
+  const unreadCount = await prisma.notification.count({
+    where: {
+      userId,
+      readAt: null,
+    },
+  });
+
+  return { unreadCount };
+}
+
 // API 3: Tandai notifikasi belum dibaca
 export async function markNotificationAsUnread(
   userId: number,
