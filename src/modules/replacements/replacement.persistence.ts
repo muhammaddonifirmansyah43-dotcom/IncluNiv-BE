@@ -1,10 +1,30 @@
 
+import { randomUUID } from "node:crypto";
 import { prisma } from "../../config/prisma";
 import { Prisma } from "../../generated/prisma/client";
 import {
   getJakartaDayOfWeek,
   getJakartaMinutesOfDay,
 } from "../../utils/dateTime";
+import { createOutboxEventOnce } from "../notifications/outbox.persistence";
+import {
+  getReplacementSearchDeadline,
+  hasReplacementSearchDeadlinePassed,
+} from "../replacement/replacement-deadline.service";
+import type {
+  ReleaseAssignmentWithoutReplacementInput,
+  RevalidateReplacementContextInput,
+  RevalidateTechnicalRecoveryCandidateInput,
+  RevalidateTechnicalRecoveryCandidateResult,
+  ScheduleReplacementRetryInput,
+  ScheduleReplacementRetryResult,
+  TransferAssignmentMentorInput,
+  TransferAssignmentMentorResult,
+} from "../replacement/replacement.ports";
+import type {
+  ReplacementErrorCode as PortReplacementErrorCode,
+  RevalidateReplacementContextResult,
+} from "../replacement/replacement.types";
 
 // ======================================================
 // TYPES AND ERROR HANDLING
@@ -47,22 +67,7 @@ export type MentorCandidate = {
   fullName: string;
 };
 
-export type ReplacementErrorCode =
-  | "PROCESS_NOT_FOUND"
-  | "ASSIGNMENT_NOT_FOUND"
-  | "PROCESS_LOCK_INVALID"
-  | "ASSIGNMENT_LOCK_INVALID"
-  | "ASSIGNMENT_OWNED_BY_OTHER_PROCESS"
-  | "PROCESS_ALREADY_COMPLETED"
-  | "CUTOFF_REACHED"
-  | "CUTOFF_NOT_REACHED"
-  | "TRIGGER_MISMATCH"
-  | "INVALID_FINALIZATION_REASON"
-  | "INVALID_UNFULFILLED_REASON_FOR_TRIGGER"
-  | "CANDIDATE_INVALID"
-  | "SERIALIZATION_CONFLICT"
-  | "ATTEMPT_ALREADY_EXISTS"
-  | "INVALID_ACTIVITY_CONFLICT_INPUT";
+export type ReplacementErrorCode = PortReplacementErrorCode;
 
 export class ReplacementPersistenceError extends Error {
   constructor(
@@ -114,13 +119,66 @@ async function runSerializableTransaction<T>(
   }
 }
 
+function assertValidProcessLockInput(
+  input: ReplacementProcessLockInput
+): void {
+  if (
+    !input ||
+    typeof input.replacementProcessId !== "string" ||
+    !input.replacementProcessId.trim() ||
+    typeof input.processLockToken !== "string" ||
+    !input.processLockToken.trim()
+  ) {
+    throw new ReplacementPersistenceError(
+      "INVALID_REPLACEMENT_PROCESS_LOCK_INPUT",
+      "Identitas proses replacement atau processLockToken tidak valid"
+    );
+  }
+}
+
 /**
  * Mengambil ReplacementProcess dan memvalidasi process lock.
+ * Mengunci Assignment terlebih dahulu lalu ReplacementProcess
+ * agar urutan lock konsisten dengan transaksi lainnya.
  */
 async function getLockedReplacementProcess(
   tx: Prisma.TransactionClient,
-  input: ReplacementProcessLockInput
+  input: ReplacementProcessLockInput,
+  now: Date = new Date()
 ) {
+  assertValidProcessLockInput(input);
+
+  const processMeta = await tx.replacementProcess.findUnique({
+    where: {
+      id: input.replacementProcessId,
+    },
+    select: {
+      assignmentId: true,
+    },
+  });
+
+  if (!processMeta) {
+    throw new ReplacementPersistenceError(
+      "PROCESS_NOT_FOUND"
+    );
+  }
+
+  await tx.$queryRaw<Array<{ id: number }>>`
+    SELECT id
+    FROM Assignment
+    WHERE id = ${processMeta.assignmentId}
+    LIMIT 1
+    FOR UPDATE
+  `;
+
+  await tx.$queryRaw<Array<{ id: string }>>`
+    SELECT id
+    FROM ReplacementProcess
+    WHERE id = ${input.replacementProcessId}
+    LIMIT 1
+    FOR UPDATE
+  `;
+
   const process = await tx.replacementProcess.findUnique({
     where: {
       id: input.replacementProcessId,
@@ -147,6 +205,35 @@ async function getLockedReplacementProcess(
           replacementOwnerProcessId: true,
           replacementLockToken: true,
           replacementLockUntil: true,
+          student: {
+            select: {
+              id: true,
+              userId: true,
+              user: {
+                select: {
+                  fullName: true,
+                },
+              },
+            },
+          },
+          mentor: {
+            select: {
+              id: true,
+              userId: true,
+              user: {
+                select: {
+                  fullName: true,
+                },
+              },
+            },
+          },
+        },
+      },
+
+      permission: {
+        select: {
+          id: true,
+          status: true,
         },
       },
 
@@ -182,11 +269,8 @@ async function getLockedReplacementProcess(
     );
   }
 
-  const now = new Date();
-
   if (
     process.status !== "PROCESSING" ||
-    !input.processLockToken ||
     process.processLockToken !== input.processLockToken ||
     !process.processLockUntil ||
     process.processLockUntil <= now
@@ -212,7 +296,8 @@ function validateAssignmentLock(
   process: Awaited<
     ReturnType<typeof getLockedReplacementProcess>
   >,
-  replacementLockToken: string
+  replacementLockToken: string,
+  now: Date = new Date()
 ): void {
   const assignment = process.assignment;
 
@@ -230,7 +315,7 @@ function validateAssignmentLock(
     !replacementLockToken ||
     assignment.replacementLockToken !== replacementLockToken ||
     !assignment.replacementLockUntil ||
-    assignment.replacementLockUntil <= new Date()
+    assignment.replacementLockUntil <= now
   ) {
     throw new ReplacementPersistenceError(
       "ASSIGNMENT_LOCK_INVALID"
@@ -355,6 +440,34 @@ async function checkMentorAvailability(
     };
   }
 
+  const permissionConflict = await tx.permission.findFirst({
+    where: {
+      mentorId,
+      assignmentId: {
+        not: null,
+      },
+      status: {
+        in: ["PENDING", "REPLACEMENT_PENDING"],
+      },
+      startAt: {
+        lt: assignment.endAt,
+      },
+      endAt: {
+        gt: assignment.startAt,
+      },
+    },
+    select: {
+      id: true,
+    },
+  });
+
+  if (permissionConflict) {
+    return {
+      eligible: false,
+      reason: "ASSIGNMENT_CONFLICT",
+    };
+  }
+
   return { eligible: true };
 }
 
@@ -453,16 +566,20 @@ export async function getEligibleMentorCandidates(
   input: GetEligibleMentorCandidatesInput
 ): Promise<MentorCandidate[]> {
   if (
-    !input.replacementProcessId ||
-    !input.processLockToken ||
-    !input.replacementLockToken ||
+    typeof input.replacementProcessId !== "string" ||
+    !input.replacementProcessId.trim() ||
+    typeof input.processLockToken !== "string" ||
+    !input.processLockToken.trim() ||
+    typeof input.replacementLockToken !== "string" ||
+    !input.replacementLockToken.trim() ||
     !Number.isInteger(input.assignmentId) ||
     input.assignmentId <= 0 ||
     !Array.isArray(input.candidateMentorIds) ||
     !Array.isArray(input.excludedMentorIds)
   ) {
-    throw new TypeError(
-      "INVALID_REPLACEMENT_CANDIDATE_INPUT"
+    throw new ReplacementPersistenceError(
+      "INVALID_REPLACEMENT_CANDIDATE_INPUT",
+      "Input pencarian kandidat replacement tidak valid"
     );
   }
 
@@ -485,7 +602,7 @@ export async function getEligibleMentorCandidates(
 
     if (!process.candidateSnapshot) {
       throw new ReplacementPersistenceError(
-        "CANDIDATE_INVALID",
+        "REPLACEMENT_CANDIDATE_SNAPSHOT_NOT_FOUND",
         "Candidate Snapshot belum tersedia"
       );
     }
@@ -567,14 +684,17 @@ export async function getEligibleMentorCandidates(
 export async function recordReplacementAttempt(
   input: RecordReplacementAttemptInput
 ): Promise<void> {
+  assertValidProcessLockInput(input);
+
   if (
     !Number.isInteger(input.mentorId) ||
     input.mentorId <= 0 ||
     input.status !== "REJECTED" ||
     input.failureReason !== "CANDIDATE_INVALID"
   ) {
-    throw new TypeError(
-      "INVALID_REPLACEMENT_ATTEMPT_INPUT"
+    throw new ReplacementPersistenceError(
+      "INVALID_REPLACEMENT_ATTEMPT_INPUT",
+      "Input pencatatan attempt replacement tidak valid"
     );
   }
 
@@ -672,12 +792,15 @@ export async function recordReplacementAttempt(
 export async function recordTechnicalRetry(
   input: RecordTechnicalRetryInput
 ): Promise<RecordTechnicalRetryResult> {
+  assertValidProcessLockInput(input);
+
   if (
     !Number.isInteger(input.mentorId) ||
     input.mentorId <= 0
   ) {
-    throw new TypeError(
-      "INVALID_TECHNICAL_RETRY_INPUT"
+    throw new ReplacementPersistenceError(
+      "INVALID_TECHNICAL_RETRY_INPUT",
+      "Input pencatatan technical retry tidak valid"
     );
   }
 
@@ -701,8 +824,9 @@ export async function recordTechnicalRetry(
       process.technicalRetryCount < 0 ||
       process.technicalRetryCount > MAX_TECHNICAL_RETRIES
     ) {
-      throw new Error(
-        "TECHNICAL_RETRY_STATE_INVALID"
+      throw new ReplacementPersistenceError(
+        "TECHNICAL_RETRY_STATE_INVALID",
+        "State technical retry tidak valid"
       );
     }
 
@@ -853,8 +977,8 @@ function validateActivityConflictInput(
     !Number.isInteger(schedule.userId) ||
     schedule.userId <= 0 ||
     !Number.isInteger(schedule.dayOfWeek) ||
-    schedule.dayOfWeek < 0 ||
-    schedule.dayOfWeek > 6 ||
+    schedule.dayOfWeek < 1 ||
+    schedule.dayOfWeek > 5 ||
     typeof schedule.courseName !== "string" ||
     !schedule.courseName.trim() ||
     !timePattern.test(schedule.startTime) ||
@@ -1090,7 +1214,7 @@ export async function createActivityConflictReplacementProcessOnce(
         endAt,
         status,
         replacementLockUntil
-      FROM assignment
+      FROM Assignment
       WHERE id = ${input.assignmentId}
       LIMIT 1
       FOR UPDATE
@@ -1246,5 +1370,1405 @@ export async function createActivityConflictReplacementProcessOnce(
       replacementProcessId: process.id,
       nextRetryAt: null,
     };
+  });
+}
+
+// ======================================================
+// SHARED HELPERS FOR PORT & WORKER PERSISTENCE
+// ======================================================
+
+const ACTIVE_REPLACEMENT_ASSIGNMENT_STATUSES = [
+  "PENDING",
+  "ACCEPTED",
+  "ONGOING",
+] as const;
+
+const TERMINAL_REPLACEMENT_PROCESS_STATUSES = [
+  "REPLACED",
+  "RELEASED_WITHOUT_REPLACEMENT",
+  "SUPERSEDED",
+] as const;
+
+const RETRY_INTERVAL_BY_REASON_MS: Record<
+  "NO_ELIGIBLE_MENTOR" | "CANDIDATES_EXHAUSTED" | "SERIALIZATION_RETRY" | "SERIALIZATION_RETRY_EXHAUSTED",
+  number
+> = {
+  NO_ELIGIBLE_MENTOR: 5 * 60 * 1000,
+  CANDIDATES_EXHAUSTED: 5 * 60 * 1000,
+  SERIALIZATION_RETRY: 60 * 1000,
+  SERIALIZATION_RETRY_EXHAUSTED: 60 * 1000,
+};
+
+async function getFirstAdminUserId(
+  tx: Prisma.TransactionClient
+): Promise<number> {
+  const admin = await tx.user.findFirst({
+    where: {
+      role: "ADMIN",
+    },
+    orderBy: {
+      id: "asc",
+    },
+    select: {
+      id: true,
+    },
+  });
+
+  if (!admin) {
+    throw new Error(
+      "Tidak ditemukan akun ADMIN untuk menerima notifikasi replacement"
+    );
+  }
+
+  return admin.id;
+}
+
+async function cancelPendingUpcomingOutboxForAssignment(
+  tx: Prisma.TransactionClient,
+  assignmentId: number,
+  excludeEventId: string | null,
+  now: Date
+): Promise<void> {
+  if (excludeEventId) {
+    await tx.$executeRaw`
+      UPDATE OutboxEvent
+      SET
+        status = 'CANCELLED',
+        claimToken = NULL,
+        claimUntil = NULL,
+        nextRetryAt = NULL,
+        updatedAt = ${now}
+      WHERE
+        eventType = 'ASSIGNMENT_UPCOMING'
+        AND status IN ('PENDING', 'RETRY_WAIT')
+        AND eventId <> ${excludeEventId}
+        AND CAST(JSON_UNQUOTE(JSON_EXTRACT(payload, '$.assignmentId')) AS UNSIGNED) = ${assignmentId}
+    `;
+    return;
+  }
+
+  await tx.$executeRaw`
+    UPDATE OutboxEvent
+    SET
+      status = 'CANCELLED',
+      claimToken = NULL,
+      claimUntil = NULL,
+      nextRetryAt = NULL,
+      updatedAt = ${now}
+    WHERE
+      eventType = 'ASSIGNMENT_UPCOMING'
+      AND status IN ('PENDING', 'RETRY_WAIT')
+      AND CAST(JSON_UNQUOTE(JSON_EXTRACT(payload, '$.assignmentId')) AS UNSIGNED) = ${assignmentId}
+  `;
+}
+
+async function markProcessSuperseded(
+  tx: Prisma.TransactionClient,
+  processId: string,
+  assignmentId: number,
+  now: Date
+): Promise<void> {
+  await tx.replacementProcess.update({
+    where: {
+      id: processId,
+    },
+    data: {
+      status: "SUPERSEDED",
+      completedAt: now,
+      nextRetryAt: null,
+      processLockToken: null,
+      processLockUntil: null,
+      technicalRetryMentorId: null,
+      technicalRetryCount: 0,
+      technicalRecoveryPending: false,
+    },
+  });
+
+  await tx.assignment.updateMany({
+    where: {
+      id: assignmentId,
+      replacementOwnerProcessId: processId,
+    },
+    data: {
+      replacementOwnerProcessId: null,
+      replacementLockToken: null,
+      replacementLockUntil: null,
+    },
+  });
+}
+
+function isAssignmentEligibleForReplacement(process: {
+  triggerType: "PERMISSION" | "ACTIVITY_CONFLICT";
+  permissionId: number | null;
+  permission: { id: number; status: string } | null;
+  assignment: {
+    status: string;
+    mentorId: number | null;
+    mentor: { id: number } | null;
+  };
+}): boolean {
+  if (
+    process.assignment.mentorId === null ||
+    process.assignment.mentor === null ||
+    !ACTIVE_REPLACEMENT_ASSIGNMENT_STATUSES.includes(
+      process.assignment.status as (typeof ACTIVE_REPLACEMENT_ASSIGNMENT_STATUSES)[number]
+    )
+  ) {
+    return false;
+  }
+
+  if (process.triggerType === "PERMISSION") {
+    return (
+      process.permissionId !== null &&
+      process.permission !== null &&
+      ["PENDING", "REPLACEMENT_PENDING"].includes(process.permission.status)
+    );
+  }
+
+  return true;
+}
+
+// ======================================================
+// 6. REVALIDATE REPLACEMENT CONTEXT
+// ======================================================
+
+export async function revalidateReplacementContext(
+  input: RevalidateReplacementContextInput,
+  now: Date = new Date()
+): Promise<RevalidateReplacementContextResult> {
+  assertValidProcessLockInput(input);
+
+  return runSerializableTransaction(async (tx) => {
+    const processMeta = await tx.replacementProcess.findUnique({
+      where: {
+        id: input.replacementProcessId,
+      },
+      select: {
+        assignmentId: true,
+      },
+    });
+
+    if (!processMeta) {
+      throw new ReplacementPersistenceError("PROCESS_NOT_FOUND");
+    }
+
+    await tx.$queryRaw<Array<{ id: number }>>`
+      SELECT id
+      FROM Assignment
+      WHERE id = ${processMeta.assignmentId}
+      LIMIT 1
+      FOR UPDATE
+    `;
+
+    await tx.$queryRaw<Array<{ id: string }>>`
+      SELECT id
+      FROM ReplacementProcess
+      WHERE id = ${input.replacementProcessId}
+      LIMIT 1
+      FOR UPDATE
+    `;
+
+    const process = await tx.replacementProcess.findUnique({
+      where: {
+        id: input.replacementProcessId,
+      },
+      select: {
+        id: true,
+        assignmentId: true,
+        permissionId: true,
+        triggerType: true,
+        status: true,
+        processLockToken: true,
+        processLockUntil: true,
+        technicalRetryMentorId: true,
+        permission: {
+          select: {
+            id: true,
+            status: true,
+          },
+        },
+        assignment: {
+          select: {
+            id: true,
+            mentorId: true,
+            startAt: true,
+            endAt: true,
+            status: true,
+            replacementOwnerProcessId: true,
+            replacementLockToken: true,
+            replacementLockUntil: true,
+            student: {
+              select: {
+                id: true,
+                userId: true,
+                user: {
+                  select: {
+                    fullName: true,
+                  },
+                },
+              },
+            },
+            mentor: {
+              select: {
+                id: true,
+                userId: true,
+                user: {
+                  select: {
+                    fullName: true,
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!process) {
+      throw new ReplacementPersistenceError("PROCESS_NOT_FOUND");
+    }
+
+    if (process.status === "SUPERSEDED") {
+      return {
+        status: "SUPERSEDED",
+        assignmentId: process.assignmentId,
+      };
+    }
+
+    if (
+      process.status !== "PROCESSING" ||
+      process.processLockToken !== input.processLockToken ||
+      !process.processLockUntil ||
+      process.processLockUntil <= now
+    ) {
+      return { status: "LOCK_LOST" };
+    }
+
+    if (!process.assignment) {
+      throw new ReplacementPersistenceError("ASSIGNMENT_NOT_FOUND");
+    }
+
+    const assignment = process.assignment;
+
+    if (
+      assignment.replacementOwnerProcessId !== process.id ||
+      !assignment.replacementLockToken ||
+      !assignment.replacementLockUntil ||
+      assignment.replacementLockUntil <= now
+    ) {
+      return { status: "LOCK_LOST" };
+    }
+
+    if (!isAssignmentEligibleForReplacement(process)) {
+      await markProcessSuperseded(tx, process.id, assignment.id, now);
+      return {
+        status: "SUPERSEDED",
+        assignmentId: assignment.id,
+      };
+    }
+
+    const currentMentor = assignment.mentor!;
+
+    return {
+      status: "READY",
+      context: {
+        assignmentId: assignment.id,
+        status: assignment.status,
+        startAt: assignment.startAt,
+        endAt: assignment.endAt,
+        student: {
+          studentId: assignment.student.id,
+          userId: assignment.student.userId,
+          fullName: assignment.student.user.fullName,
+        },
+        currentMentor: {
+          mentorId: currentMentor.id,
+          userId: currentMentor.userId,
+          fullName: currentMentor.user.fullName,
+        },
+        triggerType: process.triggerType,
+        permissionId: process.permissionId,
+        replacementLockToken: assignment.replacementLockToken,
+        technicalRetryMentorId: process.technicalRetryMentorId,
+      },
+    };
+  });
+}
+
+// ======================================================
+// 7. REVALIDATE TECHNICAL RECOVERY CANDIDATE
+// ======================================================
+
+export async function revalidateTechnicalRecoveryCandidate(
+  input: RevalidateTechnicalRecoveryCandidateInput,
+  now: Date = new Date()
+): Promise<RevalidateTechnicalRecoveryCandidateResult> {
+  assertValidProcessLockInput(input);
+
+  if (
+    typeof input.replacementLockToken !== "string" ||
+    !input.replacementLockToken.trim() ||
+    !Number.isInteger(input.assignmentId) ||
+    input.assignmentId <= 0 ||
+    !Number.isInteger(input.mentorId) ||
+    input.mentorId <= 0
+  ) {
+    throw new ReplacementPersistenceError(
+      "INVALID_TECHNICAL_RETRY_INPUT",
+      "Input revalidasi kandidat technical recovery tidak valid"
+    );
+  }
+
+  return runSerializableTransaction(async (tx) => {
+    const process = await getLockedReplacementProcess(tx, input, now);
+
+    if (process.assignment.id !== input.assignmentId) {
+      throw new ReplacementPersistenceError("ASSIGNMENT_NOT_FOUND");
+    }
+
+    validateAssignmentLock(process, input.replacementLockToken, now);
+
+    if (process.technicalRetryMentorId !== input.mentorId) {
+      throw new ReplacementPersistenceError(
+        "TECHNICAL_RETRY_STATE_INVALID",
+        "Kandidat technical recovery tidak sesuai dengan state proses"
+      );
+    }
+
+    const availability = await checkMentorAvailability(
+      tx,
+      input.mentorId,
+      process.assignment
+    );
+
+    if (availability.eligible) {
+      return {
+        status: "ELIGIBLE",
+        mentorId: input.mentorId,
+      };
+    }
+
+    const rejectedReason =
+      "reason" in availability ? availability.reason : "SCHEDULE_CONFLICT";
+
+    const existingAttempt = await tx.replacementattempt.findFirst({
+      where: {
+        replacementProcessId: process.id,
+        mentorId: input.mentorId,
+      },
+      select: {
+        id: true,
+        status: true,
+      },
+    });
+
+    if (!existingAttempt) {
+      await tx.replacementattempt.create({
+        data: {
+          assignmentId: process.assignmentId,
+          permissionId: process.permissionId,
+          replacementProcessId: process.id,
+          mentorId: input.mentorId,
+          status: "REJECTED",
+          respondedAt: now,
+        },
+      });
+    }
+
+    await tx.replacementProcess.update({
+      where: {
+        id: process.id,
+      },
+      data: {
+        technicalRetryMentorId: null,
+        technicalRetryCount: 0,
+        technicalRecoveryPending: false,
+      },
+    });
+
+    return {
+      status: "REJECTED",
+      mentorId: input.mentorId,
+      reason: rejectedReason,
+    };
+  });
+}
+
+// ======================================================
+// 8. SCHEDULE REPLACEMENT RETRY
+// ======================================================
+
+export async function scheduleReplacementRetry(
+  input: ScheduleReplacementRetryInput,
+  now: Date = new Date()
+): Promise<ScheduleReplacementRetryResult> {
+  assertValidProcessLockInput(input);
+
+  const retryDelayMs = RETRY_INTERVAL_BY_REASON_MS[input.reason];
+
+  if (!retryDelayMs) {
+    throw new ReplacementPersistenceError(
+      "INVALID_REPLACEMENT_PROCESS_LOCK_INPUT",
+      "Alasan penjadwalan retry replacement tidak valid"
+    );
+  }
+
+  return runSerializableTransaction(async (tx) => {
+    const process = await getLockedReplacementProcess(tx, input, now);
+
+    if (hasReplacementSearchDeadlinePassed(process.assignment.startAt, now)) {
+      throw new ReplacementPersistenceError("CUTOFF_REACHED");
+    }
+
+    const cutoffAt = getReplacementSearchDeadline(process.assignment.startAt);
+    const nextRetryAt = new Date(
+      Math.min(now.getTime() + retryDelayMs, cutoffAt.getTime())
+    );
+
+    await tx.replacementProcess.update({
+      where: {
+        id: process.id,
+      },
+      data: {
+        status: "RETRY_WAIT",
+        nextRetryAt,
+        processLockToken: null,
+        processLockUntil: null,
+      },
+    });
+
+    await tx.assignment.updateMany({
+      where: {
+        id: process.assignmentId,
+        replacementOwnerProcessId: process.id,
+      },
+      data: {
+        replacementOwnerProcessId: null,
+        replacementLockToken: null,
+        replacementLockUntil: null,
+      },
+    });
+
+    if (process.triggerType === "PERMISSION" && process.permissionId !== null) {
+      await tx.permission.updateMany({
+        where: {
+          id: process.permissionId,
+          status: {
+            in: ["PENDING", "REPLACEMENT_PENDING"],
+          },
+        },
+        data: {
+          processStatus: "SEARCHING",
+        },
+      });
+    }
+
+    return { nextRetryAt };
+  });
+}
+
+// ======================================================
+// 9. TRANSFER ASSIGNMENT MENTOR
+// ======================================================
+
+export async function transferAssignmentMentor(
+  input: TransferAssignmentMentorInput,
+  now: Date = new Date()
+): Promise<TransferAssignmentMentorResult> {
+  assertValidProcessLockInput(input);
+
+  if (
+    typeof input.replacementLockToken !== "string" ||
+    !input.replacementLockToken.trim() ||
+    !Number.isInteger(input.assignmentId) ||
+    input.assignmentId <= 0 ||
+    !Number.isInteger(input.currentMentorId) ||
+    input.currentMentorId <= 0 ||
+    !Number.isInteger(input.replacementMentorId) ||
+    input.replacementMentorId <= 0
+  ) {
+    throw new ReplacementPersistenceError(
+      "INVALID_REPLACEMENT_CANDIDATE_INPUT",
+      "Input transfer mentor replacement tidak valid"
+    );
+  }
+
+  return runSerializableTransaction(async (tx) => {
+    const process = await getLockedReplacementProcess(tx, input, now);
+
+    if (process.assignment.id !== input.assignmentId) {
+      throw new ReplacementPersistenceError("ASSIGNMENT_NOT_FOUND");
+    }
+
+    validateAssignmentLock(process, input.replacementLockToken, now);
+
+    if (
+      process.triggerType !== input.triggerType ||
+      process.permissionId !== input.permissionId
+    ) {
+      throw new ReplacementPersistenceError("TRIGGER_MISMATCH");
+    }
+
+    if (hasReplacementSearchDeadlinePassed(process.assignment.startAt, now)) {
+      throw new ReplacementPersistenceError("CUTOFF_REACHED");
+    }
+
+    const assignment = process.assignment;
+
+    if (
+      assignment.mentorId !== input.currentMentorId ||
+      !assignment.mentor ||
+      !ACTIVE_REPLACEMENT_ASSIGNMENT_STATUSES.includes(
+        assignment.status as (typeof ACTIVE_REPLACEMENT_ASSIGNMENT_STATUSES)[number]
+      )
+    ) {
+      throw new ReplacementPersistenceError("ASSIGNMENT_LOCK_INVALID");
+    }
+
+    if (input.replacementMentorId === input.currentMentorId) {
+      throw new ReplacementPersistenceError(
+        "CANDIDATE_INVALID",
+        "Mentor pengganti tidak boleh sama dengan mentor saat ini"
+      );
+    }
+
+    if (process.candidateSnapshot) {
+      const inSnapshot = process.candidateSnapshot.candidates.some(
+        (candidate) => candidate.mentorId === input.replacementMentorId
+      );
+
+      if (!inSnapshot) {
+        throw new ReplacementPersistenceError(
+          "CANDIDATE_INVALID",
+          "Mentor pengganti tidak termasuk dalam Candidate Snapshot"
+        );
+      }
+    }
+
+    const rejectedAttempt = await tx.replacementattempt.findFirst({
+      where: {
+        replacementProcessId: process.id,
+        mentorId: input.replacementMentorId,
+        status: "REJECTED",
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (rejectedAttempt) {
+      throw new ReplacementPersistenceError(
+        "CANDIDATE_INVALID",
+        "Mentor pengganti sudah pernah ditolak pada proses ini"
+      );
+    }
+
+    const replacementMentor = await tx.mentor.findUnique({
+      where: {
+        id: input.replacementMentorId,
+      },
+      select: {
+        id: true,
+        userId: true,
+        user: {
+          select: {
+            fullName: true,
+          },
+        },
+      },
+    });
+
+    if (!replacementMentor) {
+      throw new ReplacementPersistenceError(
+        "CANDIDATE_INVALID",
+        "Mentor pengganti tidak ditemukan"
+      );
+    }
+
+    const availability = await checkMentorAvailability(
+      tx,
+      input.replacementMentorId,
+      assignment
+    );
+
+    if (!availability.eligible) {
+      throw new ReplacementPersistenceError(
+        "CANDIDATE_INVALID",
+        "Mentor pengganti memiliki konflik jadwal atau assignment"
+      );
+    }
+
+    const permissionConflict = await tx.permission.findFirst({
+      where: {
+        mentorId: input.replacementMentorId,
+        assignmentId: {
+          not: null,
+        },
+        status: {
+          in: ["PENDING", "REPLACEMENT_PENDING"],
+        },
+        startAt: {
+          lt: assignment.endAt,
+        },
+        endAt: {
+          gt: assignment.startAt,
+        },
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (permissionConflict) {
+      throw new ReplacementPersistenceError(
+        "CANDIDATE_INVALID",
+        "Mentor pengganti memiliki pengajuan izin aktif yang bentrok"
+      );
+    }
+
+    const adminUserId = await getFirstAdminUserId(tx);
+
+    const assignmentUpdated = await tx.assignment.updateMany({
+      where: {
+        id: assignment.id,
+        mentorId: input.currentMentorId,
+        replacementOwnerProcessId: process.id,
+        replacementLockToken: input.replacementLockToken,
+      },
+      data: {
+        mentorId: input.replacementMentorId,
+        status: "PENDING",
+        mentorAcceptedAt: null,
+        replacementOwnerProcessId: null,
+        replacementLockToken: null,
+        replacementLockUntil: null,
+      },
+    });
+
+    if (assignmentUpdated.count !== 1) {
+      throw new ReplacementPersistenceError("ASSIGNMENT_LOCK_INVALID");
+    }
+
+    await tx.replacementProcess.update({
+      where: {
+        id: process.id,
+      },
+      data: {
+        status: "REPLACED",
+        completedAt: now,
+        nextRetryAt: null,
+        processLockToken: null,
+        processLockUntil: null,
+        technicalRetryMentorId: null,
+        technicalRetryCount: 0,
+        technicalRecoveryPending: false,
+      },
+    });
+
+    if (input.triggerType === "PERMISSION" && input.permissionId !== null) {
+      await tx.permission.updateMany({
+        where: {
+          id: input.permissionId,
+          status: {
+            in: ["PENDING", "REPLACEMENT_PENDING"],
+          },
+        },
+        data: {
+          status: "APPROVED",
+          processStatus: "COMPLETED",
+          processToken: null,
+        },
+      });
+    }
+
+    await tx.replacementattempt.upsert({
+      where: {
+        replacementProcessId_mentorId: {
+          replacementProcessId: process.id,
+          mentorId: input.replacementMentorId,
+        },
+      },
+      create: {
+        assignmentId: assignment.id,
+        permissionId: process.permissionId,
+        replacementProcessId: process.id,
+        mentorId: input.replacementMentorId,
+        status: "TRANSFERRED",
+        respondedAt: now,
+      },
+      update: {
+        status: "TRANSFERRED",
+        respondedAt: now,
+      },
+    });
+
+    await tx.assignmentMentorHistory.create({
+      data: {
+        assignmentId: assignment.id,
+        oldMentorId: input.currentMentorId,
+        newMentorId: input.replacementMentorId,
+        replacementProcessId: process.id,
+        transferredAt: now,
+      },
+    });
+
+    const oldMentor = assignment.mentor;
+    const studentName = assignment.student.user.fullName;
+    const oldMentorName = oldMentor.user.fullName;
+    const replacementMentorName = replacementMentor.user.fullName;
+
+    await createOutboxEventOnce(
+      {
+        eventId: `REPLACEMENT_COMPLETED:${process.id}`,
+        eventType: "REPLACEMENT_COMPLETED",
+        payload: {
+          assignmentId: assignment.id,
+          triggerType: input.triggerType,
+          recipients: [
+            {
+              userId: oldMentor.userId,
+              templateKey: "REPLACEMENT_COMPLETED_OLD_MENTOR",
+              data: {},
+            },
+            {
+              userId: replacementMentor.userId,
+              templateKey: "REPLACEMENT_COMPLETED_NEW_MENTOR",
+              data: { studentName },
+            },
+            {
+              userId: assignment.student.userId,
+              templateKey: "REPLACEMENT_COMPLETED_STUDENT",
+              data: { replacementMentorName },
+            },
+            {
+              userId: adminUserId,
+              templateKey: "REPLACEMENT_COMPLETED_ADMIN",
+              data: {
+                studentName,
+                oldMentorName,
+                replacementMentorName,
+              },
+            },
+          ],
+        },
+      },
+      tx
+    );
+
+    const upcomingEventId = `ASSIGNMENT_UPCOMING:REPLACEMENT:${process.id}`;
+
+    await cancelPendingUpcomingOutboxForAssignment(
+      tx,
+      assignment.id,
+      upcomingEventId,
+      now
+    );
+
+    await createOutboxEventOnce(
+      {
+        eventId: upcomingEventId,
+        eventType: "ASSIGNMENT_UPCOMING",
+        scheduledAt: new Date(assignment.startAt.getTime() - 60 * 60 * 1000),
+        payload: {
+          assignmentId: assignment.id,
+          recipients: [
+            {
+              userId: assignment.student.userId,
+              templateKey: "ASSIGNMENT_UPCOMING_STUDENT",
+              data: {
+                startAt: assignment.startAt.toISOString(),
+                mentorName: replacementMentorName,
+              },
+            },
+          ],
+        },
+      },
+      tx
+    );
+
+    return {
+      assignmentId: assignment.id,
+      previousMentorId: input.currentMentorId,
+      replacementMentorId: input.replacementMentorId,
+    };
+  });
+}
+
+// ======================================================
+// 10. RELEASE ASSIGNMENT MENTOR WITHOUT REPLACEMENT
+// ======================================================
+
+export async function releaseAssignmentMentorWithoutReplacement(
+  input: ReleaseAssignmentWithoutReplacementInput,
+  now: Date = new Date()
+): Promise<void> {
+  assertValidProcessLockInput(input);
+
+  if (
+    typeof input.replacementLockToken !== "string" ||
+    !input.replacementLockToken.trim() ||
+    !Number.isInteger(input.assignmentId) ||
+    input.assignmentId <= 0 ||
+    !Number.isInteger(input.currentMentorId) ||
+    input.currentMentorId <= 0
+  ) {
+    throw new ReplacementPersistenceError(
+      "INVALID_FINALIZATION_REASON",
+      "Input finalisasi replacement tanpa pengganti tidak valid"
+    );
+  }
+
+  if (
+    input.reason !== "NO_REPLACEMENT_FOUND" &&
+    input.reason !== "MENTOR_SCHEDULE_CONFLICT_NO_REPLACEMENT"
+  ) {
+    throw new ReplacementPersistenceError("INVALID_FINALIZATION_REASON");
+  }
+
+  const expectedReason =
+    input.triggerType === "PERMISSION"
+      ? "NO_REPLACEMENT_FOUND"
+      : "MENTOR_SCHEDULE_CONFLICT_NO_REPLACEMENT";
+
+  if (input.reason !== expectedReason) {
+    throw new ReplacementPersistenceError(
+      "INVALID_UNFULFILLED_REASON_FOR_TRIGGER"
+    );
+  }
+
+  await runSerializableTransaction(async (tx) => {
+    const process = await getLockedReplacementProcess(tx, input, now);
+
+    if (process.assignment.id !== input.assignmentId) {
+      throw new ReplacementPersistenceError("ASSIGNMENT_NOT_FOUND");
+    }
+
+    validateAssignmentLock(process, input.replacementLockToken, now);
+
+    if (
+      process.triggerType !== input.triggerType ||
+      process.permissionId !== input.permissionId
+    ) {
+      throw new ReplacementPersistenceError("TRIGGER_MISMATCH");
+    }
+
+    if (!hasReplacementSearchDeadlinePassed(process.assignment.startAt, now)) {
+      throw new ReplacementPersistenceError("CUTOFF_NOT_REACHED");
+    }
+
+    const assignment = process.assignment;
+
+    if (
+      assignment.mentorId !== input.currentMentorId ||
+      !assignment.mentor ||
+      !ACTIVE_REPLACEMENT_ASSIGNMENT_STATUSES.includes(
+        assignment.status as (typeof ACTIVE_REPLACEMENT_ASSIGNMENT_STATUSES)[number]
+      )
+    ) {
+      throw new ReplacementPersistenceError("ASSIGNMENT_LOCK_INVALID");
+    }
+
+    const adminUserId = await getFirstAdminUserId(tx);
+
+    const assignmentUpdated = await tx.assignment.updateMany({
+      where: {
+        id: assignment.id,
+        mentorId: input.currentMentorId,
+        replacementOwnerProcessId: process.id,
+        replacementLockToken: input.replacementLockToken,
+      },
+      data: {
+        status: "UNFULFILLED",
+        mentorId: null,
+        mentorAcceptedAt: null,
+        unfulfilledReason: input.reason,
+        replacementOwnerProcessId: null,
+        replacementLockToken: null,
+        replacementLockUntil: null,
+      },
+    });
+
+    if (assignmentUpdated.count !== 1) {
+      throw new ReplacementPersistenceError("ASSIGNMENT_LOCK_INVALID");
+    }
+
+    await tx.replacementProcess.update({
+      where: {
+        id: process.id,
+      },
+      data: {
+        status: "RELEASED_WITHOUT_REPLACEMENT",
+        completedAt: now,
+        nextRetryAt: null,
+        processLockToken: null,
+        processLockUntil: null,
+        technicalRetryMentorId: null,
+        technicalRetryCount: 0,
+        technicalRecoveryPending: false,
+      },
+    });
+
+    if (input.triggerType === "PERMISSION" && input.permissionId !== null) {
+      await tx.permission.updateMany({
+        where: {
+          id: input.permissionId,
+          status: {
+            in: ["PENDING", "REPLACEMENT_PENDING"],
+          },
+        },
+        data: {
+          status: "APPROVED_NO_REPLACEMENT",
+          processStatus: "NO_REPLACEMENT",
+          processToken: null,
+        },
+      });
+    }
+
+    await cancelPendingUpcomingOutboxForAssignment(
+      tx,
+      assignment.id,
+      null,
+      now
+    );
+
+    await createOutboxEventOnce(
+      {
+        eventId: `REPLACEMENT_UNFULFILLED:${process.id}`,
+        eventType: "REPLACEMENT_UNFULFILLED",
+        payload: {
+          assignmentId: assignment.id,
+          recipients: [
+            {
+              userId: assignment.mentor.userId,
+              templateKey: "REPLACEMENT_UNFULFILLED_OLD_MENTOR",
+              data: {},
+            },
+            {
+              userId: assignment.student.userId,
+              templateKey: "REPLACEMENT_UNFULFILLED_STUDENT",
+              data: {},
+            },
+            {
+              userId: adminUserId,
+              templateKey: "REPLACEMENT_UNFULFILLED_ADMIN",
+              data: {
+                studentName: assignment.student.user.fullName,
+              },
+            },
+          ],
+        },
+      },
+      tx
+    );
+  });
+}
+
+// ======================================================
+// 11. WORKER CLAIM, DUE POLLING, & CLAIM RECOVERY
+// ======================================================
+
+export type DueReplacementProcess = {
+  replacementProcessId: string;
+  assignmentId: number;
+  triggerType: "PERMISSION" | "ACTIVITY_CONFLICT";
+  status: "PENDING" | "PROCESSING" | "RETRY_WAIT";
+  nextRetryAt: Date | null;
+  processLockUntil: Date | null;
+  startAt: Date;
+  cutoffReached: boolean;
+};
+
+export type ClaimReplacementProcessInput = {
+  replacementProcessId: string;
+  lockDurationMs: number;
+  now?: Date;
+};
+
+export type ClaimReplacementProcessResult =
+  | {
+      claimed: true;
+      task: {
+        kind: "RETRY" | "CUTOFF";
+        input: {
+          replacementProcessId: string;
+          processLockToken: string;
+        };
+      };
+      assignmentId: number;
+      replacementLockToken: string;
+      lockUntil: Date;
+    }
+  | {
+      claimed: false;
+      reason:
+        | "NOT_FOUND"
+        | "ALREADY_COMPLETED"
+        | "ALREADY_CLAIMED"
+        | "ASSIGNMENT_LOCKED_BY_OTHER_PROCESS"
+        | "NOT_DUE";
+    };
+
+export async function getDueReplacementProcesses(
+  input: { limit?: number; now?: Date } = {}
+): Promise<DueReplacementProcess[]> {
+  const limit = input.limit ?? 50;
+  const now = input.now ?? new Date();
+
+  if (
+    !Number.isInteger(limit) ||
+    limit <= 0 ||
+    limit > 500 ||
+    !(now instanceof Date) ||
+    Number.isNaN(now.getTime())
+  ) {
+    throw new ReplacementPersistenceError(
+      "INVALID_REPLACEMENT_PROCESS_LOCK_INPUT",
+      "Limit atau waktu pengambilan replacement process tidak valid"
+    );
+  }
+
+  const cutoffBoundary = new Date(now.getTime() + 15 * 60 * 1000);
+
+  const rows = await prisma.$queryRaw<
+    Array<{
+      replacementProcessId: string;
+      assignmentId: number;
+      triggerType: "PERMISSION" | "ACTIVITY_CONFLICT";
+      status: "PENDING" | "PROCESSING" | "RETRY_WAIT";
+      nextRetryAt: Date | null;
+      processLockUntil: Date | null;
+      startAt: Date;
+    }>
+  >`
+    SELECT
+      p.id AS replacementProcessId,
+      p.assignmentId AS assignmentId,
+      p.triggerType AS triggerType,
+      p.status AS status,
+      p.nextRetryAt AS nextRetryAt,
+      p.processLockUntil AS processLockUntil,
+      a.startAt AS startAt
+    FROM ReplacementProcess AS p
+    INNER JOIN Assignment AS a
+      ON a.id = p.assignmentId
+    WHERE
+      (
+        (
+          p.status = 'PENDING'
+          AND (p.nextRetryAt IS NULL OR p.nextRetryAt <= ${now})
+        )
+        OR (
+          p.status = 'RETRY_WAIT'
+          AND p.nextRetryAt IS NOT NULL
+          AND p.nextRetryAt <= ${now}
+        )
+        OR (
+          p.status IN ('PENDING', 'RETRY_WAIT')
+          AND a.startAt <= ${cutoffBoundary}
+        )
+        OR (
+          p.status = 'PROCESSING'
+          AND (p.processLockUntil IS NULL OR p.processLockUntil <= ${now})
+        )
+      )
+      AND (
+        a.replacementOwnerProcessId IS NULL
+        OR a.replacementOwnerProcessId = p.id
+        OR a.replacementLockUntil IS NULL
+        OR a.replacementLockUntil <= ${now}
+      )
+    ORDER BY
+      a.startAt ASC,
+      p.createdAt ASC
+    LIMIT ${limit}
+  `;
+
+  return rows.map((row) => ({
+    ...row,
+    cutoffReached: hasReplacementSearchDeadlinePassed(new Date(row.startAt), now),
+  }));
+}
+
+export async function claimReplacementProcess(
+  input: ClaimReplacementProcessInput
+): Promise<ClaimReplacementProcessResult> {
+  const now = input.now ?? new Date();
+
+  if (
+    typeof input.replacementProcessId !== "string" ||
+    !input.replacementProcessId.trim() ||
+    !Number.isInteger(input.lockDurationMs) ||
+    input.lockDurationMs <= 0 ||
+    !(now instanceof Date) ||
+    Number.isNaN(now.getTime())
+  ) {
+    throw new ReplacementPersistenceError(
+      "INVALID_REPLACEMENT_PROCESS_LOCK_INPUT",
+      "Input claim ReplacementProcess tidak valid"
+    );
+  }
+
+  const lockUntil = new Date(now.getTime() + input.lockDurationMs);
+
+  return runSerializableTransaction(async (tx) => {
+    const processMeta = await tx.replacementProcess.findUnique({
+      where: {
+        id: input.replacementProcessId,
+      },
+      select: {
+        assignmentId: true,
+      },
+    });
+
+    if (!processMeta) {
+      return { claimed: false, reason: "NOT_FOUND" };
+    }
+
+    const assignmentRows = await tx.$queryRaw<
+      Array<{
+        id: number;
+        startAt: Date | string;
+        replacementOwnerProcessId: string | null;
+        replacementLockUntil: Date | string | null;
+      }>
+    >`
+      SELECT
+        id,
+        startAt,
+        replacementOwnerProcessId,
+        replacementLockUntil
+      FROM Assignment
+      WHERE id = ${processMeta.assignmentId}
+      LIMIT 1
+      FOR UPDATE
+    `;
+
+    const processRows = await tx.$queryRaw<
+      Array<{
+        id: string;
+        assignmentId: number;
+        status: string;
+        nextRetryAt: Date | string | null;
+        processLockUntil: Date | string | null;
+      }>
+    >`
+      SELECT
+        id,
+        assignmentId,
+        status,
+        nextRetryAt,
+        processLockUntil
+      FROM ReplacementProcess
+      WHERE id = ${input.replacementProcessId}
+      LIMIT 1
+      FOR UPDATE
+    `;
+
+    const assignment = assignmentRows[0];
+    const process = processRows[0];
+
+    if (!assignment || !process) {
+      return { claimed: false, reason: "NOT_FOUND" };
+    }
+
+    if (
+      TERMINAL_REPLACEMENT_PROCESS_STATUSES.includes(
+        process.status as (typeof TERMINAL_REPLACEMENT_PROCESS_STATUSES)[number]
+      )
+    ) {
+      return { claimed: false, reason: "ALREADY_COMPLETED" };
+    }
+
+    const currentProcessLockUntil = process.processLockUntil
+      ? new Date(process.processLockUntil)
+      : null;
+
+    if (
+      process.status === "PROCESSING" &&
+      currentProcessLockUntil !== null &&
+      currentProcessLockUntil > now
+    ) {
+      return { claimed: false, reason: "ALREADY_CLAIMED" };
+    }
+
+    const currentAssignmentLockUntil = assignment.replacementLockUntil
+      ? new Date(assignment.replacementLockUntil)
+      : null;
+
+    if (
+      assignment.replacementOwnerProcessId !== null &&
+      assignment.replacementOwnerProcessId !== process.id &&
+      currentAssignmentLockUntil !== null &&
+      currentAssignmentLockUntil > now
+    ) {
+      return { claimed: false, reason: "ASSIGNMENT_LOCKED_BY_OTHER_PROCESS" };
+    }
+
+    const assignmentStartAt = new Date(assignment.startAt);
+    const cutoffReached = hasReplacementSearchDeadlinePassed(
+      assignmentStartAt,
+      now
+    );
+
+    const nextRetryAt = process.nextRetryAt
+      ? new Date(process.nextRetryAt)
+      : null;
+
+    const pendingDue =
+      process.status === "PENDING" &&
+      (nextRetryAt === null || nextRetryAt <= now);
+
+    const retryDue =
+      process.status === "RETRY_WAIT" &&
+      nextRetryAt !== null &&
+      nextRetryAt <= now;
+
+    const cutoffDue =
+      (process.status === "PENDING" || process.status === "RETRY_WAIT") &&
+      cutoffReached;
+
+    const staleClaim =
+      process.status === "PROCESSING" &&
+      (currentProcessLockUntil === null || currentProcessLockUntil <= now);
+
+    if (!pendingDue && !retryDue && !cutoffDue && !staleClaim) {
+      return { claimed: false, reason: "NOT_DUE" };
+    }
+
+    const processLockToken = randomUUID();
+    const replacementLockToken = randomUUID();
+
+    await tx.replacementProcess.update({
+      where: {
+        id: process.id,
+      },
+      data: {
+        status: "PROCESSING",
+        processLockToken,
+        processLockUntil: lockUntil,
+        nextRetryAt: null,
+      },
+    });
+
+    await tx.assignment.update({
+      where: {
+        id: assignment.id,
+      },
+      data: {
+        replacementOwnerProcessId: process.id,
+        replacementLockToken,
+        replacementLockUntil: lockUntil,
+      },
+    });
+
+    return {
+      claimed: true,
+      task: {
+        kind: cutoffReached ? "CUTOFF" : "RETRY",
+        input: {
+          replacementProcessId: process.id,
+          processLockToken,
+        },
+      },
+      assignmentId: assignment.id,
+      replacementLockToken,
+      lockUntil,
+    };
+  });
+}
+
+export async function releaseReplacementProcessClaim(input: {
+  replacementProcessId: string;
+  processLockToken: string;
+  retryDelayMs?: number;
+  now?: Date;
+}): Promise<"RELEASED" | "CLAIM_LOST" | "ALREADY_COMPLETED"> {
+  assertValidProcessLockInput(input);
+
+  const now = input.now ?? new Date();
+  const retryDelayMs = input.retryDelayMs ?? 30_000;
+
+  return runSerializableTransaction(async (tx) => {
+    const processMeta = await tx.replacementProcess.findUnique({
+      where: {
+        id: input.replacementProcessId,
+      },
+      select: {
+        assignmentId: true,
+      },
+    });
+
+    if (!processMeta) {
+      return "CLAIM_LOST";
+    }
+
+    await tx.$queryRaw<Array<{ id: number }>>`
+      SELECT id
+      FROM Assignment
+      WHERE id = ${processMeta.assignmentId}
+      LIMIT 1
+      FOR UPDATE
+    `;
+
+    const processRows = await tx.$queryRaw<
+      Array<{
+        id: string;
+        status: string;
+        processLockToken: string | null;
+      }>
+    >`
+      SELECT id, status, processLockToken
+      FROM ReplacementProcess
+      WHERE id = ${input.replacementProcessId}
+      LIMIT 1
+      FOR UPDATE
+    `;
+
+    const process = processRows[0];
+
+    if (!process) {
+      return "CLAIM_LOST";
+    }
+
+    if (
+      TERMINAL_REPLACEMENT_PROCESS_STATUSES.includes(
+        process.status as (typeof TERMINAL_REPLACEMENT_PROCESS_STATUSES)[number]
+      )
+    ) {
+      return "ALREADY_COMPLETED";
+    }
+
+    if (
+      process.status !== "PROCESSING" ||
+      process.processLockToken !== input.processLockToken
+    ) {
+      return "CLAIM_LOST";
+    }
+
+    await tx.replacementProcess.update({
+      where: {
+        id: process.id,
+      },
+      data: {
+        status: "RETRY_WAIT",
+        nextRetryAt: new Date(now.getTime() + retryDelayMs),
+        processLockToken: null,
+        processLockUntil: null,
+      },
+    });
+
+    await tx.assignment.updateMany({
+      where: {
+        id: processMeta.assignmentId,
+        replacementOwnerProcessId: process.id,
+      },
+      data: {
+        replacementOwnerProcessId: null,
+        replacementLockToken: null,
+        replacementLockUntil: null,
+      },
+    });
+
+    return "RELEASED";
   });
 }

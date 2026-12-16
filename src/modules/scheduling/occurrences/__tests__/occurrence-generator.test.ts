@@ -24,7 +24,7 @@ test("menghasilkan occurrence untuk minggu berikutnya", () => {
       {
         id: 11,
         studentId: 1,
-        dayOfWeek: 0,
+        dayOfWeek: 5,
         startTime: "10:00",
         endTime: "11:00",
         location: "Ruang B",
@@ -46,12 +46,12 @@ test("menghasilkan occurrence untuk minggu berikutnya", () => {
 
   assert.equal(
     results[1].occurrenceDate.toISOString(),
-    "2026-12-20T00:00:00.000Z",
+    "2026-12-18T00:00:00.000Z",
   );
 
   assert.equal(
     results[1].startAt.toISOString(),
-    "2026-12-20T03:00:00.000Z",
+    "2026-12-18T03:00:00.000Z",
   );
 });
 
@@ -61,7 +61,7 @@ test("tidak menghasilkan occurrence di luar periode semester", () => {
     {
       id: 1,
       startDate: new Date("2026-12-15T00:00:00.000Z"),
-      endDate: new Date("2026-12-19T00:00:00.000Z"),
+      endDate: new Date("2026-12-17T00:00:00.000Z"),
     },
     [
       {
@@ -75,7 +75,7 @@ test("tidak menghasilkan occurrence di luar periode semester", () => {
       {
         id: 11,
         studentId: 1,
-        dayOfWeek: 0,
+        dayOfWeek: 5,
         startTime: "10:00",
         endTime: "11:00",
         location: null,
@@ -134,35 +134,29 @@ test("menolak waktu selesai yang lebih awal dari waktu mulai", () => {
 
 
 
-test("menghasilkan occurrence pada hari Sabtu dan Minggu", () => {
-  const results = generateWeeklyOccurrenceCandidates(
-    new Date("2026-12-13T03:00:00.000Z"),
-    {
-      id: 1,
-      startDate: new Date("2026-12-01T00:00:00.000Z"),
-      endDate: new Date("2027-01-31T00:00:00.000Z"),
-    },
-    [
-      {
-        id: 12,
-        studentId: 1,
-        dayOfWeek: 6,
-        startTime: "08:00",
-        endTime: "09:00",
-        location: null,
-      },
-      {
-        id: 13,
-        studentId: 1,
-        dayOfWeek: 0,
-        startTime: "10:00",
-        endTime: "11:00",
-        location: null,
-      },
-    ],
-  );
-
-  assert.equal(results.length, 2);
+test("menolak jadwal hari Sabtu dan Minggu (aturan Senin-Jumat)", () => {
+  for (const weekendDay of [0, 6]) {
+    assert.throws(() => {
+      generateWeeklyOccurrenceCandidates(
+        new Date("2026-12-13T03:00:00.000Z"),
+        {
+          id: 1,
+          startDate: new Date("2026-12-01T00:00:00.000Z"),
+          endDate: new Date("2027-01-31T00:00:00.000Z"),
+        },
+        [
+          {
+            id: 12,
+            studentId: 1,
+            dayOfWeek: weekendDay,
+            startTime: "08:00",
+            endTime: "09:00",
+            location: null,
+          },
+        ],
+      );
+    }, /Hari jadwal kuliah tidak valid/);
+  }
 });
 
 test("menghasilkan occurrence hanya dalam rentang semester", () => {
@@ -197,7 +191,7 @@ test("menghasilkan occurrence hanya dalam rentang semester", () => {
 });
 
 
-test("menolak dayOfWeek di luar rentang 0 sampai 6", () => {
+test("menolak dayOfWeek di luar rentang 1 sampai 5", () => {
   assert.throws(() => {
     generateWeeklyOccurrenceCandidates(
       new Date("2026-12-13T03:00:00.000Z"),

@@ -1,4 +1,4 @@
-﻿import { describe, it } from "node:test";
+import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
 import {
@@ -24,7 +24,7 @@ const schedule = {
 };
 
 const validPayload: ScheduleChangeRequestedPayload = {
-  scheduleChangeEventId: "123e4567-e89b-12d3-a456-426614174000",
+  scheduleChangeEventId: "SC:123e4567e89b12d3a456426614174000",
   mentorId: 12,
   classScheduleId: 45,
   action: "CREATED",
@@ -46,8 +46,7 @@ function createEvent(
 ): ClaimedScheduleChangeEvent {
   return {
     id: "outbox-1",
-    eventId:
-      `${SCHEDULE_CHANGE_EVENT_TYPE}:${validPayload.scheduleChangeEventId}`,
+    eventId: validPayload.scheduleChangeEventId,
     eventType: SCHEDULE_CHANGE_EVENT_TYPE,
     payload: validPayload,
     claimToken: "claim-token-1",
@@ -97,6 +96,7 @@ function createReplacementResult(
     case "SUPERSEDED":
       return {
         outcome,
+        replacementProcessId: null,
         assignmentId,
         triggerEventId,
       };
@@ -116,9 +116,12 @@ function createMockPersistence(
     createActivityConflictReplacementProcessOnce: async (input) =>
       createReplacementResult(input.assignmentId),
 
-    completeOutboxEvent: async () => "COMPLETED",
+    completeOutboxEvent: async () => ({ outcome: "COMPLETED" }),
 
-    failOutboxEvent: async () => "RETRY_SCHEDULED",
+    failOutboxEvent: async () => ({
+      outcome: "RETRY_SCHEDULED",
+      nextRetryAt: new Date(testNow.getTime() + 60_000),
+    }),
 
     ...overrides,
   };
@@ -251,7 +254,7 @@ describe("Schedule Change Processor", () => {
         completeCalled = true;
         assert.equal(input.eventId, createEvent().eventId);
         assert.deepEqual(input.notifications, []);
-        return "COMPLETED";
+        return { outcome: "COMPLETED" };
       },
     });
 
@@ -299,7 +302,7 @@ describe("Schedule Change Processor", () => {
 
       completeOutboxEvent: async () => {
         completeCalled = true;
-        return "COMPLETED";
+        return { outcome: "COMPLETED" };
       },
     });
 
@@ -363,7 +366,7 @@ describe("Schedule Change Processor", () => {
       getActivityConflictAssignmentCandidates: async () => [],
       completeOutboxEvent: async () => {
         completeCalled = true;
-        return "COMPLETED";
+        return { outcome: "COMPLETED" };
       },
     });
 
@@ -389,7 +392,10 @@ describe("Schedule Change Processor", () => {
 
       failOutboxEvent: async (input) => {
         failures.push(input);
-        return "RETRY_SCHEDULED";
+        return {
+          outcome: "RETRY_SCHEDULED",
+          nextRetryAt: new Date(testNow.getTime() + 30_000),
+        };
       },
     });
 
@@ -434,7 +440,7 @@ describe("Schedule Change Processor", () => {
 
       failOutboxEvent: async (input) => {
         failures.push(input);
-        return "FAILED";
+        return { outcome: "FAILED" };
       },
     });
 
@@ -491,12 +497,14 @@ describe("Schedule Change Processor", () => {
     ];
 
     const persistence = createMockPersistence({
-      claimOutboxEvents: async () => {
+      claimOutboxEvents: async (input) => {
         claimCount++;
+        const baseNow = input.now ?? testNow;
 
         return [
           createEvent({
             attemptCount: claimCount,
+            claimUntil: new Date(baseNow.getTime() + 60_000),
           }),
         ];
       },
@@ -531,12 +539,15 @@ describe("Schedule Change Processor", () => {
 
       failOutboxEvent: async () => {
         retryCalls++;
-        return "RETRY_SCHEDULED";
+        return {
+          outcome: "RETRY_SCHEDULED",
+          nextRetryAt: new Date(testNow.getTime() + 60_000),
+        };
       },
 
       completeOutboxEvent: async () => {
         completeCalls++;
-        return "COMPLETED";
+        return { outcome: "COMPLETED" };
       },
     });
 
@@ -563,6 +574,44 @@ describe("Schedule Change Processor", () => {
     assert.equal(retryCalls, 1);
     assert.equal(completeCalls, 1);
   });
+  it("tidak menyelesaikan atau menggagalkan Outbox jika lease claim sudah kedaluwarsa", async () => {
+    let completeCalled = false;
+    let failCalled = false;
+    let candidateQueryCalled = false;
+
+    const persistence = createMockPersistence({
+      claimOutboxEvents: async () => [
+        createEvent({
+          claimUntil: new Date(testNow.getTime() - 1_000),
+        }),
+      ],
+      getActivityConflictAssignmentCandidates: async () => {
+        candidateQueryCalled = true;
+        return [candidate];
+      },
+      completeOutboxEvent: async () => {
+        completeCalled = true;
+        return { outcome: "COMPLETED" };
+      },
+      failOutboxEvent: async () => {
+        failCalled = true;
+        return { outcome: "FAILED" };
+      },
+    });
+
+    const result = await runScheduleChangeProcessor(persistence, {
+      now: testNow,
+    });
+
+    assert.equal(result.claimLostEvents, 1);
+    assert.equal(result.completedEvents, 0);
+    assert.equal(result.failedEvents, 0);
+    assert.equal(result.retriedEvents, 0);
+    assert.equal(candidateQueryCalled, false);
+    assert.equal(completeCalled, false);
+    assert.equal(failCalled, false);
+  });
+
   it("mengembalikan error jika limit tidak valid", async () => {
     const persistence = createMockPersistence();
 

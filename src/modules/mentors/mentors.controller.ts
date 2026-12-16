@@ -1,4 +1,4 @@
-
+﻿
 import { Request, Response } from "express";
 import { getAuthUser } from "../../middleware/authGuard";
 import { sendSuccess } from "../../utils/response";
@@ -8,7 +8,8 @@ import { parsePagination } from "../../utils/pagination";
 import {
   getMentorProfileByUserId,
   listMentors,
-  getMentorDetailById,
+  getMentorDetailById,
+  getMentorSchedulesById,
   updateMentorProfile,
 } from "./mentors.service";
 
@@ -63,4 +64,25 @@ export async function adminGetMentor(req: Request, res: Response) {
   }
   const mentor = await getMentorDetailById(id);
   return sendSuccess(res, mentor, "Detail pendamping berhasil diambil");
+}
+
+
+// Mengambil jadwal kuliah pendamping untuk Admin
+export async function adminGetMentorSchedules(
+  req: Request,
+  res: Response
+) {
+  const mentorId = Number(req.params.id);
+
+  if (!Number.isInteger(mentorId) || mentorId < 1) {
+    throw new AppError(400, "id tidak valid");
+  }
+
+  const schedules = await getMentorSchedulesById(mentorId);
+
+  return sendSuccess(
+    res,
+    schedules,
+    "Jadwal kuliah pendamping berhasil diambil"
+  );
 }

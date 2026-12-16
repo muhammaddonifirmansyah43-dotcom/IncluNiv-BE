@@ -176,3 +176,32 @@ export async function updateMentorProfile(
 
   return getMentorProfileByUserId(userId);
 }
+
+// Mengambil jadwal kuliah pendamping untuk Admin
+export async function getMentorSchedulesById(mentorId: number) {
+  const mentor = await prisma.mentor.findUnique({
+    where: { id: mentorId },
+    select: { userId: true },
+  });
+
+  if (!mentor) {
+    throw new AppError(404, "Pendamping tidak ditemukan");
+  }
+
+  return prisma.classschedule.findMany({
+    where: { userId: mentor.userId },
+    orderBy: [
+      { dayOfWeek: "asc" },
+      { startTime: "asc" },
+    ],
+    select: {
+      id: true,
+      courseName: true,
+      dayOfWeek: true,
+      startTime: true,
+      endTime: true,
+      location: true,
+      createdAt: true,
+    },
+  });
+}

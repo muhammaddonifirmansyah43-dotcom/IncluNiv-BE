@@ -231,8 +231,8 @@ function validateMentorScheduleData(data: MentorScheduleData): void {
     typeof data.courseName !== "string" ||
     !data.courseName.trim() ||
     !Number.isInteger(data.dayOfWeek) ||
-    data.dayOfWeek < 0 ||
-    data.dayOfWeek > 6 ||
+    data.dayOfWeek < 1 ||
+    data.dayOfWeek > 5 ||
     typeof data.startTime !== "string" ||
     !timePattern.test(data.startTime) ||
     typeof data.endTime !== "string" ||

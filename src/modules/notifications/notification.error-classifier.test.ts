@@ -1,4 +1,4 @@
-﻿import test from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
@@ -107,4 +107,39 @@ test("kode error dengan spasi di sekelilingnya tetap dikenali", () => {
   assert.equal(result.category, "TRANSIENT");
   assert.equal(result.retryable, true);
   assert.equal(result.errorCode, "ECONNRESET");
+});
+
+test("kode error transient Prisma dan MySQL diklasifikasikan TRANSIENT", () => {
+  const dbTransientCodes = [
+    "P1001",
+    "P1002",
+    "P1008",
+    "P1017",
+    "P2024",
+    "P2034",
+    "ER_LOCK_DEADLOCK",
+    "ER_LOCK_WAIT_TIMEOUT",
+    "ER_CON_COUNT_ERROR",
+  ];
+
+  for (const code of dbTransientCodes) {
+    const result = classifyNotificationError({ code });
+
+    assert.deepEqual(result, {
+      category: "TRANSIENT",
+      retryable: true,
+      errorCode: code,
+      reason: "TEMPORARY_OPERATIONAL_ERROR",
+    });
+  }
+});
+
+test("kode error Prisma non-transient tetap diklasifikasikan UNKNOWN", () => {
+  for (const code of ["P2002", "P2025", "P2003"]) {
+    const result = classifyNotificationError({ code });
+
+    assert.equal(result.category, "UNKNOWN");
+    assert.equal(result.retryable, null);
+    assert.equal(result.errorCode, code);
+  }
 });

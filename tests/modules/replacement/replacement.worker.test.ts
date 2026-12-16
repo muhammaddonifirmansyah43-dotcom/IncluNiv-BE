@@ -1,4 +1,4 @@
-﻿import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const {
   handleReplacementRetryMock,
@@ -15,11 +15,16 @@ vi.mock("../../../src/modules/replacement/replacement.orchestrator", () => ({
 
 import {
   processClaimedReplacementTask,
+  runReplacementWorker,
 } from "../../../src/modules/replacement/replacement.worker";
 
 import type {
   ClaimedReplacementTask,
+  DueReplacementProcessSummary,
+  ReplacementWorkerPersistence,
 } from "../../../src/modules/replacement/replacement.worker";
+
+import { startReplacementScheduler } from "../../../src/modules/replacement/replacement.scheduler";
 
 import type {
   ReplacementOrchestratorDependencies,
@@ -218,5 +223,227 @@ describe("Replacement Worker", () => {
     await expect(
       processClaimedReplacementTask(task, dependencies),
     ).rejects.toThrow("Simulated cutoff error");
+  });
+});
+
+function createWorkerPersistenceMock(
+  dueProcesses: DueReplacementProcessSummary[] = [],
+  overrides: Partial<ReplacementWorkerPersistence> = {},
+): ReplacementWorkerPersistence {
+  return {
+    getDueReplacementProcesses: vi.fn().mockResolvedValue(dueProcesses),
+    claimReplacementProcess: vi.fn().mockResolvedValue({
+      claimed: true,
+      task: {
+        kind: "RETRY",
+        input: {
+          replacementProcessId: "process-1",
+          processLockToken: "lock-1",
+        },
+      },
+      assignmentId: 101,
+      replacementLockToken: "assign-lock-1",
+      lockUntil: new Date("2026-12-16T02:05:00.000Z"),
+    }),
+    releaseReplacementProcessClaim: vi.fn().mockResolvedValue("RELEASED"),
+    ...overrides,
+  };
+}
+
+describe("runReplacementWorker()", () => {
+  const dueRetry: DueReplacementProcessSummary = {
+    replacementProcessId: "process-1",
+    assignmentId: 101,
+    triggerType: "PERMISSION",
+    status: "PENDING",
+    nextRetryAt: null,
+    processLockUntil: null,
+    startAt: new Date("2026-12-16T05:00:00.000Z"),
+    cutoffReached: false,
+  };
+
+  it("mengembalikan COMPLETED dengan nol proses jika tidak ada task due", async () => {
+    const workerPersistence = createWorkerPersistenceMock([]);
+
+    const result = await runReplacementWorker(workerPersistence, dependencies, {
+      now: new Date("2026-12-16T02:00:00.000Z"),
+    });
+
+    expect(result).toEqual({
+      status: "COMPLETED",
+      totalDue: 0,
+      claimed: 0,
+      replaced: 0,
+      waitingForRetry: 0,
+      releasedWithoutReplacement: 0,
+      superseded: 0,
+      lockLost: 0,
+      waitingForCutoff: 0,
+      skipped: 0,
+      failed: 0,
+      errors: [],
+    });
+  });
+
+  it("melakukan claim task RETRY dan menghitung hasil REPLACED", async () => {
+    const workerPersistence = createWorkerPersistenceMock([dueRetry]);
+
+    const result = await runReplacementWorker(workerPersistence, dependencies, {
+      limit: 10,
+      lockDurationMs: 60_000,
+      now: new Date("2026-12-16T02:00:00.000Z"),
+    });
+
+    expect(result.claimed).toBe(1);
+    expect(result.replaced).toBe(1);
+    expect(result.failed).toBe(0);
+    expect(workerPersistence.releaseReplacementProcessClaim).not.toHaveBeenCalled();
+  });
+
+  it("melakukan claim task CUTOFF dan menghitung hasil RELEASED_WITHOUT_REPLACEMENT", async () => {
+    const dueCutoff: DueReplacementProcessSummary = {
+      ...dueRetry,
+      replacementProcessId: "process-456",
+      cutoffReached: true,
+    };
+
+    const workerPersistence = createWorkerPersistenceMock([dueCutoff], {
+      claimReplacementProcess: vi.fn().mockResolvedValue({
+        claimed: true,
+        task: {
+          kind: "CUTOFF",
+          input: {
+            replacementProcessId: "process-456",
+            processLockToken: "lock-456",
+          },
+        },
+        assignmentId: 102,
+        replacementLockToken: "assign-lock-456",
+        lockUntil: new Date("2026-12-16T02:05:00.000Z"),
+      }),
+    });
+
+    const result = await runReplacementWorker(workerPersistence, dependencies, {
+      now: new Date("2026-12-16T02:00:00.000Z"),
+    });
+
+    expect(result.claimed).toBe(1);
+    expect(result.releasedWithoutReplacement).toBe(1);
+    expect(handleReplacementCutoffMock).toHaveBeenCalledOnce();
+  });
+
+  it("melewati proses jika claim ditolak worker lain", async () => {
+    const workerPersistence = createWorkerPersistenceMock([dueRetry], {
+      claimReplacementProcess: vi.fn().mockResolvedValue({
+        claimed: false,
+        reason: "ALREADY_CLAIMED",
+      }),
+    });
+
+    const result = await runReplacementWorker(workerPersistence, dependencies, {
+      now: new Date("2026-12-16T02:00:00.000Z"),
+    });
+
+    expect(result.claimed).toBe(0);
+    expect(result.skipped).toBe(1);
+    expect(handleReplacementRetryMock).not.toHaveBeenCalled();
+  });
+
+  it("melepaskan claim jika Orchestrator melempar error", async () => {
+    handleReplacementRetryMock.mockRejectedValue(new Error("DB transient failure"));
+
+    const workerPersistence = createWorkerPersistenceMock([dueRetry]);
+
+    const result = await runReplacementWorker(workerPersistence, dependencies, {
+      now: new Date("2026-12-16T02:00:00.000Z"),
+    });
+
+    expect(result.claimed).toBe(1);
+    expect(result.failed).toBe(1);
+    expect(result.errors).toHaveLength(1);
+    expect(workerPersistence.releaseReplacementProcessClaim).toHaveBeenCalledWith(
+      expect.objectContaining({
+        replacementProcessId: "process-1",
+        processLockToken: "lock-1",
+      }),
+    );
+  });
+
+  it("melepaskan claim jika outcome WAITING_FOR_CUTOFF", async () => {
+    handleReplacementCutoffMock.mockResolvedValue({
+      status: "WAITING_FOR_CUTOFF",
+    });
+
+    const workerPersistence = createWorkerPersistenceMock([dueRetry], {
+      claimReplacementProcess: vi.fn().mockResolvedValue({
+        claimed: true,
+        task: {
+          kind: "CUTOFF",
+          input: {
+            replacementProcessId: "process-1",
+            processLockToken: "lock-1",
+          },
+        },
+        assignmentId: 101,
+        replacementLockToken: "assign-lock-1",
+        lockUntil: new Date("2026-12-16T02:05:00.000Z"),
+      }),
+    });
+
+    const result = await runReplacementWorker(workerPersistence, dependencies, {
+      now: new Date("2026-12-16T02:00:00.000Z"),
+    });
+
+    expect(result.waitingForCutoff).toBe(1);
+    expect(workerPersistence.releaseReplacementProcessClaim).toHaveBeenCalledOnce();
+  });
+
+  it("menolak limit dan lockDurationMs tidak valid", async () => {
+    const workerPersistence = createWorkerPersistenceMock([]);
+
+    await expect(
+      runReplacementWorker(workerPersistence, dependencies, { limit: 0 }),
+    ).rejects.toThrow(RangeError);
+
+    await expect(
+      runReplacementWorker(workerPersistence, dependencies, { lockDurationMs: 0 }),
+    ).rejects.toThrow(RangeError);
+  });
+});
+
+describe("startReplacementScheduler()", () => {
+  it("menjalankan worker dan dapat dihentikan dengan stop()", async () => {
+    vi.useFakeTimers();
+    const runner = vi.fn().mockResolvedValue({
+      status: "COMPLETED",
+      totalDue: 0,
+      claimed: 0,
+      replaced: 0,
+      waitingForRetry: 0,
+      releasedWithoutReplacement: 0,
+      superseded: 0,
+      lockLost: 0,
+      waitingForCutoff: 0,
+      skipped: 0,
+      failed: 0,
+      errors: [],
+    });
+
+    const stop = startReplacementScheduler(runner, {
+      pollIntervalMs: 1000,
+      runImmediately: true,
+    });
+
+    await vi.advanceTimersByTimeAsync(0);
+    expect(runner).toHaveBeenCalledTimes(1);
+
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(runner).toHaveBeenCalledTimes(2);
+
+    stop();
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(runner).toHaveBeenCalledTimes(2);
+
+    vi.useRealTimers();
   });
 });

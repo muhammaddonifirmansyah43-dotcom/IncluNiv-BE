@@ -1,12 +1,14 @@
-﻿import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   createReplacementCandidatePersistenceAdapter,
+  createReplacementPersistenceAdapter,
 } from "../../../src/modules/replacement/replacement.persistence.adapter";
 
 import type {
   ReplacementCandidatePersistenceOperations,
 } from "../../../src/modules/replacement/replacement.persistence.adapter";
+import * as replacementPersistenceModule from "../../../src/modules/replacements/replacement.persistence";
 
 const persistenceMock = {
   saveInitialCandidateSnapshot: vi.fn(),
@@ -181,5 +183,20 @@ describe("Replacement Candidate Persistence Adapter", () => {
         processLockToken: "expired-lock",
       }),
     ).rejects.toBe(persistenceError);
+  });
+
+  it("createReplacementPersistenceAdapter memenuhi seluruh 10 kontrak ReplacementPersistencePort dari modul persistence aktual", () => {
+    const port = createReplacementPersistenceAdapter(replacementPersistenceModule);
+
+    expect(typeof port.revalidateReplacementContext).toBe("function");
+    expect(typeof port.getAttemptedMentorIds).toBe("function");
+    expect(typeof port.saveInitialCandidateSnapshot).toBe("function");
+    expect(typeof port.getEligibleMentorCandidates).toBe("function");
+    expect(typeof port.recordReplacementAttempt).toBe("function");
+    expect(typeof port.revalidateTechnicalRecoveryCandidate).toBe("function");
+    expect(typeof port.recordTechnicalRetry).toBe("function");
+    expect(typeof port.scheduleReplacementRetry).toBe("function");
+    expect(typeof port.transferAssignmentMentor).toBe("function");
+    expect(typeof port.releaseAssignmentMentorWithoutReplacement).toBe("function");
   });
 });

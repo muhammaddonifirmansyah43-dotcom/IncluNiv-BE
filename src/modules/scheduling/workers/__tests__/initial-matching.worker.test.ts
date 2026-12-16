@@ -1,4 +1,4 @@
-﻿import { describe, it } from "node:test";
+import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
 import {
@@ -344,6 +344,87 @@ describe("Initial Matching Worker", () => {
     assert.equal(result.skipped, 1);
     assert.equal(result.assigned, 0);
     assert.equal(releaseCalled, false);
+  });
+
+  it("memfinalisasi assignment menjadi UNFULFILLED saat cutoff H-15 meskipun kandidat tersedia", async () => {
+    const cutoffNow = new Date("2026-12-15T08:00:00.000Z");
+
+    const cutoffAssignment: InitialMatchingAssignment = {
+      ...assignment,
+      startAt: new Date("2026-12-15T08:15:00.000Z"),
+      endAt: new Date("2026-12-15T09:15:00.000Z"),
+    };
+
+    let candidateQueryCalled = false;
+    let assignCalled = false;
+    const finalizedInputs: unknown[] = [];
+
+    const persistence = createMockPersistence(
+      {
+        getAvailableMentorCandidates: async () => {
+          candidateQueryCalled = true;
+          return [{ mentorId: 201 }];
+        },
+        assignMentorToAssignment: async () => {
+          assignCalled = true;
+          return "ASSIGNED";
+        },
+        finalizeInitialMatchingWithoutMentor: async (input) => {
+          finalizedInputs.push(input);
+          return "UNFULFILLED";
+        },
+      },
+      [cutoffAssignment],
+    );
+
+    const result = await runInitialMatchingWorker(
+      persistence,
+      { now: cutoffNow },
+    );
+
+    assert.equal(result.unfulfilled, 1);
+    assert.equal(result.assigned, 0);
+    assert.equal(result.failed, 0);
+    assert.equal(candidateQueryCalled, false);
+    assert.equal(assignCalled, false);
+    assert.equal(finalizedInputs.length, 1);
+  });
+
+  it("menjadwalkan retry jika kandidat tidak lagi valid saat revalidasi dalam transaksi sebelum cutoff", async () => {
+    const retryInputs: Array<{ nextRetryAt: Date; reason: string }> = [];
+    let releaseCalled = false;
+
+    const persistence = createMockPersistence({
+      getAvailableMentorCandidates: async () => [{ mentorId: 201 }],
+      assignMentorToAssignment: async () => "MENTOR_NOT_AVAILABLE",
+      scheduleInitialMatchingRetry: async (input) => {
+        retryInputs.push({
+          nextRetryAt: input.nextRetryAt,
+          reason: input.reason,
+        });
+        return "SCHEDULED";
+      },
+      releaseInitialMatchingClaim: async () => {
+        releaseCalled = true;
+        return "RELEASED";
+      },
+    });
+
+    const result = await runInitialMatchingWorker(
+      persistence,
+      { now: testNow },
+    );
+
+    assert.equal(result.assigned, 0);
+    assert.equal(result.retryScheduled, 1);
+    assert.equal(result.failed, 0);
+    assert.equal(releaseCalled, false);
+    assert.equal(retryInputs.length, 1);
+    assert.equal(retryInputs[0].reason, "MENTOR_NOT_AVAILABLE");
+    assert.equal(
+      retryInputs[0].nextRetryAt.toISOString(),
+      "2026-12-15T08:30:00.000Z",
+    );
   });
 
   it("melepaskan claim jika terjadi error sebelum operasi penyelesaian", async () => {
