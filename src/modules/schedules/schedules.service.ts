@@ -1,7 +1,10 @@
 
 import { prisma } from "../../config/prisma";
 import type { UserRole } from "../../middleware/auth.middleware";
-import { saveMentorScheduleChangeWithOutbox } from "./schedules.persistence";
+import {
+  getActiveSemester,
+  saveMentorScheduleChangeWithOutbox,
+} from "./schedules.persistence";
 
 export interface CreateScheduleInput {
   courseName: string;
@@ -34,11 +37,11 @@ function validateSchedule(data: ScheduleInput) {
 
   if (
     !Number.isInteger(data.dayOfWeek) ||
-    data.dayOfWeek < 0 ||
-    data.dayOfWeek > 6
+    data.dayOfWeek < 1 ||
+    data.dayOfWeek > 5
   ) {
     throw new Error(
-      "Hari harus berupa angka 0 sampai 6 (Minggu sampai Sabtu)"
+      "Hari harus berupa angka 1 sampai 5 (Senin sampai Jumat)"
     );
   }
 
@@ -71,12 +74,17 @@ function validateSchedule(data: ScheduleInput) {
 async function checkScheduleConflict(
   userId: number,
   data: ScheduleInput,
-  excludeId?: number
+  excludeId?: number,
+  semesterId?: number | null
 ) {
   const conflict = await prisma.classschedule.findFirst({
     where: {
       userId,
       dayOfWeek: data.dayOfWeek,
+
+      ...(semesterId !== undefined && semesterId !== null
+        ? { semesterId }
+        : {}),
 
       ...(excludeId !== undefined
         ? { id: { not: excludeId } }
@@ -122,11 +130,20 @@ export async function createSchedule(
 
   validateSchedule(data);
 
-  await checkScheduleConflict(userId, data);
+  const activeSemester = await getActiveSemester();
+
+  if (!activeSemester) {
+    throw new Error(
+      "Tidak ada semester aktif saat ini. Jadwal kuliah belum dapat dibuat."
+    );
+  }
+
+  await checkScheduleConflict(userId, data, undefined, activeSemester.id);
 
   return prisma.classschedule.create({
     data: {
       userId,
+      semesterId: activeSemester.id,
       courseName: data.courseName.trim(),
       dayOfWeek: data.dayOfWeek,
       startTime: data.startTime,
@@ -141,10 +158,33 @@ export async function createSchedule(
 // AMBIL JADWAL MILIK PENGGUNA
 // ==========================================
 
-export async function getMySchedules(userId: number) {
+export async function getMySchedules(
+  userId: number,
+  role?: UserRole
+) {
+  if (role === "MENTOR") {
+    return prisma.classschedule.findMany({
+      where: {
+        userId,
+      },
+      orderBy: [
+        { dayOfWeek: "asc" },
+        { startTime: "asc" },
+      ],
+      select: scheduleSelect,
+    });
+  }
+
+  const activeSemester = await getActiveSemester();
+
+  if (!activeSemester) {
+    return [];
+  }
+
   return prisma.classschedule.findMany({
     where: {
       userId,
+      semesterId: activeSemester.id,
     },
     orderBy: [
       { dayOfWeek: "asc" },
@@ -176,6 +216,15 @@ export async function updateSchedule(
 
     return result.newSchedule;
   }
+
+  const activeSemester = await getActiveSemester();
+
+  if (!activeSemester) {
+    throw new Error(
+      "Tidak ada semester aktif saat ini. Jadwal kuliah belum dapat diperbarui."
+    );
+  }
+
   // Pastikan jadwal ada dan milik pengguna.
   const existingSchedule =
     await prisma.classschedule.findFirst({
@@ -188,6 +237,12 @@ export async function updateSchedule(
   if (!existingSchedule) {
     throw new Error(
       "Jadwal tidak ditemukan atau bukan milik Anda"
+    );
+  }
+
+  if (existingSchedule.semesterId !== activeSemester.id) {
+    throw new Error(
+      "Jadwal semester sebelumnya tidak dapat diubah"
     );
   }
 
@@ -214,12 +269,13 @@ export async function updateSchedule(
   // Validasi hasil perubahan.
   validateSchedule(updatedData);
 
-  // Periksa bentrok dengan jadwal lain,
+  // Periksa bentrok dengan jadwal lain pada semester aktif,
   // kecuali jadwal yang sedang diedit.
   await checkScheduleConflict(
     userId,
     updatedData,
-    scheduleId
+    scheduleId,
+    activeSemester.id
   );
 
   return prisma.classschedule.update({
@@ -257,6 +313,15 @@ export async function deleteSchedule(
 
     return result.oldSchedule;
   }
+
+  const activeSemester = await getActiveSemester();
+
+  if (!activeSemester) {
+    throw new Error(
+      "Tidak ada semester aktif saat ini. Jadwal kuliah belum dapat dihapus."
+    );
+  }
+
   // Pastikan jadwal ada dan milik pengguna.
   const existingSchedule =
     await prisma.classschedule.findFirst({
@@ -269,6 +334,12 @@ export async function deleteSchedule(
   if (!existingSchedule) {
     throw new Error(
       "Jadwal tidak ditemukan atau bukan milik Anda"
+    );
+  }
+
+  if (existingSchedule.semesterId !== activeSemester.id) {
+    throw new Error(
+      "Jadwal semester sebelumnya tidak dapat dihapus"
     );
   }
 

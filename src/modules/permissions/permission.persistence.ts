@@ -314,6 +314,7 @@ export async function createPermissionWithReplacementProcess(
             },
             select: {
               id: true,
+              status: true,
               startAt: true,
               endAt: true,
               student: {
@@ -332,6 +333,26 @@ export async function createPermissionWithReplacementProcess(
             throw new PermissionPersistenceError(
               "ASSIGNMENT_NOT_FOUND",
               "Penugasan tidak ditemukan atau bukan milik pendamping tersebut"
+            );
+          }
+
+          // Pengajuan izin hanya diperbolehkan untuk penugasan PENDING atau ACCEPTED
+          // (pendamping yang sudah ACCEPTED tetap boleh mengajukan izin).
+          if (
+            assignment.status !== "PENDING" &&
+            assignment.status !== "ACCEPTED"
+          ) {
+            throw new PermissionPersistenceError(
+              "INVALID_PERMISSION_INPUT",
+              "Pengajuan izin tidak dapat dilakukan untuk penugasan yang sedang berlangsung atau sudah selesai"
+            );
+          }
+
+          // Pengajuan izin hanya diperbolehkan sebelum jadwal dimulai.
+          if (assignment.startAt.getTime() <= Date.now()) {
+            throw new PermissionPersistenceError(
+              "INVALID_PERMISSION_INPUT",
+              "Pengajuan izin hanya dapat dilakukan sebelum jadwal dimulai"
             );
           }
 

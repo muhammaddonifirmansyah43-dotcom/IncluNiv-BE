@@ -73,7 +73,7 @@ function getNextMonday(now: Date): Date {
 
 /**
  * Menghitung occurrence untuk satu minggu berikutnya
- * (Senin sampai Minggu).
+ * (Senin sampai Jumat).
  */
 export function generateWeeklyOccurrenceCandidates(
   now: Date,
@@ -115,12 +115,12 @@ export function generateWeeklyOccurrenceCandidates(
   );
 
   // Validasi seluruh jadwal mahasiswa.
-  // Minggu = 0 sampai Sabtu = 6.
+  // Senin = 1 sampai Jumat = 5.
   for (const schedule of schedules) {
     if (
       !Number.isInteger(schedule.dayOfWeek) ||
-      schedule.dayOfWeek < 0 ||
-      schedule.dayOfWeek > 6
+      schedule.dayOfWeek < 1 ||
+      schedule.dayOfWeek > 5
     ) {
       throw new Error(
         `Hari jadwal kuliah tidak valid. ClassSchedule ID: ${schedule.id}`,
@@ -158,8 +158,8 @@ export function generateWeeklyOccurrenceCandidates(
 
   const candidates: OccurrenceCandidate[] = [];
 
-  // Memproses tujuh hari: Senin sampai Minggu.
-  for (let offset = 0; offset < 7; offset++) {
+  // Memproses lima hari kerja: Senin sampai Jumat.
+  for (let offset = 0; offset < 5; offset++) {
     const occurrenceDate = new Date(nextMonday);
 
     occurrenceDate.setUTCDate(

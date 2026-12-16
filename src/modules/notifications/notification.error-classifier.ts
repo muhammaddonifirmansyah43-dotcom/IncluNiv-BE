@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Notification Error Classifier
  *
  * Mengklasifikasikan error yang muncul selama pemrosesan Notification.
@@ -36,6 +36,17 @@ export const NOTIFICATION_TRANSIENT_ERROR_CODES = [
   "UND_ERR_CONNECT_TIMEOUT",
   "UND_ERR_SOCKET",
   "PROTOCOL_CONNECTION_LOST",
+  // Prisma transient connection, pool, and transaction conflict codes
+  "P1001",
+  "P1002",
+  "P1008",
+  "P1017",
+  "P2024",
+  "P2034",
+  // MySQL / MariaDB transient lock and connection codes
+  "ER_LOCK_DEADLOCK",
+  "ER_LOCK_WAIT_TIMEOUT",
+  "ER_CON_COUNT_ERROR",
 ] as const;
 
 export type NotificationErrorClassification =

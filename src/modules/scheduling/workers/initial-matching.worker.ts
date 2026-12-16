@@ -65,7 +65,11 @@ export interface InitialMatchingPersistence {
     assignmentId: number;
     mentorId: number;
   }): Promise<
-    "ASSIGNED" | "ALREADY_ASSIGNED" | "CLAIM_LOST" | "NOT_FOUND"
+    | "ASSIGNED"
+    | "ALREADY_ASSIGNED"
+    | "MENTOR_NOT_AVAILABLE"
+    | "CLAIM_LOST"
+    | "NOT_FOUND"
   >;
 
   finalizeInitialMatchingWithoutMentor(params: {
@@ -197,43 +201,6 @@ export async function runInitialMatchingWorker(
         throw new Error("Rentang waktu Assignment tidak valid");
       }
 
-      const candidates =
-        await persistence.getAvailableMentorCandidates({
-          assignmentId: assignment.assignmentId,
-          startAt: assignment.startAt,
-          endAt: assignment.endAt,
-        });
-
-      const matchingResult = matchMentor(candidates);
-
-      if (matchingResult.status === "FOUND") {
-        const outcome =
-          await persistence.assignMentorToAssignment({
-            processId: claim.processId,
-            claimToken: claim.claimToken,
-            assignmentId: assignment.assignmentId,
-            mentorId: matchingResult.mentorId,
-          });
-
-        if (outcome === "ASSIGNED") {
-          assigned++;
-          ownershipResolved = true;
-        } else if (outcome === "ALREADY_ASSIGNED") {
-          alreadyAssigned++;
-          ownershipResolved = true;
-        } else if (outcome === "CLAIM_LOST") {
-          skipped++;
-          ownershipResolved = true;
-        } else {
-          // NOT_FOUND: Persistence sudah menyelesaikan proses
-          // dan membersihkan claim secara atomik.
-          skipped++;
-          ownershipResolved = true;
-        }
-
-        continue;
-      }
-
       const cutoffAt =
         assignment.startAt.getTime() -
         cutoffMinutes * MINUTE_IN_MS;
@@ -258,6 +225,50 @@ export async function runInitialMatchingWorker(
         continue;
       }
 
+      const candidates =
+        await persistence.getAvailableMentorCandidates({
+          assignmentId: assignment.assignmentId,
+          startAt: assignment.startAt,
+          endAt: assignment.endAt,
+        });
+
+      const matchingResult = matchMentor(candidates);
+      let retryReason = "NO_ELIGIBLE_MENTOR";
+
+      if (matchingResult.status === "FOUND") {
+        const outcome =
+          await persistence.assignMentorToAssignment({
+            processId: claim.processId,
+            claimToken: claim.claimToken,
+            assignmentId: assignment.assignmentId,
+            mentorId: matchingResult.mentorId,
+          });
+
+        if (outcome === "ASSIGNED") {
+          assigned++;
+          ownershipResolved = true;
+          continue;
+        } else if (outcome === "ALREADY_ASSIGNED") {
+          alreadyAssigned++;
+          ownershipResolved = true;
+          continue;
+        } else if (outcome === "CLAIM_LOST") {
+          skipped++;
+          ownershipResolved = true;
+          continue;
+        } else if (outcome === "NOT_FOUND") {
+          // NOT_FOUND: Persistence sudah menyelesaikan proses
+          // dan membersihkan claim secara atomik.
+          skipped++;
+          ownershipResolved = true;
+          continue;
+        } else {
+          // MENTOR_NOT_AVAILABLE: Kandidat tidak lagi valid saat
+          // revalidasi dalam transaksi; jadwalkan retry sebelum cutoff.
+          retryReason = "MENTOR_NOT_AVAILABLE";
+        }
+      }
+
       const nextRetryAt = new Date(
         Math.min(
           now.getTime() + retryIntervalMs,
@@ -270,7 +281,7 @@ export async function runInitialMatchingWorker(
           processId: claim.processId,
           claimToken: claim.claimToken,
           nextRetryAt,
-          reason: "NO_ELIGIBLE_MENTOR",
+          reason: retryReason,
         });
 
       ownershipResolved = true;

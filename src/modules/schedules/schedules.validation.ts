@@ -12,12 +12,12 @@ export function validateCreateSchedule(body: any): CreateScheduleInput {
 
   if (
     !Number.isInteger(dayOfWeek) ||
-    dayOfWeek < 0 ||
-    dayOfWeek > 6
+    dayOfWeek < 1 ||
+    dayOfWeek > 5
   ) {
     throw new AppError(
       400,
-      "dayOfWeek harus angka 0-6 (0 = Minggu, 6 = Sabtu)"
+      "dayOfWeek harus angka 1-5 (1 = Senin, 5 = Jumat)"
     );
   }
 

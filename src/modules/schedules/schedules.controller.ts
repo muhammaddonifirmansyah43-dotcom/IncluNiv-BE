@@ -1,11 +1,67 @@
 import type { Request, Response } from "express";
 
+import { ScheduleChangePersistenceError } from "./schedules.persistence";
 import {
   createSchedule,
   getMySchedules,
   updateSchedule,
   deleteSchedule,
 } from "./schedules.service";
+
+const KNOWN_STUDENT_BAD_REQUEST_PREFIXES = [
+  "Nama mata kuliah wajib diisi",
+  "Hari harus berupa angka 1 sampai 5 (Senin sampai Jumat)",
+  "Format waktu harus HH:mm",
+  "Jam selesai harus setelah jam mulai",
+  "Lokasi harus berupa teks",
+  "Tidak ada semester aktif saat ini",
+  "Jadwal semester sebelumnya tidak dapat",
+] as const;
+
+export function mapScheduleMutationError(error: unknown): {
+  status: number;
+  message: string;
+} {
+  if (error instanceof ScheduleChangePersistenceError) {
+    switch (error.code) {
+      case "INVALID_INPUT":
+        return { status: 400, message: error.message };
+      case "MENTOR_NOT_FOUND":
+      case "SCHEDULE_NOT_FOUND":
+        return { status: 404, message: error.message };
+      case "SCHEDULE_CONFLICT":
+      case "IDEMPOTENCY_KEY_CONFLICT":
+        return { status: 409, message: error.message };
+    }
+  }
+
+  if (error instanceof Error) {
+    const message = error.message;
+
+    if (message.includes("bertabrakan")) {
+      return { status: 409, message };
+    }
+
+    if (message.includes("tidak ditemukan")) {
+      return { status: 404, message };
+    }
+
+    if (
+      KNOWN_STUDENT_BAD_REQUEST_PREFIXES.some((prefix) =>
+        message.startsWith(prefix)
+      )
+    ) {
+      return { status: 400, message };
+    }
+  }
+
+  console.error("[Schedule Controller] Error tidak terduga:", error);
+
+  return {
+    status: 500,
+    message: "Terjadi kesalahan pada server",
+  };
+}
 
 function getScheduleId(value: string | string[]): number | null {
   if (Array.isArray(value) || !/^[1-9]\d*$/.test(value)) {
@@ -63,11 +119,7 @@ export async function createScheduleController(
       data: schedule,
     });
   } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Terjadi kesalahan";
-
-    const status =
-      message.includes("bertabrakan") ? 409 : 400;
+    const { status, message } = mapScheduleMutationError(error);
 
     return res.status(status).json({
       success: false,
@@ -88,7 +140,10 @@ export async function getMySchedulesController(
       });
     }
 
-    const schedules = await getMySchedules(req.user.userId);
+    const schedules = await getMySchedules(
+      req.user.userId,
+      req.user.role
+    );
 
     return res.status(200).json({
       success: true,
@@ -157,14 +212,7 @@ export async function updateScheduleController(
       data: schedule,
     });
   } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Terjadi kesalahan";
-
-    const status = message.includes("bertabrakan")
-      ? 409
-      : message.includes("tidak ditemukan")
-        ? 404
-        : 400;
+    const { status, message } = mapScheduleMutationError(error);
 
     return res.status(status).json({
       success: false,
@@ -201,12 +249,7 @@ export async function deleteScheduleController(
       message: "Jadwal kuliah berhasil dihapus",
     });
   } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Terjadi kesalahan";
-
-    const status = message.includes("tidak ditemukan")
-      ? 404
-      : 500;
+    const { status, message } = mapScheduleMutationError(error);
 
     return res.status(status).json({
       success: false,

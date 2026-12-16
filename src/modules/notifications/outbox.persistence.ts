@@ -436,7 +436,7 @@ export async function claimOutboxEvents(
           eventType <> 'ASSIGNMENT_UPCOMING'
           OR EXISTS (
             SELECT 1
-            FROM assignment AS a
+            FROM Assignment AS a
             WHERE
               a.id = CAST(
                 JSON_UNQUOTE(
@@ -465,7 +465,7 @@ export async function claimOutboxEvents(
           eventType <> 'ASSIGNMENT_UPCOMING'
           OR EXISTS (
             SELECT 1
-            FROM assignment AS a
+            FROM Assignment AS a
             WHERE
               a.id = CAST(
                 JSON_UNQUOTE(
@@ -638,7 +638,7 @@ export async function completeOutboxEvent(
         }>
       >`
         SELECT id, mentorId, status
-        FROM assignment
+        FROM Assignment
         WHERE id = ${assignmentId}
         FOR UPDATE
       `;

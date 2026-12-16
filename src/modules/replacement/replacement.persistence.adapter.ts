@@ -1,4 +1,4 @@
-﻿import type {
+import type {
   ReplacementPersistencePort,
 } from "./replacement.ports";
 
@@ -43,5 +43,45 @@ export function createReplacementCandidatePersistenceAdapter(
 
     recordTechnicalRetry: (input) =>
       persistence.recordTechnicalRetry(input),
+  };
+}
+
+/**
+ * Adapter lengkap ReplacementPersistencePort untuk menghubungkan
+ * Replacement Orchestrator dengan modul Persistence.
+ */
+export function createReplacementPersistenceAdapter(
+  persistence: ReplacementPersistencePort,
+): ReplacementPersistencePort {
+  return {
+    revalidateReplacementContext: (input) =>
+      persistence.revalidateReplacementContext(input),
+
+    getAttemptedMentorIds: (input) =>
+      persistence.getAttemptedMentorIds(input),
+
+    saveInitialCandidateSnapshot: (input) =>
+      persistence.saveInitialCandidateSnapshot(input),
+
+    getEligibleMentorCandidates: (input) =>
+      persistence.getEligibleMentorCandidates(input),
+
+    recordReplacementAttempt: (input) =>
+      persistence.recordReplacementAttempt(input),
+
+    revalidateTechnicalRecoveryCandidate: (input) =>
+      persistence.revalidateTechnicalRecoveryCandidate(input),
+
+    recordTechnicalRetry: (input) =>
+      persistence.recordTechnicalRetry(input),
+
+    scheduleReplacementRetry: (input) =>
+      persistence.scheduleReplacementRetry(input),
+
+    transferAssignmentMentor: (input) =>
+      persistence.transferAssignmentMentor(input),
+
+    releaseAssignmentMentorWithoutReplacement: (input) =>
+      persistence.releaseAssignmentMentorWithoutReplacement(input),
   };
 }

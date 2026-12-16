@@ -1,8 +1,10 @@
-﻿export const SCHEDULE_CHANGE_EVENT_TYPE =
+export const SCHEDULE_CHANGE_EVENT_TYPE =
   "SCHEDULE_CHANGE_REQUESTED";
 
 export interface MentorScheduleSnapshot {
   id: number;
+  userId?: number;
+  semesterId?: number | null;
   courseName: string;
   dayOfWeek: number;
   startTime: string;
@@ -12,7 +14,9 @@ export interface MentorScheduleSnapshot {
 
 export interface ScheduleChangeRequestedPayload {
   scheduleChangeEventId: string;
+  requestHash?: string;
   mentorId: number;
+  userId?: number;
   classScheduleId: number;
   action: "CREATED" | "UPDATED" | "DELETED";
   before: MentorScheduleSnapshot | null;
@@ -64,6 +68,7 @@ export type CreateActivityConflictReplacementResult =
     }
   | {
       outcome: "SUPERSEDED";
+      replacementProcessId: string | null;
       assignmentId: number;
       triggerEventId: string;
     };
@@ -109,12 +114,15 @@ export interface ScheduleChangePersistence {
     assignmentId: number;
     mentorId: number;
     scheduleChangeEventId: string;
+    changedAt: Date;
+    schedule: MentorScheduleSnapshot;
   }): Promise<CreateActivityConflictReplacementResult>;
 
   completeOutboxEvent(input: {
     eventId: string;
     claimToken: string;
     notifications: [];
+    now?: Date;
   }): Promise<CompleteOutboxEventResult>;
 
   failOutboxEvent(input: {
@@ -130,6 +138,7 @@ export interface ScheduleChangePersistence {
         };
     errorCode: string;
     errorMessage: string;
+    now?: Date;
   }): Promise<FailOutboxEventResult>;
 }
 
@@ -219,6 +228,7 @@ function parseScheduleSnapshot(
   value: unknown,
   fieldName: string,
   expectedId: number,
+  fallbackUserId?: number,
 ): MentorScheduleSnapshot {
   if (!isRecord(value)) {
     throw new InvalidScheduleChangeEventError(
@@ -228,6 +238,8 @@ function parseScheduleSnapshot(
 
   const {
     id,
+    userId,
+    semesterId,
     courseName,
     dayOfWeek,
     startTime,
@@ -246,8 +258,8 @@ function parseScheduleSnapshot(
     !courseName.trim() ||
     !Number.isInteger(dayOfWeek) ||
     typeof dayOfWeek !== "number" ||
-    dayOfWeek < 0 ||
-    dayOfWeek > 6
+    dayOfWeek < 1 ||
+    dayOfWeek > 5
   ) {
     throw new InvalidScheduleChangeEventError(
       `${fieldName} memiliki identitas jadwal yang tidak valid`,
@@ -280,14 +292,49 @@ function parseScheduleSnapshot(
     );
   }
 
+  const resolvedUserId = isPositiveInteger(userId)
+    ? userId
+    : fallbackUserId;
+
+  const resolvedSemesterId: number | null | undefined =
+    semesterId === null
+      ? null
+      : isPositiveInteger(semesterId)
+        ? semesterId
+        : undefined;
+
   return {
     id,
+    ...(resolvedUserId !== undefined ? { userId: resolvedUserId } : {}),
+    ...(resolvedSemesterId !== undefined
+      ? { semesterId: resolvedSemesterId }
+      : {}),
     courseName,
     dayOfWeek,
     startTime,
     endTime,
     location: parsedLocation,
   };
+}
+
+function normalizeScheduleChangeAction(
+  action: unknown,
+): "CREATED" | "UPDATED" | "DELETED" {
+  switch (action) {
+    case "CREATE":
+    case "CREATED":
+      return "CREATED";
+    case "UPDATE":
+    case "UPDATED":
+      return "UPDATED";
+    case "DELETE":
+    case "DELETED":
+      return "DELETED";
+    default:
+      throw new InvalidScheduleChangeEventError(
+        "Action Schedule Change tidak dikenal",
+      );
+  }
 }
 
 export function parseScheduleChangePayload(
@@ -301,18 +348,24 @@ export function parseScheduleChangePayload(
 
   const {
     scheduleChangeEventId,
+    requestHash,
     mentorId,
+    userId,
     classScheduleId,
-    action,
-    before,
-    after,
+    action: rawAction,
     changedAt,
   } = value;
+
+  const rawBefore =
+    value.before !== undefined ? value.before : value.oldSchedule;
+  const rawAfter =
+    value.after !== undefined ? value.after : value.newSchedule;
 
   if (
     typeof scheduleChangeEventId !== "string" ||
     !scheduleChangeEventId.trim() ||
-    scheduleChangeEventId.length > 70
+    !scheduleChangeEventId.startsWith("SC:") ||
+    scheduleChangeEventId.length > 80
   ) {
     throw new InvalidScheduleChangeEventError(
       "scheduleChangeEventId tidak valid",
@@ -328,15 +381,7 @@ export function parseScheduleChangePayload(
     );
   }
 
-  if (
-    action !== "CREATED" &&
-    action !== "UPDATED" &&
-    action !== "DELETED"
-  ) {
-    throw new InvalidScheduleChangeEventError(
-      "Action Schedule Change tidak dikenal",
-    );
-  }
+  const action = normalizeScheduleChangeAction(rawAction);
 
   if (
     typeof changedAt !== "string" ||
@@ -347,56 +392,68 @@ export function parseScheduleChangePayload(
     );
   }
 
+  const fallbackUserId = isPositiveInteger(userId) ? userId : undefined;
   let parsedBefore: MentorScheduleSnapshot | null = null;
   let parsedAfter: MentorScheduleSnapshot | null = null;
 
   if (action === "CREATED") {
-    if (before !== null || after === null) {
+    if (rawBefore !== null || rawAfter === null || rawAfter === undefined) {
       throw new InvalidScheduleChangeEventError(
         "Event CREATED harus memiliki before null dan after terisi",
       );
     }
 
     parsedAfter = parseScheduleSnapshot(
-      after,
+      rawAfter,
       "after",
       classScheduleId,
+      fallbackUserId,
     );
   } else if (action === "UPDATED") {
-    if (before === null || after === null) {
+    if (
+      rawBefore === null ||
+      rawBefore === undefined ||
+      rawAfter === null ||
+      rawAfter === undefined
+    ) {
       throw new InvalidScheduleChangeEventError(
         "Event UPDATED harus memiliki before dan after",
       );
     }
 
     parsedBefore = parseScheduleSnapshot(
-      before,
+      rawBefore,
       "before",
       classScheduleId,
+      fallbackUserId,
     );
 
     parsedAfter = parseScheduleSnapshot(
-      after,
+      rawAfter,
       "after",
       classScheduleId,
+      fallbackUserId,
     );
   } else {
-    if (before === null || after !== null) {
+    if (rawBefore === null || rawBefore === undefined || rawAfter !== null) {
       throw new InvalidScheduleChangeEventError(
         "Event DELETED harus memiliki before dan after null",
       );
     }
 
     parsedBefore = parseScheduleSnapshot(
-      before,
+      rawBefore,
       "before",
       classScheduleId,
+      fallbackUserId,
     );
   }
 
   return {
     scheduleChangeEventId,
+    ...(typeof requestHash === "string" ? { requestHash } : {}),
     mentorId,
+    ...(fallbackUserId !== undefined ? { userId: fallbackUserId } : {}),
     classScheduleId,
     action,
     before: parsedBefore,
@@ -509,24 +566,30 @@ export async function runScheduleChangeProcessor(
 
       const payload = parseScheduleChangePayload(event.payload);
 
-      const expectedEventId =
-        `${SCHEDULE_CHANGE_EVENT_TYPE}:${payload.scheduleChangeEventId}`;
-
-      if (event.eventId !== expectedEventId) {
+      if (event.eventId !== payload.scheduleChangeEventId) {
         throw new InvalidScheduleChangeEventError(
           "eventId tidak sesuai dengan scheduleChangeEventId",
         );
       }
 
       if (payload.action === "DELETED") {
-        await persistence.completeOutboxEvent({
+        assertClaimLeaseValid(event, getCurrentTime);
+
+        const completeResult = await persistence.completeOutboxEvent({
           eventId: event.eventId,
           claimToken: event.claimToken,
           notifications: [],
+          now: getCurrentTime(),
         });
 
-        completedEvents++;
-        deletedEvents++;
+        if (completeResult.outcome === "CLAIM_LOST") {
+          claimLostEvents++;
+        } else if (completeResult.outcome === "CANCELLED") {
+          cancelledEvents++;
+        } else {
+          completedEvents++;
+          deletedEvents++;
+        }
         continue;
       }
 
@@ -537,6 +600,8 @@ export async function runScheduleChangeProcessor(
           "Snapshot after diperlukan untuk event CREATE atau UPDATE",
         );
       }
+
+      assertClaimLeaseValid(event, getCurrentTime);
 
       const candidates =
         await persistence.getActivityConflictAssignmentCandidates({
@@ -550,6 +615,8 @@ export async function runScheduleChangeProcessor(
       candidatesCount += candidates.length;
 
       for (const candidate of candidates) {
+        assertClaimLeaseValid(event, getCurrentTime);
+
         if (
           !isPositiveInteger(candidate.assignmentId) ||
           candidate.mentorId !== payload.mentorId ||
@@ -580,6 +647,8 @@ export async function runScheduleChangeProcessor(
             assignmentId: candidate.assignmentId,
             mentorId: payload.mentorId,
             scheduleChangeEventId: payload.scheduleChangeEventId,
+            changedAt: new Date(payload.changedAt),
+            schedule,
           });
 
         const expectedTriggerEventId =
@@ -655,14 +724,33 @@ export async function runScheduleChangeProcessor(
       // Semua kandidat sudah memiliki hasil durable.
       // DEFERRED juga dianggap durable karena ReplacementProcess
       // telah disimpan dengan nextRetryAt oleh Persistence.
-      await persistence.completeOutboxEvent({
+      assertClaimLeaseValid(event, getCurrentTime);
+
+      const completeResult = await persistence.completeOutboxEvent({
         eventId: event.eventId,
         claimToken: event.claimToken,
         notifications: [],
+        now: getCurrentTime(),
       });
 
-      completedEvents++;
+      if (completeResult.outcome === "CLAIM_LOST") {
+        claimLostEvents++;
+      } else if (completeResult.outcome === "CANCELLED") {
+        cancelledEvents++;
+      } else {
+        completedEvents++;
+      }
     } catch (error) {
+      if (
+        error instanceof OutboxClaimLeaseExpiredError ||
+        error instanceof OutboxClaimLostError
+      ) {
+        // Worker sudah kehilangan kepemilikan claim; jangan mengubah
+        // status Outbox event agar tidak menimpa proses worker lain.
+        claimLostEvents++;
+        continue;
+      }
+
       const message =
         error instanceof Error ? error.message : String(error);
 
@@ -675,8 +763,10 @@ export async function runScheduleChangeProcessor(
       const shouldFailPermanently =
         permanentlyInvalid || attemptsExhausted;
 
+      const failureNow = getCurrentTime();
+
       try {
-        await persistence.failOutboxEvent({
+        const failResult = await persistence.failOutboxEvent({
           eventId: event.eventId,
           claimToken: event.claimToken,
           decision: shouldFailPermanently
@@ -684,16 +774,22 @@ export async function runScheduleChangeProcessor(
             : {
                 action: "RETRY",
                 nextRetryAt: new Date(
-                  now.getTime() + retryIntervalMs,
+                  failureNow.getTime() + retryIntervalMs,
                 ),
               },
           errorCode: permanentlyInvalid
             ? "INVALID_SCHEDULE_CHANGE_EVENT"
             : "SCHEDULE_CHANGE_PROCESSING_FAILED",
           errorMessage: message,
+          now: failureNow,
         });
 
-        if (shouldFailPermanently) {
+        if (failResult.outcome === "CLAIM_LOST") {
+          claimLostEvents++;
+        } else if (
+          shouldFailPermanently ||
+          failResult.outcome === "FAILED"
+        ) {
           failedEvents++;
         } else {
           retriedEvents++;

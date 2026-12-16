@@ -1,15 +1,20 @@
-﻿import prisma from "../../config/prisma";
+import prisma from "../../config/prisma";
 import { Prisma } from "../../generated/prisma/client";
-import { createNotification } from "../notifications/notifications.service";
+import { createOutboxEventOnce } from "../notifications/outbox.persistence";
 import { getJakartaDateTimeParts } from "../../utils/dateTime";
 import { isAttendanceConfirmationActive } from "../attendance/attendance-confirmation.registry";
 
 const SCHEDULER_INTERVAL_MS = 30_000;
+const ACTIVE_PERMISSION_STATUSES = [
+  "PENDING",
+  "REPLACEMENT_PENDING",
+] as const;
 
 let schedulerStarted = false;
 let schedulerRunning = false;
+let schedulerTimer: ReturnType<typeof setInterval> | null = null;
 
-async function expirePastAssignments() {
+export async function expirePastAssignments() {
   const nowParts = getJakartaDateTimeParts(new Date());
 
   // Awal hari ini berdasarkan zona waktu Asia/Jakarta (UTC+7).
@@ -31,7 +36,9 @@ async function expirePastAssignments() {
       },
       permission: {
         none: {
-          status: "PENDING",
+          status: {
+            in: [...ACTIVE_PERMISSION_STATUSES],
+          },
         },
       },
     },
@@ -78,7 +85,9 @@ async function expirePastAssignments() {
               },
               permission: {
                 none: {
-                  status: "PENDING",
+                  status: {
+                    in: [...ACTIVE_PERMISSION_STATUSES],
+                  },
                 },
               },
             },
@@ -97,20 +106,31 @@ async function expirePastAssignments() {
             where: {
               role: "ADMIN",
             },
+            orderBy: {
+              id: "asc",
+            },
             select: {
               id: true,
             },
           });
 
           if (admin) {
-            await createNotification(
+            await createOutboxEventOnce(
               {
-                userId: admin.id,
-                title: "Jadwal Pendampingan Belum Terpenuhi",
-                body:
-                  `Jadwal pendampingan mahasiswa ${assignment.student.user.fullName} ` +
-                  "belum terpenuhi karena tanggal pelaksanaan telah lewat tanpa konfirmasi kehadiran.",
-                referenceId: assignment.id,
+                eventId: `ASSIGNMENT_ATTENDANCE_UNCONFIRMED:${assignment.id}`,
+                eventType: "ASSIGNMENT_ATTENDANCE_UNCONFIRMED",
+                payload: {
+                  assignmentId: assignment.id,
+                  recipients: [
+                    {
+                      userId: admin.id,
+                      templateKey: "ASSIGNMENT_ATTENDANCE_UNCONFIRMED_ADMIN",
+                      data: {
+                        studentName: assignment.student.user.fullName.trim(),
+                      },
+                    },
+                  ],
+                },
               },
               tx
             );
@@ -156,12 +176,12 @@ async function runAssignmentExpiryCycle() {
   }
 }
 
-export function startAssignmentExpiryScheduler() {
+export function startAssignmentExpiryScheduler(): () => void {
   if (schedulerStarted) {
     console.warn(
       "[Assignment Expiry] Scheduler sudah pernah dijalankan pada proses ini."
     );
-    return;
+    return () => undefined;
   }
 
   schedulerStarted = true;
@@ -172,7 +192,16 @@ export function startAssignmentExpiryScheduler() {
 
   void runAssignmentExpiryCycle();
 
-  setInterval(() => {
+  schedulerTimer = setInterval(() => {
     void runAssignmentExpiryCycle();
   }, SCHEDULER_INTERVAL_MS);
+
+  return () => {
+    if (schedulerTimer) {
+      clearInterval(schedulerTimer);
+      schedulerTimer = null;
+    }
+    schedulerStarted = false;
+    console.log("[Assignment Expiry] Scheduler dihentikan.");
+  };
 }

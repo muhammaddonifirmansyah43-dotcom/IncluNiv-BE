@@ -97,7 +97,7 @@ export async function getAllPermissions() {
                 select: {
                   id: true,
                   fullName: true,
-                  classSchedules: {
+                  classschedule: {
                     select: {
                       id: true,
                       courseName: true,

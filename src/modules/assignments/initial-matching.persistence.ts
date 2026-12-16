@@ -4,6 +4,7 @@ import { Prisma } from "../../generated/prisma/client";
 import {
   getJakartaDateTimeParts,
   getJakartaDayOfWeek,
+  getJakartaMinutesOfDay,
 } from "../../utils/dateTime";
 import { createOutboxEventOnce } from "../notifications/outbox.persistence";
 
@@ -41,7 +42,8 @@ export type InitialMatchingErrorCode =
   | "PROCESS_LOCK_INVALID"
   | "ASSIGNMENT_NOT_FOUND"
   | "CUTOFF_REACHED"
-  | "MENTOR_NOT_FOUND";
+  | "MENTOR_NOT_FOUND"
+  | "MENTOR_NOT_AVAILABLE";
 
 export class InitialMatchingPersistenceError extends Error {
   constructor(
@@ -130,6 +132,212 @@ function validateCreateInput(
       "Data pembuatan Assignment tidak valid"
     );
   }
+}
+
+const ACTIVE_CONFLICT_ASSIGNMENT_STATUSES = [
+  "PENDING",
+  "ACCEPTED",
+  "ONGOING",
+] as const;
+
+type MentorScheduleSlot = {
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+};
+
+function hasClassScheduleConflictForWindow(
+  schedules: MentorScheduleSlot[],
+  startAt: Date,
+  endAt: Date
+): boolean {
+  const dayOfWeek = getJakartaDayOfWeek(startAt);
+  const requestedStart = getJakartaMinutesOfDay(startAt);
+  const requestedEnd = getJakartaMinutesOfDay(endAt);
+
+  return schedules.some((schedule) => {
+    if (schedule.dayOfWeek !== dayOfWeek) {
+      return false;
+    }
+
+    const [startHour, startMinute] = schedule.startTime
+      .split(":")
+      .map(Number);
+    const [endHour, endMinute] = schedule.endTime
+      .split(":")
+      .map(Number);
+
+    const classStart = startHour * 60 + startMinute;
+    const classEnd = endHour * 60 + endMinute;
+
+    return requestedStart < classEnd && requestedEnd > classStart;
+  });
+}
+
+async function isMentorAvailableForAssignmentInTx(
+  tx: Prisma.TransactionClient,
+  input: {
+    mentorId: number;
+    assignmentId: number;
+    startAt: Date;
+    endAt: Date;
+  }
+): Promise<boolean> {
+  const mentor = await tx.mentor.findUnique({
+    where: {
+      id: input.mentorId,
+    },
+    select: {
+      id: true,
+      user: {
+        select: {
+          classschedule: {
+            select: {
+              dayOfWeek: true,
+              startTime: true,
+              endTime: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  if (!mentor) {
+    return false;
+  }
+
+  if (
+    hasClassScheduleConflictForWindow(
+      mentor.user.classschedule,
+      input.startAt,
+      input.endAt
+    )
+  ) {
+    return false;
+  }
+
+  const assignmentConflict = await tx.assignment.findFirst({
+    where: {
+      mentorId: input.mentorId,
+      id: {
+        not: input.assignmentId,
+      },
+      status: {
+        in: [...ACTIVE_CONFLICT_ASSIGNMENT_STATUSES],
+      },
+      startAt: {
+        lt: input.endAt,
+      },
+      endAt: {
+        gt: input.startAt,
+      },
+    },
+    select: {
+      id: true,
+    },
+  });
+
+  return assignmentConflict === null;
+}
+
+export type GetAvailableMentorCandidatesInput = {
+  assignmentId: number;
+  startAt: Date;
+  endAt: Date;
+};
+
+export type AvailableMentorCandidate = {
+  mentorId: number;
+};
+
+export async function getAvailableMentorCandidates(
+  input: GetAvailableMentorCandidatesInput
+): Promise<AvailableMentorCandidate[]> {
+  if (
+    !Number.isInteger(input.assignmentId) ||
+    input.assignmentId <= 0 ||
+    !isValidDate(input.startAt) ||
+    !isValidDate(input.endAt) ||
+    input.endAt <= input.startAt
+  ) {
+    throw new InitialMatchingPersistenceError(
+      "INVALID_INPUT",
+      "Parameter pencarian kandidat Pendamping tidak valid"
+    );
+  }
+
+  const [mentors, conflictingAssignments] = await Promise.all([
+    prisma.mentor.findMany({
+      select: {
+        id: true,
+        user: {
+          select: {
+            classschedule: {
+              select: {
+                dayOfWeek: true,
+                startTime: true,
+                endTime: true,
+              },
+            },
+          },
+        },
+      },
+      orderBy: {
+        id: "asc",
+      },
+    }),
+    prisma.assignment.findMany({
+      where: {
+        mentorId: {
+          not: null,
+        },
+        id: {
+          not: input.assignmentId,
+        },
+        status: {
+          in: [...ACTIVE_CONFLICT_ASSIGNMENT_STATUSES],
+        },
+        startAt: {
+          lt: input.endAt,
+        },
+        endAt: {
+          gt: input.startAt,
+        },
+      },
+      select: {
+        mentorId: true,
+      },
+    }),
+  ]);
+
+  const busyMentorIds = new Set(
+    conflictingAssignments
+      .map((item) => item.mentorId)
+      .filter((id): id is number => id !== null)
+  );
+
+  const eligible: AvailableMentorCandidate[] = [];
+
+  for (const mentor of mentors) {
+    if (busyMentorIds.has(mentor.id)) {
+      continue;
+    }
+
+    if (
+      hasClassScheduleConflictForWindow(
+        mentor.user.classschedule,
+        input.startAt,
+        input.endAt
+      )
+    ) {
+      continue;
+    }
+
+    eligible.push({ mentorId: mentor.id });
+  }
+
+  return eligible;
 }
 
 // ======================================================
@@ -287,20 +495,9 @@ export async function createAssignmentWithoutMentor(
       outcome = "CREATED";
     }
 
-    // Assignment, InitialMatchingProcess, dan Outbox
-    // berada dalam transaksi yang sama.
-    await createOutboxEventOnce(
-      {
-        eventId,
-        eventType: "ASSIGNMENT_UPCOMING",
-        payload: {
-          assignmentId,
-        },
-        scheduledAt,
-      },
-      tx
-    );
-
+    // ASSIGNMENT_UPCOMING belum dibuat di tahap ini karena mentor belum
+    // ditetapkan (mentorName belum tersedia). Event ASSIGNMENT_UPCOMING
+    // dibuat secara atomik saat assignMentorToAssignment() menetapkan mentor.
     return {
       outcome,
       assignmentId,
@@ -381,7 +578,7 @@ export async function claimInitialMatching(
         a.mentorId,
         a.status AS assignmentStatus
       FROM InitialMatchingProcess AS p
-      INNER JOIN assignment AS a
+      INNER JOIN Assignment AS a
         ON a.id = p.assignmentId
       WHERE p.assignmentId = ${input.assignmentId}
       FOR UPDATE
@@ -546,7 +743,7 @@ export async function getDueInitialMatchingAssignments(
       a.location AS location,
       a.status AS assignmentStatus
     FROM InitialMatchingProcess AS p
-    INNER JOIN assignment AS a
+    INNER JOIN Assignment AS a
       ON a.id = p.assignmentId
     WHERE
       a.mentorId IS NULL
@@ -812,13 +1009,15 @@ export async function assignMentorToAssignment(
     const assignments = await tx.$queryRaw<
       Array<{
         id: number;
+        studentId: number;
         mentorId: number | null;
         startAt: Date | string;
+        endAt: Date | string;
         status: string;
       }>
     >`
-      SELECT id, mentorId, startAt, status
-      FROM assignment
+      SELECT id, studentId, mentorId, startAt, endAt, status
+      FROM Assignment
       WHERE id = ${input.assignmentId}
       LIMIT 1
       FOR UPDATE
@@ -843,8 +1042,13 @@ export async function assignMentorToAssignment(
     }
 
     const assignmentStartAt = new Date(assignment.startAt);
+    const assignmentEndAt = new Date(assignment.endAt);
 
-    if (!isValidDate(assignmentStartAt)) {
+    if (
+      !isValidDate(assignmentStartAt) ||
+      !isValidDate(assignmentEndAt) ||
+      assignmentEndAt <= assignmentStartAt
+    ) {
       throw new InitialMatchingPersistenceError(
         "INVALID_INPUT",
         "Waktu mulai Assignment tidak valid"
@@ -864,20 +1068,64 @@ export async function assignMentorToAssignment(
       );
     }
 
-    // Pastikan Pendamping benar-benar terdaftar.
+    // Pastikan Pendamping benar-benar terdaftar dan ambil identitas user-nya.
     const mentor = await tx.mentor.findUnique({
       where: {
         id: input.mentorId,
       },
       select: {
         id: true,
+        userId: true,
+        user: {
+          select: {
+            fullName: true,
+          },
+        },
       },
     });
 
-    if (!mentor) {
+    if (!mentor || !mentor.user?.fullName?.trim()) {
       throw new InitialMatchingPersistenceError(
         "MENTOR_NOT_FOUND",
         "Data Pendamping tidak ditemukan"
+      );
+    }
+
+    const student = await tx.student.findUnique({
+      where: {
+        id: assignment.studentId,
+      },
+      select: {
+        id: true,
+        userId: true,
+        user: {
+          select: {
+            fullName: true,
+          },
+        },
+      },
+    });
+
+    if (!student || !student.user?.fullName?.trim()) {
+      throw new InitialMatchingPersistenceError(
+        "STUDENT_NOT_FOUND",
+        "Data Mahasiswa tidak ditemukan"
+      );
+    }
+
+    // Validasi ulang ketersediaan Pendamping di dalam transaksi
+    // untuk mencegah race condition jadwal atau Assignment aktif.
+    const stillAvailable = await isMentorAvailableForAssignmentInTx(tx, {
+      mentorId: input.mentorId,
+      assignmentId: input.assignmentId,
+      startAt: assignmentStartAt,
+      endAt: assignmentEndAt,
+    });
+
+    if (!stillAvailable) {
+      throw new InitialMatchingPersistenceError(
+        "MENTOR_NOT_AVAILABLE",
+        "Pendamping tidak lagi tersedia pada rentang waktu penugasan"
       );
     }
 
@@ -929,7 +1177,10 @@ export async function assignMentorToAssignment(
       );
     }
 
-    // Buat event notifikasi secara atomik.
+    // Buat event notifikasi ASSIGNMENT_ASSIGNED dan ASSIGNMENT_UPCOMING
+    // secara atomik dengan data mahasiswa & pendamping yang valid.
+    const mentorName = mentor.user.fullName.trim();
+    const studentName = student.user.fullName.trim();
     const eventId = `ASSIGNMENT_ASSIGNED:${input.assignmentId}`;
 
     await createOutboxEventOnce(
@@ -938,6 +1189,49 @@ export async function assignMentorToAssignment(
         eventType: "ASSIGNMENT_ASSIGNED",
         payload: {
           assignmentId: input.assignmentId,
+          recipients: [
+            {
+              userId: student.userId,
+              templateKey: "ASSIGNMENT_ASSIGNED_STUDENT",
+              data: {
+                mentorName,
+              },
+            },
+            {
+              userId: mentor.userId,
+              templateKey: "ASSIGNMENT_ASSIGNED_MENTOR",
+              data: {
+                studentName,
+              },
+            },
+          ],
+        },
+      },
+      tx
+    );
+
+    const upcomingEventId = `ASSIGNMENT_UPCOMING:${input.assignmentId}`;
+    const upcomingScheduledAt = new Date(
+      assignmentStartAt.getTime() - 60 * 60 * 1000
+    );
+
+    await createOutboxEventOnce(
+      {
+        eventId: upcomingEventId,
+        eventType: "ASSIGNMENT_UPCOMING",
+        scheduledAt: upcomingScheduledAt,
+        payload: {
+          assignmentId: input.assignmentId,
+          recipients: [
+            {
+              userId: student.userId,
+              templateKey: "ASSIGNMENT_UPCOMING_STUDENT",
+              data: {
+                startAt: assignmentStartAt.toISOString(),
+                mentorName,
+              },
+            },
+          ],
         },
       },
       tx
@@ -1041,13 +1335,14 @@ export async function finalizeInitialMatchingWithoutMentor(
     const assignments = await tx.$queryRaw<
       Array<{
         id: number;
+        studentId: number;
         mentorId: number | null;
         startAt: Date | string;
         status: string;
       }>
     >`
-      SELECT id, mentorId, startAt, status
-      FROM assignment
+      SELECT id, studentId, mentorId, startAt, status
+      FROM Assignment
       WHERE id = ${input.assignmentId}
       LIMIT 1
       FOR UPDATE
@@ -1139,7 +1434,50 @@ export async function finalizeInitialMatchingWithoutMentor(
       );
     }
 
+    const student = await tx.student.findUnique({
+      where: {
+        id: assignment.studentId,
+      },
+      select: {
+        id: true,
+        userId: true,
+        user: {
+          select: {
+            fullName: true,
+          },
+        },
+      },
+    });
+
+    if (!student || !student.user?.fullName?.trim()) {
+      throw new InitialMatchingPersistenceError(
+        "STUDENT_NOT_FOUND",
+        "Data Mahasiswa tidak ditemukan"
+      );
+    }
+
+    const admin = await tx.user.findFirst({
+      where: {
+        role: "ADMIN",
+      },
+      orderBy: {
+        id: "asc",
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (!admin) {
+      throw new InitialMatchingPersistenceError(
+        "INVALID_INPUT",
+        "Tidak ditemukan ADMIN untuk menerima notifikasi Assignment tidak terpenuhi"
+      );
+    }
+
     // Simpan event notifikasi dalam transaksi yang sama.
+    // Alasan unfulfilledReason dipertahankan pada model Assignment,
+    // tidak dimasukkan ke payload strict Notification Validator.
     const eventId = `ASSIGNMENT_UNFULFILLED:${input.assignmentId}`;
 
     await createOutboxEventOnce(
@@ -1148,7 +1486,21 @@ export async function finalizeInitialMatchingWithoutMentor(
         eventType: "ASSIGNMENT_UNFULFILLED",
         payload: {
           assignmentId: input.assignmentId,
-          reason: "NO_MENTOR_AVAILABLE",
+          recipients: [
+            {
+              userId: student.userId,
+              templateKey: "ASSIGNMENT_UNFULFILLED_STUDENT",
+              data: {},
+            },
+            {
+              userId: admin.id,
+              templateKey: "ASSIGNMENT_UNFULFILLED_ADMIN",
+              data: {
+                assignmentId: input.assignmentId,
+                studentName: student.user.fullName.trim(),
+              },
+            },
+          ],
         },
       },
       tx
