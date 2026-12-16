@@ -1,9 +1,11 @@
-﻿
+
 import { Router } from "express";
 
 import {
   createScheduleController,
   getMySchedulesController,
+  updateScheduleController,
+  deleteScheduleController,
 } from "./schedules.controller";
 
 import {
@@ -20,6 +22,18 @@ router.post(
   "/",
   authorizeRole("STUDENT", "MENTOR"),
   createScheduleController
+);
+
+router.patch(
+  "/:id",
+  authorizeRole("STUDENT", "MENTOR"),
+  updateScheduleController
+);
+
+router.delete(
+  "/:id",
+  authorizeRole("STUDENT", "MENTOR"),
+  deleteScheduleController
 );
 
 // Mahasiswa dan pendamping hanya dapat melihat jadwal miliknya.

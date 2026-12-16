@@ -538,3 +538,513 @@ export async function acceptAssignment(
     },
   });
 }
+
+// ======================================================
+// LEGACY PERMISSION SCHEDULER COMPATIBILITY
+// ======================================================
+
+export type ReplacementTransferErrorKind =
+  | "CANDIDATE_INVALID"
+  | "PROCESS_CHANGED";
+
+export class ReplacementTransferError extends Error {
+  constructor(
+    public readonly kind: ReplacementTransferErrorKind,
+    message: string
+  ) {
+    super(message);
+    this.name = "ReplacementTransferError";
+    Object.setPrototypeOf(this, new.target.prototype);
+  }
+}
+
+/**
+ * Memilih satu kandidat secara acak.
+ * Pemilihan kandidat tetap menjadi tanggung jawab Matcher.
+ */
+export function selectRandomEligibleMentor<T>(
+  candidates: T[]
+): T | null {
+  if (candidates.length === 0) {
+    return null;
+  }
+
+  const randomIndex = Math.floor(
+    Math.random() * candidates.length
+  );
+
+  return candidates[randomIndex] ?? null;
+}
+// ======================================================
+// LEGACY PERMISSION TRANSFER
+// Khusus Permission berstatus PENDING
+// ======================================================
+
+export async function transferAssignmentToReplacement(
+  permissionId: number,
+  replacementMentorId: number,
+  processToken: string
+) {
+  if (
+    !Number.isInteger(permissionId) ||
+    permissionId <= 0 ||
+    !Number.isInteger(replacementMentorId) ||
+    replacementMentorId <= 0 ||
+    !processToken
+  ) {
+    throw new Error(
+      "ID pengajuan izin, Pendamping pengganti, atau token tidak valid"
+    );
+  }
+
+  return prisma.$transaction(
+    async (tx) => {
+      const permission = await tx.permission.findUnique({
+        where: { id: permissionId },
+        include: {
+          mentor: {
+            include: {
+              user: {
+                select: {
+                  id: true,
+                  fullName: true,
+                },
+              },
+            },
+          },
+          assignment: {
+            include: {
+              student: {
+                include: {
+                  user: {
+                    select: {
+                      id: true,
+                      fullName: true,
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      });
+
+      if (!permission || permission.status !== "PENDING") {
+        throw new ReplacementTransferError(
+          "PROCESS_CHANGED",
+          "Pengajuan izin tidak ditemukan atau sudah diproses"
+        );
+      }
+
+      if (
+        permission.processStatus !== "FINALIZING" ||
+        permission.processToken !== processToken ||
+        !permission.assignmentId ||
+        !permission.assignment
+      ) {
+        throw new ReplacementTransferError(
+          "PROCESS_CHANGED",
+          "Token atau status proses Permission sudah berubah"
+        );
+      }
+
+      const assignment = permission.assignment;
+      const originalMentor = permission.mentor;
+
+      if (
+        assignment.mentorId !== originalMentor.id ||
+        !["PENDING", "ACCEPTED", "ONGOING"].includes(
+          assignment.status
+        )
+      ) {
+        throw new ReplacementTransferError(
+          "PROCESS_CHANGED",
+          "Assignment sudah berubah atau tidak dapat dialihkan"
+        );
+      }
+
+      // Jangan mengambil Assignment yang sedang dikelola
+      // Replacement Orchestrator baru.
+      if (
+        assignment.replacementOwnerProcessId !== null ||
+        assignment.replacementLockToken !== null ||
+        assignment.replacementLockUntil !== null
+      ) {
+        throw new ReplacementTransferError(
+          "PROCESS_CHANGED",
+          "Assignment sedang dikunci oleh ReplacementProcess lain"
+        );
+      }
+
+      if (replacementMentorId === originalMentor.id) {
+        throw new ReplacementTransferError(
+          "CANDIDATE_INVALID",
+          "Pendamping pengganti tidak boleh sama dengan Pendamping asal"
+        );
+      }
+
+      const replacementMentor = await tx.mentor.findUnique({
+        where: {
+          id: replacementMentorId,
+        },
+        include: {
+          user: {
+            select: {
+              id: true,
+              fullName: true,
+            },
+          },
+        },
+      });
+
+      if (!replacementMentor) {
+        throw new ReplacementTransferError(
+          "CANDIDATE_INVALID",
+          "Pendamping pengganti tidak ditemukan"
+        );
+      }
+
+      // Pastikan kandidat belum pernah dicoba
+      // dalam siklus Permission legacy ini.
+      const previousAttempt =
+        await tx.replacementattempt.findFirst({
+          where: {
+            permissionId,
+            mentorId: replacementMentorId,
+          },
+          select: {
+            id: true,
+          },
+        });
+
+      if (previousAttempt) {
+        throw new ReplacementTransferError(
+          "CANDIDATE_INVALID",
+          "Pendamping ini sudah pernah dicoba"
+        );
+      }
+
+      // Validasi jadwal kuliah.
+      const classSchedules = await tx.classschedule.findMany({
+        where: {
+          userId: replacementMentor.user.id,
+        },
+        select: {
+          dayOfWeek: true,
+          startTime: true,
+          endTime: true,
+        },
+      });
+
+      const dayOfWeek = getJakartaDayOfWeek(
+        assignment.startAt
+      );
+
+      const requestedStart = getJakartaMinutesOfDay(
+        assignment.startAt
+      );
+
+      const requestedEnd = getJakartaMinutesOfDay(
+        assignment.endAt
+      );
+
+      const classConflict = classSchedules.some(
+        (schedule) => {
+          if (schedule.dayOfWeek !== dayOfWeek) {
+            return false;
+          }
+
+          const [startHour, startMinute] =
+            schedule.startTime.split(":").map(Number);
+
+          const [endHour, endMinute] =
+            schedule.endTime.split(":").map(Number);
+
+          const classStart =
+            startHour * 60 + startMinute;
+
+          const classEnd =
+            endHour * 60 + endMinute;
+
+          return (
+            requestedStart < classEnd &&
+            requestedEnd > classStart
+          );
+        }
+      );
+
+      if (classConflict) {
+        throw new ReplacementTransferError(
+          "CANDIDATE_INVALID",
+          "Pendamping pengganti memiliki jadwal kuliah yang bentrok"
+        );
+      }
+
+      // Validasi Assignment aktif lainnya.
+      const assignmentConflict =
+        await tx.assignment.findFirst({
+          where: {
+            mentorId: replacementMentorId,
+            id: {
+              not: assignment.id,
+            },
+            status: {
+              in: ["PENDING", "ACCEPTED", "ONGOING"],
+            },
+            startAt: {
+              lt: assignment.endAt,
+            },
+            endAt: {
+              gt: assignment.startAt,
+            },
+          },
+          select: {
+            id: true,
+          },
+        });
+
+      if (assignmentConflict) {
+        throw new ReplacementTransferError(
+          "CANDIDATE_INVALID",
+          "Pendamping pengganti memiliki penugasan lain yang bentrok"
+        );
+      }
+
+      // Validasi pengajuan izin aktif lainnya.
+      const permissionConflict =
+        await tx.permission.findFirst({
+          where: {
+            mentorId: replacementMentorId,
+            assignmentId: {
+              not: null,
+            },
+            status: {
+              in: ["PENDING", "REPLACEMENT_PENDING"],
+            },
+            startAt: {
+              lt: assignment.endAt,
+            },
+            endAt: {
+              gt: assignment.startAt,
+            },
+          },
+          select: {
+            id: true,
+          },
+        });
+
+      if (permissionConflict) {
+        throw new ReplacementTransferError(
+          "CANDIDATE_INVALID",
+          "Pendamping pengganti memiliki pengajuan izin aktif yang bentrok"
+        );
+      }
+
+      // Jangan menggabungkan Permission legacy dengan
+      // ReplacementProcess yang sudah dimiliki Orchestrator.
+      const existingReplacementProcess =
+        await tx.replacementProcess.findFirst({
+          where: {
+            OR: [
+              {
+                permissionId,
+              },
+              {
+                triggerType: "PERMISSION",
+                triggerEventId: `PERMISSION:${permissionId}`,
+              },
+            ],
+          },
+          select: {
+            id: true,
+          },
+        });
+
+      if (existingReplacementProcess) {
+        throw new ReplacementTransferError(
+          "PROCESS_CHANGED",
+          "Permission sudah memiliki ReplacementProcess"
+        );
+      }
+
+      const now = new Date();
+      const triggerEventId = `PERMISSION:${permissionId}`;
+
+      // Buat catatan ReplacementProcess terminal untuk
+      // memenuhi relasi AssignmentMentorHistory.
+      // Status REPLACED mencegah Orchestrator mengambilnya.
+      const legacyProcess =
+        await tx.replacementProcess.create({
+          data: {
+            assignmentId: assignment.id,
+            permissionId,
+            triggerType: "PERMISSION",
+            triggerEventId,
+            status: "REPLACED",
+            completedAt: now,
+          },
+          select: {
+            id: true,
+          },
+        });
+
+      // Finalisasi Permission legacy.
+      const permissionUpdate =
+        await tx.permission.updateMany({
+          where: {
+            id: permissionId,
+            mentorId: originalMentor.id,
+            assignmentId: assignment.id,
+            status: "PENDING",
+            processStatus: "FINALIZING",
+            processToken,
+          },
+          data: {
+            status: "APPROVED",
+            processStatus: "COMPLETED",
+            processToken: null,
+          },
+        });
+
+      if (permissionUpdate.count !== 1) {
+        throw new ReplacementTransferError(
+          "PROCESS_CHANGED",
+          "Pengajuan izin sudah diproses oleh proses lain"
+        );
+      }
+
+      // Transfer Assignment hanya jika belum ada replacement lock.
+      const assignmentUpdate =
+        await tx.assignment.updateMany({
+          where: {
+            id: assignment.id,
+            mentorId: originalMentor.id,
+            status: {
+              in: ["PENDING", "ACCEPTED", "ONGOING"],
+            },
+            replacementOwnerProcessId: null,
+            replacementLockToken: null,
+            replacementLockUntil: null,
+          },
+          data: {
+            mentorId: replacementMentor.id,
+            status: "PENDING",
+            mentorAcceptedAt: null,
+          },
+        });
+
+      if (assignmentUpdate.count !== 1) {
+        throw new ReplacementTransferError(
+          "PROCESS_CHANGED",
+          "Assignment berubah atau sudah dikunci oleh proses lain"
+        );
+      }
+
+      // Simpan ReplacementAttempt dengan relasi proses baru.
+      const replacementAttempt =
+        await tx.replacementattempt.create({
+          data: {
+            assignmentId: assignment.id,
+            permissionId: permission.id,
+            replacementProcessId: legacyProcess.id,
+            mentorId: replacementMentor.id,
+            status: "ACCEPTED",
+            respondedAt: now,
+          },
+        });
+
+      // Simpan riwayat perpindahan Pendamping.
+      await tx.assignmentMentorHistory.create({
+        data: {
+          assignmentId: assignment.id,
+          oldMentorId: originalMentor.id,
+          newMentorId: replacementMentor.id,
+          replacementProcessId: legacyProcess.id,
+        },
+      });
+
+      // Notifikasi untuk Pendamping asal.
+      await createNotification(
+        {
+          userId: originalMentor.user.id,
+          title: "Pengajuan Izin Disetujui",
+          body:
+            "Pengajuan izin Anda telah disetujui. Pendamping pengganti telah ditemukan untuk jadwal tersebut.",
+          referenceId: assignment.id,
+        },
+        tx
+      );
+
+      // Notifikasi untuk Pendamping pengganti.
+      await createNotification(
+        {
+          userId: replacementMentor.user.id,
+          title: "Penugasan Pengganti Baru",
+          body: `Anda resmi menjadi Pendamping pengganti untuk mahasiswa ${assignment.student.user.fullName}.`,
+          referenceId: assignment.id,
+        },
+        tx
+      );
+
+      // Notifikasi untuk Mahasiswa.
+      await createNotification(
+        {
+          userId: assignment.student.user.id,
+          title: "Pendamping Pengganti Ditemukan",
+          body: `Pendamping untuk jadwal Anda telah dialihkan kepada ${replacementMentor.user.fullName}.`,
+          referenceId: assignment.id,
+        },
+        tx
+      );
+
+      // Notifikasi Admin.
+      const admin = await tx.user.findFirst({
+        where: {
+          role: "ADMIN",
+        },
+        orderBy: {
+          id: "asc",
+        },
+        select: {
+          id: true,
+        },
+      });
+
+      if (admin) {
+        await createNotification(
+          {
+            userId: admin.id,
+            title: "Pendamping Pengganti Ditetapkan",
+            body: `Jadwal mahasiswa ${assignment.student.user.fullName} telah dialihkan dari ${originalMentor.user.fullName} kepada ${replacementMentor.user.fullName}.`,
+            referenceId: assignment.id,
+          },
+          tx
+        );
+      }
+
+      const updatedAssignment =
+        await tx.assignment.findUnique({
+          where: {
+            id: assignment.id,
+          },
+        });
+
+      const updatedPermission =
+        await tx.permission.findUnique({
+          where: {
+            id: permission.id,
+          },
+        });
+
+      return {
+        assignment: updatedAssignment,
+        permission: updatedPermission,
+        replacementAttempt,
+      };
+    },
+    {
+      isolationLevel:
+        Prisma.TransactionIsolationLevel.Serializable,
+    }
+  );
+}

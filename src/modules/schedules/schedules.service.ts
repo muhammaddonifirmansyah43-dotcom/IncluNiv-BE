@@ -1,5 +1,7 @@
 
 import { prisma } from "../../config/prisma";
+import type { UserRole } from "../../middleware/auth.middleware";
+import { saveMentorScheduleChangeWithOutbox } from "./schedules.persistence";
 
 export interface CreateScheduleInput {
   courseName: string;
@@ -103,8 +105,21 @@ async function checkScheduleConflict(
 
 export async function createSchedule(
   userId: number,
-  data: ScheduleInput
+  data: ScheduleInput,
+  role?: UserRole,
+  idempotencyKey?: string
 ) {
+  if (role === "MENTOR") {
+    const result = await saveMentorScheduleChangeWithOutbox({
+      action: "CREATE",
+      userId,
+      idempotencyKey: idempotencyKey ?? "",
+      data,
+    });
+
+    return result.newSchedule;
+  }
+
   validateSchedule(data);
 
   await checkScheduleConflict(userId, data);
@@ -146,8 +161,21 @@ export async function getMySchedules(userId: number) {
 export async function updateSchedule(
   scheduleId: number,
   userId: number,
-  data: Partial<ScheduleInput>
+  data: Partial<ScheduleInput>,
+  role?: UserRole,
+  idempotencyKey?: string
 ) {
+  if (role === "MENTOR") {
+    const result = await saveMentorScheduleChangeWithOutbox({
+      action: "UPDATE",
+      scheduleId,
+      userId,
+      idempotencyKey: idempotencyKey ?? "",
+      data,
+    });
+
+    return result.newSchedule;
+  }
   // Pastikan jadwal ada dan milik pengguna.
   const existingSchedule =
     await prisma.classschedule.findFirst({
@@ -215,8 +243,20 @@ export async function updateSchedule(
 
 export async function deleteSchedule(
   scheduleId: number,
-  userId: number
+  userId: number,
+  role?: UserRole,
+  idempotencyKey?: string
 ) {
+  if (role === "MENTOR") {
+    const result = await saveMentorScheduleChangeWithOutbox({
+      action: "DELETE",
+      scheduleId,
+      userId,
+      idempotencyKey: idempotencyKey ?? "",
+    });
+
+    return result.oldSchedule;
+  }
   // Pastikan jadwal ada dan milik pengguna.
   const existingSchedule =
     await prisma.classschedule.findFirst({

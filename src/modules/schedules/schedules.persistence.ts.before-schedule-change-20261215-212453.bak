@@ -1,0 +1,113 @@
+import { prisma } from "../../config/prisma";
+
+// ======================================================
+// TYPES
+// ======================================================
+
+export type ActiveSemester = {
+  id: number;
+  startDate: Date;
+  endDate: Date;
+} | null;
+
+export type GetStudentClassSchedulesInput = {
+  semesterId: number;
+};
+
+export type StudentClassSchedule = {
+  id: number;
+  studentId: number;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+  location: string | null;
+};
+
+// ======================================================
+// 1. GET ACTIVE SEMESTER
+// ======================================================
+
+export async function getActiveSemester(): Promise<ActiveSemester> {
+  return prisma.semester.findFirst({
+    where: {
+      status: "ACTIVE",
+    },
+    orderBy: [
+      { startDate: "desc" },
+      { id: "desc" },
+    ],
+    select: {
+      id: true,
+      startDate: true,
+      endDate: true,
+    },
+  });
+}
+
+// ======================================================
+// 2. GET STUDENT CLASS SCHEDULES FOR SEMESTER
+// ======================================================
+
+export async function getStudentClassSchedulesForSemester(
+  input: GetStudentClassSchedulesInput
+): Promise<StudentClassSchedule[]> {
+  if (
+    !Number.isInteger(input.semesterId) ||
+    input.semesterId <= 0
+  ) {
+    throw new Error("Semester ID tidak valid");
+  }
+
+  const schedules = await prisma.classschedule.findMany({
+    where: {
+      semesterId: input.semesterId,
+      user: {
+        is: {
+          student: {
+            isNot: null,
+          },
+        },
+      },
+    },
+    select: {
+      id: true,
+      dayOfWeek: true,
+      startTime: true,
+      endTime: true,
+      location: true,
+      user: {
+        select: {
+          student: {
+            select: {
+              id: true,
+            },
+          },
+        },
+      },
+    },
+    orderBy: [
+      { dayOfWeek: "asc" },
+      { startTime: "asc" },
+      { id: "asc" },
+    ],
+  });
+
+  const result: StudentClassSchedule[] = [];
+
+  for (const schedule of schedules) {
+    const student = schedule.user.student;
+
+    if (!student) continue;
+
+    result.push({
+      id: schedule.id,
+      studentId: student.id,
+      dayOfWeek: schedule.dayOfWeek,
+      startTime: schedule.startTime,
+      endTime: schedule.endTime,
+      location: schedule.location,
+    });
+  }
+
+  return result;
+}

@@ -32,6 +32,7 @@ export type assignment_status = (typeof assignment_status)[keyof typeof assignme
 
 export const permission_status = {
   PENDING: 'PENDING',
+  REPLACEMENT_PENDING: 'REPLACEMENT_PENDING',
   APPROVED: 'APPROVED',
   APPROVED_NO_REPLACEMENT: 'APPROVED_NO_REPLACEMENT'
 } as const
@@ -87,6 +88,7 @@ export const outbox_status = {
   PROCESSING: 'PROCESSING',
   RETRY_WAIT: 'RETRY_WAIT',
   COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
   FAILED: 'FAILED'
 } as const
 

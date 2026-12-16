@@ -50,13 +50,12 @@ export async function createScheduleController(
       });
     }
 
-    const schedule = await createSchedule(req.user.userId, {
-      courseName,
-      dayOfWeek,
-      startTime,
-      endTime,
-      location,
-    });
+    const schedule = await createSchedule(
+      req.user.userId,
+      { courseName, dayOfWeek, startTime, endTime, location },
+      req.user.role,
+      req.get("Idempotency-Key") ?? undefined
+    );
 
     return res.status(201).json({
       success: true,
@@ -147,7 +146,9 @@ export async function updateScheduleController(
     const schedule = await updateSchedule(
       scheduleId,
       req.user.userId,
-      { courseName, dayOfWeek, startTime, endTime, location }
+      { courseName, dayOfWeek, startTime, endTime, location },
+      req.user.role,
+      req.get("Idempotency-Key") ?? undefined
     );
 
     return res.status(200).json({
@@ -193,7 +194,7 @@ export async function deleteScheduleController(
       });
     }
 
-    await deleteSchedule(scheduleId, req.user.userId);
+    await deleteSchedule(scheduleId, req.user.userId, req.user.role, req.get("Idempotency-Key") ?? undefined);
 
     return res.status(200).json({
       success: true,

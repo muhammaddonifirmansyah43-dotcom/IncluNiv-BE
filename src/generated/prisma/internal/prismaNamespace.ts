@@ -1690,6 +1690,8 @@ export const PermissionScalarFieldEnum = {
   status: 'status',
   processStatus: 'processStatus',
   processToken: 'processToken',
+  idempotencyKey: 'idempotencyKey',
+  idempotencyPayloadHash: 'idempotencyPayloadHash',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1821,6 +1823,7 @@ export const OutboxEventScalarFieldEnum = {
   eventType: 'eventType',
   payload: 'payload',
   status: 'status',
+  scheduledAt: 'scheduledAt',
   claimToken: 'claimToken',
   claimUntil: 'claimUntil',
   attemptCount: 'attemptCount',
@@ -1912,7 +1915,9 @@ export type notificationOrderByRelevanceFieldEnum = (typeof notificationOrderByR
 
 export const permissionOrderByRelevanceFieldEnum = {
   reason: 'reason',
-  processToken: 'processToken'
+  processToken: 'processToken',
+  idempotencyKey: 'idempotencyKey',
+  idempotencyPayloadHash: 'idempotencyPayloadHash'
 } as const
 
 export type permissionOrderByRelevanceFieldEnum = (typeof permissionOrderByRelevanceFieldEnum)[keyof typeof permissionOrderByRelevanceFieldEnum]

@@ -39,6 +39,7 @@ export type OutboxEventMinAggregateOutputType = {
   eventId: string | null
   eventType: string | null
   status: $Enums.outbox_status | null
+  scheduledAt: Date | null
   claimToken: string | null
   claimUntil: Date | null
   attemptCount: number | null
@@ -54,6 +55,7 @@ export type OutboxEventMaxAggregateOutputType = {
   eventId: string | null
   eventType: string | null
   status: $Enums.outbox_status | null
+  scheduledAt: Date | null
   claimToken: string | null
   claimUntil: Date | null
   attemptCount: number | null
@@ -70,6 +72,7 @@ export type OutboxEventCountAggregateOutputType = {
   eventType: number
   payload: number
   status: number
+  scheduledAt: number
   claimToken: number
   claimUntil: number
   attemptCount: number
@@ -95,6 +98,7 @@ export type OutboxEventMinAggregateInputType = {
   eventId?: true
   eventType?: true
   status?: true
+  scheduledAt?: true
   claimToken?: true
   claimUntil?: true
   attemptCount?: true
@@ -110,6 +114,7 @@ export type OutboxEventMaxAggregateInputType = {
   eventId?: true
   eventType?: true
   status?: true
+  scheduledAt?: true
   claimToken?: true
   claimUntil?: true
   attemptCount?: true
@@ -126,6 +131,7 @@ export type OutboxEventCountAggregateInputType = {
   eventType?: true
   payload?: true
   status?: true
+  scheduledAt?: true
   claimToken?: true
   claimUntil?: true
   attemptCount?: true
@@ -229,6 +235,7 @@ export type OutboxEventGroupByOutputType = {
   eventType: string
   payload: runtime.JsonValue
   status: $Enums.outbox_status
+  scheduledAt: Date | null
   claimToken: string | null
   claimUntil: Date | null
   attemptCount: number
@@ -268,6 +275,7 @@ export type OutboxEventWhereInput = {
   eventType?: Prisma.StringFilter<"OutboxEvent"> | string
   payload?: Prisma.JsonFilter<"OutboxEvent">
   status?: Prisma.Enumoutbox_statusFilter<"OutboxEvent"> | $Enums.outbox_status
+  scheduledAt?: Prisma.DateTimeNullableFilter<"OutboxEvent"> | Date | string | null
   claimToken?: Prisma.StringNullableFilter<"OutboxEvent"> | string | null
   claimUntil?: Prisma.DateTimeNullableFilter<"OutboxEvent"> | Date | string | null
   attemptCount?: Prisma.IntFilter<"OutboxEvent"> | number
@@ -284,6 +292,7 @@ export type OutboxEventOrderByWithRelationInput = {
   eventType?: Prisma.SortOrder
   payload?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   claimToken?: Prisma.SortOrderInput | Prisma.SortOrder
   claimUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   attemptCount?: Prisma.SortOrder
@@ -304,6 +313,7 @@ export type OutboxEventWhereUniqueInput = Prisma.AtLeast<{
   eventType?: Prisma.StringFilter<"OutboxEvent"> | string
   payload?: Prisma.JsonFilter<"OutboxEvent">
   status?: Prisma.Enumoutbox_statusFilter<"OutboxEvent"> | $Enums.outbox_status
+  scheduledAt?: Prisma.DateTimeNullableFilter<"OutboxEvent"> | Date | string | null
   claimToken?: Prisma.StringNullableFilter<"OutboxEvent"> | string | null
   claimUntil?: Prisma.DateTimeNullableFilter<"OutboxEvent"> | Date | string | null
   attemptCount?: Prisma.IntFilter<"OutboxEvent"> | number
@@ -320,6 +330,7 @@ export type OutboxEventOrderByWithAggregationInput = {
   eventType?: Prisma.SortOrder
   payload?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrderInput | Prisma.SortOrder
   claimToken?: Prisma.SortOrderInput | Prisma.SortOrder
   claimUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   attemptCount?: Prisma.SortOrder
@@ -344,6 +355,7 @@ export type OutboxEventScalarWhereWithAggregatesInput = {
   eventType?: Prisma.StringWithAggregatesFilter<"OutboxEvent"> | string
   payload?: Prisma.JsonWithAggregatesFilter<"OutboxEvent">
   status?: Prisma.Enumoutbox_statusWithAggregatesFilter<"OutboxEvent"> | $Enums.outbox_status
+  scheduledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OutboxEvent"> | Date | string | null
   claimToken?: Prisma.StringNullableWithAggregatesFilter<"OutboxEvent"> | string | null
   claimUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"OutboxEvent"> | Date | string | null
   attemptCount?: Prisma.IntWithAggregatesFilter<"OutboxEvent"> | number
@@ -360,6 +372,7 @@ export type OutboxEventCreateInput = {
   eventType: string
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.outbox_status
+  scheduledAt?: Date | string | null
   claimToken?: string | null
   claimUntil?: Date | string | null
   attemptCount?: number
@@ -376,6 +389,7 @@ export type OutboxEventUncheckedCreateInput = {
   eventType: string
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.outbox_status
+  scheduledAt?: Date | string | null
   claimToken?: string | null
   claimUntil?: Date | string | null
   attemptCount?: number
@@ -392,6 +406,7 @@ export type OutboxEventUpdateInput = {
   eventType?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.Enumoutbox_statusFieldUpdateOperationsInput | $Enums.outbox_status
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   claimToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   claimUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -408,6 +423,7 @@ export type OutboxEventUncheckedUpdateInput = {
   eventType?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.Enumoutbox_statusFieldUpdateOperationsInput | $Enums.outbox_status
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   claimToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   claimUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -424,6 +440,7 @@ export type OutboxEventCreateManyInput = {
   eventType: string
   payload: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.outbox_status
+  scheduledAt?: Date | string | null
   claimToken?: string | null
   claimUntil?: Date | string | null
   attemptCount?: number
@@ -440,6 +457,7 @@ export type OutboxEventUpdateManyMutationInput = {
   eventType?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.Enumoutbox_statusFieldUpdateOperationsInput | $Enums.outbox_status
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   claimToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   claimUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -456,6 +474,7 @@ export type OutboxEventUncheckedUpdateManyInput = {
   eventType?: Prisma.StringFieldUpdateOperationsInput | string
   payload?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.Enumoutbox_statusFieldUpdateOperationsInput | $Enums.outbox_status
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   claimToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   claimUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   attemptCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -478,6 +497,7 @@ export type OutboxEventCountOrderByAggregateInput = {
   eventType?: Prisma.SortOrder
   payload?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrder
   claimToken?: Prisma.SortOrder
   claimUntil?: Prisma.SortOrder
   attemptCount?: Prisma.SortOrder
@@ -497,6 +517,7 @@ export type OutboxEventMaxOrderByAggregateInput = {
   eventId?: Prisma.SortOrder
   eventType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrder
   claimToken?: Prisma.SortOrder
   claimUntil?: Prisma.SortOrder
   attemptCount?: Prisma.SortOrder
@@ -512,6 +533,7 @@ export type OutboxEventMinOrderByAggregateInput = {
   eventId?: Prisma.SortOrder
   eventType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  scheduledAt?: Prisma.SortOrder
   claimToken?: Prisma.SortOrder
   claimUntil?: Prisma.SortOrder
   attemptCount?: Prisma.SortOrder
@@ -538,6 +560,7 @@ export type OutboxEventSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   eventType?: boolean
   payload?: boolean
   status?: boolean
+  scheduledAt?: boolean
   claimToken?: boolean
   claimUntil?: boolean
   attemptCount?: boolean
@@ -556,6 +579,7 @@ export type OutboxEventSelectScalar = {
   eventType?: boolean
   payload?: boolean
   status?: boolean
+  scheduledAt?: boolean
   claimToken?: boolean
   claimUntil?: boolean
   attemptCount?: boolean
@@ -566,7 +590,7 @@ export type OutboxEventSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OutboxEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eventId" | "eventType" | "payload" | "status" | "claimToken" | "claimUntil" | "attemptCount" | "nextRetryAt" | "lastError" | "processedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["outboxEvent"]>
+export type OutboxEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eventId" | "eventType" | "payload" | "status" | "scheduledAt" | "claimToken" | "claimUntil" | "attemptCount" | "nextRetryAt" | "lastError" | "processedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["outboxEvent"]>
 
 export type $OutboxEventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "OutboxEvent"
@@ -577,6 +601,7 @@ export type $OutboxEventPayload<ExtArgs extends runtime.Types.Extensions.Interna
     eventType: string
     payload: runtime.JsonValue
     status: $Enums.outbox_status
+    scheduledAt: Date | null
     claimToken: string | null
     claimUntil: Date | null
     attemptCount: number
@@ -959,6 +984,7 @@ export interface OutboxEventFieldRefs {
   readonly eventType: Prisma.FieldRef<"OutboxEvent", 'String'>
   readonly payload: Prisma.FieldRef<"OutboxEvent", 'Json'>
   readonly status: Prisma.FieldRef<"OutboxEvent", 'outbox_status'>
+  readonly scheduledAt: Prisma.FieldRef<"OutboxEvent", 'DateTime'>
   readonly claimToken: Prisma.FieldRef<"OutboxEvent", 'String'>
   readonly claimUntil: Prisma.FieldRef<"OutboxEvent", 'DateTime'>
   readonly attemptCount: Prisma.FieldRef<"OutboxEvent", 'Int'>
