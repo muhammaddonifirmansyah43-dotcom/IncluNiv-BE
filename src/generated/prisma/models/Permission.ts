@@ -48,6 +48,8 @@ export type PermissionMinAggregateOutputType = {
   status: $Enums.permission_status | null
   processStatus: $Enums.permission_process_status | null
   processToken: string | null
+  idempotencyKey: string | null
+  idempotencyPayloadHash: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +64,8 @@ export type PermissionMaxAggregateOutputType = {
   status: $Enums.permission_status | null
   processStatus: $Enums.permission_process_status | null
   processToken: string | null
+  idempotencyKey: string | null
+  idempotencyPayloadHash: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -76,6 +80,8 @@ export type PermissionCountAggregateOutputType = {
   status: number
   processStatus: number
   processToken: number
+  idempotencyKey: number
+  idempotencyPayloadHash: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -104,6 +110,8 @@ export type PermissionMinAggregateInputType = {
   status?: true
   processStatus?: true
   processToken?: true
+  idempotencyKey?: true
+  idempotencyPayloadHash?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -118,6 +126,8 @@ export type PermissionMaxAggregateInputType = {
   status?: true
   processStatus?: true
   processToken?: true
+  idempotencyKey?: true
+  idempotencyPayloadHash?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -132,6 +142,8 @@ export type PermissionCountAggregateInputType = {
   status?: true
   processStatus?: true
   processToken?: true
+  idempotencyKey?: true
+  idempotencyPayloadHash?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -233,6 +245,8 @@ export type PermissionGroupByOutputType = {
   status: $Enums.permission_status
   processStatus: $Enums.permission_process_status
   processToken: string | null
+  idempotencyKey: string | null
+  idempotencyPayloadHash: string | null
   createdAt: Date
   updatedAt: Date
   _count: PermissionCountAggregateOutputType | null
@@ -270,6 +284,8 @@ export type permissionWhereInput = {
   status?: Prisma.Enumpermission_statusFilter<"permission"> | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFilter<"permission"> | $Enums.permission_process_status
   processToken?: Prisma.StringNullableFilter<"permission"> | string | null
+  idempotencyKey?: Prisma.StringNullableFilter<"permission"> | string | null
+  idempotencyPayloadHash?: Prisma.StringNullableFilter<"permission"> | string | null
   createdAt?: Prisma.DateTimeFilter<"permission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"permission"> | Date | string
   assignment?: Prisma.XOR<Prisma.AssignmentNullableScalarRelationFilter, Prisma.assignmentWhereInput> | null
@@ -288,6 +304,8 @@ export type permissionOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   processStatus?: Prisma.SortOrder
   processToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  idempotencyPayloadHash?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   assignment?: Prisma.assignmentOrderByWithRelationInput
@@ -299,6 +317,7 @@ export type permissionOrderByWithRelationInput = {
 
 export type permissionWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  mentorId_idempotencyKey?: Prisma.permissionMentorIdIdempotencyKeyCompoundUniqueInput
   AND?: Prisma.permissionWhereInput | Prisma.permissionWhereInput[]
   OR?: Prisma.permissionWhereInput[]
   NOT?: Prisma.permissionWhereInput | Prisma.permissionWhereInput[]
@@ -310,13 +329,15 @@ export type permissionWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.Enumpermission_statusFilter<"permission"> | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFilter<"permission"> | $Enums.permission_process_status
   processToken?: Prisma.StringNullableFilter<"permission"> | string | null
+  idempotencyKey?: Prisma.StringNullableFilter<"permission"> | string | null
+  idempotencyPayloadHash?: Prisma.StringNullableFilter<"permission"> | string | null
   createdAt?: Prisma.DateTimeFilter<"permission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"permission"> | Date | string
   assignment?: Prisma.XOR<Prisma.AssignmentNullableScalarRelationFilter, Prisma.assignmentWhereInput> | null
   mentor?: Prisma.XOR<Prisma.MentorScalarRelationFilter, Prisma.mentorWhereInput>
   replacementAttempts?: Prisma.ReplacementattemptListRelationFilter
   replacementProcesses?: Prisma.ReplacementProcessListRelationFilter
-}, "id">
+}, "id" | "mentorId_idempotencyKey">
 
 export type permissionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -328,6 +349,8 @@ export type permissionOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   processStatus?: Prisma.SortOrder
   processToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  idempotencyPayloadHash?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.permissionCountOrderByAggregateInput
@@ -350,6 +373,8 @@ export type permissionScalarWhereWithAggregatesInput = {
   status?: Prisma.Enumpermission_statusWithAggregatesFilter<"permission"> | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusWithAggregatesFilter<"permission"> | $Enums.permission_process_status
   processToken?: Prisma.StringNullableWithAggregatesFilter<"permission"> | string | null
+  idempotencyKey?: Prisma.StringNullableWithAggregatesFilter<"permission"> | string | null
+  idempotencyPayloadHash?: Prisma.StringNullableWithAggregatesFilter<"permission"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"permission"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"permission"> | Date | string
 }
@@ -361,6 +386,8 @@ export type permissionCreateInput = {
   status?: $Enums.permission_status
   processStatus?: $Enums.permission_process_status
   processToken?: string | null
+  idempotencyKey?: string | null
+  idempotencyPayloadHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   assignment?: Prisma.assignmentCreateNestedOneWithoutPermissionInput
@@ -379,6 +406,8 @@ export type permissionUncheckedCreateInput = {
   status?: $Enums.permission_status
   processStatus?: $Enums.permission_process_status
   processToken?: string | null
+  idempotencyKey?: string | null
+  idempotencyPayloadHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutPermissionInput
@@ -392,6 +421,8 @@ export type permissionUpdateInput = {
   status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyPayloadHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignment?: Prisma.assignmentUpdateOneWithoutPermissionNestedInput
@@ -410,6 +441,8 @@ export type permissionUncheckedUpdateInput = {
   status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyPayloadHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutPermissionNestedInput
@@ -426,6 +459,8 @@ export type permissionCreateManyInput = {
   status?: $Enums.permission_status
   processStatus?: $Enums.permission_process_status
   processToken?: string | null
+  idempotencyKey?: string | null
+  idempotencyPayloadHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -437,6 +472,8 @@ export type permissionUpdateManyMutationInput = {
   status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyPayloadHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -451,6 +488,8 @@ export type permissionUncheckedUpdateManyInput = {
   status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyPayloadHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -471,6 +510,11 @@ export type permissionOrderByRelevanceInput = {
   search: string
 }
 
+export type permissionMentorIdIdempotencyKeyCompoundUniqueInput = {
+  mentorId: number
+  idempotencyKey: string
+}
+
 export type permissionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   mentorId?: Prisma.SortOrder
@@ -481,6 +525,8 @@ export type permissionCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   processStatus?: Prisma.SortOrder
   processToken?: Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrder
+  idempotencyPayloadHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -501,6 +547,8 @@ export type permissionMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   processStatus?: Prisma.SortOrder
   processToken?: Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrder
+  idempotencyPayloadHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -515,6 +563,8 @@ export type permissionMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   processStatus?: Prisma.SortOrder
   processToken?: Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrder
+  idempotencyPayloadHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -661,6 +711,8 @@ export type permissionCreateWithoutAssignmentInput = {
   status?: $Enums.permission_status
   processStatus?: $Enums.permission_process_status
   processToken?: string | null
+  idempotencyKey?: string | null
+  idempotencyPayloadHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   mentor: Prisma.mentorCreateNestedOneWithoutPermissionInput
@@ -677,6 +729,8 @@ export type permissionUncheckedCreateWithoutAssignmentInput = {
   status?: $Enums.permission_status
   processStatus?: $Enums.permission_process_status
   processToken?: string | null
+  idempotencyKey?: string | null
+  idempotencyPayloadHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutPermissionInput
@@ -722,6 +776,8 @@ export type permissionScalarWhereInput = {
   status?: Prisma.Enumpermission_statusFilter<"permission"> | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFilter<"permission"> | $Enums.permission_process_status
   processToken?: Prisma.StringNullableFilter<"permission"> | string | null
+  idempotencyKey?: Prisma.StringNullableFilter<"permission"> | string | null
+  idempotencyPayloadHash?: Prisma.StringNullableFilter<"permission"> | string | null
   createdAt?: Prisma.DateTimeFilter<"permission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"permission"> | Date | string
 }
@@ -733,6 +789,8 @@ export type permissionCreateWithoutMentorInput = {
   status?: $Enums.permission_status
   processStatus?: $Enums.permission_process_status
   processToken?: string | null
+  idempotencyKey?: string | null
+  idempotencyPayloadHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   assignment?: Prisma.assignmentCreateNestedOneWithoutPermissionInput
@@ -749,6 +807,8 @@ export type permissionUncheckedCreateWithoutMentorInput = {
   status?: $Enums.permission_status
   processStatus?: $Enums.permission_process_status
   processToken?: string | null
+  idempotencyKey?: string | null
+  idempotencyPayloadHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutPermissionInput
@@ -788,6 +848,8 @@ export type permissionCreateWithoutReplacementAttemptsInput = {
   status?: $Enums.permission_status
   processStatus?: $Enums.permission_process_status
   processToken?: string | null
+  idempotencyKey?: string | null
+  idempotencyPayloadHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   assignment?: Prisma.assignmentCreateNestedOneWithoutPermissionInput
@@ -805,6 +867,8 @@ export type permissionUncheckedCreateWithoutReplacementAttemptsInput = {
   status?: $Enums.permission_status
   processStatus?: $Enums.permission_process_status
   processToken?: string | null
+  idempotencyKey?: string | null
+  idempotencyPayloadHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   replacementProcesses?: Prisma.ReplacementProcessUncheckedCreateNestedManyWithoutPermissionInput
@@ -833,6 +897,8 @@ export type permissionUpdateWithoutReplacementAttemptsInput = {
   status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyPayloadHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignment?: Prisma.assignmentUpdateOneWithoutPermissionNestedInput
@@ -850,6 +916,8 @@ export type permissionUncheckedUpdateWithoutReplacementAttemptsInput = {
   status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyPayloadHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   replacementProcesses?: Prisma.ReplacementProcessUncheckedUpdateManyWithoutPermissionNestedInput
@@ -862,6 +930,8 @@ export type permissionCreateWithoutReplacementProcessesInput = {
   status?: $Enums.permission_status
   processStatus?: $Enums.permission_process_status
   processToken?: string | null
+  idempotencyKey?: string | null
+  idempotencyPayloadHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   assignment?: Prisma.assignmentCreateNestedOneWithoutPermissionInput
@@ -879,6 +949,8 @@ export type permissionUncheckedCreateWithoutReplacementProcessesInput = {
   status?: $Enums.permission_status
   processStatus?: $Enums.permission_process_status
   processToken?: string | null
+  idempotencyKey?: string | null
+  idempotencyPayloadHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   replacementAttempts?: Prisma.replacementattemptUncheckedCreateNestedManyWithoutPermissionInput
@@ -907,6 +979,8 @@ export type permissionUpdateWithoutReplacementProcessesInput = {
   status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyPayloadHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignment?: Prisma.assignmentUpdateOneWithoutPermissionNestedInput
@@ -924,6 +998,8 @@ export type permissionUncheckedUpdateWithoutReplacementProcessesInput = {
   status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyPayloadHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutPermissionNestedInput
@@ -938,6 +1014,8 @@ export type permissionCreateManyAssignmentInput = {
   status?: $Enums.permission_status
   processStatus?: $Enums.permission_process_status
   processToken?: string | null
+  idempotencyKey?: string | null
+  idempotencyPayloadHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -949,6 +1027,8 @@ export type permissionUpdateWithoutAssignmentInput = {
   status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyPayloadHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mentor?: Prisma.mentorUpdateOneRequiredWithoutPermissionNestedInput
@@ -965,6 +1045,8 @@ export type permissionUncheckedUpdateWithoutAssignmentInput = {
   status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyPayloadHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutPermissionNestedInput
@@ -980,6 +1062,8 @@ export type permissionUncheckedUpdateManyWithoutAssignmentInput = {
   status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyPayloadHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -993,6 +1077,8 @@ export type permissionCreateManyMentorInput = {
   status?: $Enums.permission_status
   processStatus?: $Enums.permission_process_status
   processToken?: string | null
+  idempotencyKey?: string | null
+  idempotencyPayloadHash?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1004,6 +1090,8 @@ export type permissionUpdateWithoutMentorInput = {
   status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyPayloadHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignment?: Prisma.assignmentUpdateOneWithoutPermissionNestedInput
@@ -1020,6 +1108,8 @@ export type permissionUncheckedUpdateWithoutMentorInput = {
   status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyPayloadHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   replacementAttempts?: Prisma.replacementattemptUncheckedUpdateManyWithoutPermissionNestedInput
@@ -1035,6 +1125,8 @@ export type permissionUncheckedUpdateManyWithoutMentorInput = {
   status?: Prisma.Enumpermission_statusFieldUpdateOperationsInput | $Enums.permission_status
   processStatus?: Prisma.Enumpermission_process_statusFieldUpdateOperationsInput | $Enums.permission_process_status
   processToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyPayloadHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1089,6 +1181,8 @@ export type permissionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   status?: boolean
   processStatus?: boolean
   processToken?: boolean
+  idempotencyKey?: boolean
+  idempotencyPayloadHash?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   assignment?: boolean | Prisma.permission$assignmentArgs<ExtArgs>
@@ -1110,11 +1204,13 @@ export type permissionSelectScalar = {
   status?: boolean
   processStatus?: boolean
   processToken?: boolean
+  idempotencyKey?: boolean
+  idempotencyPayloadHash?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type permissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "mentorId" | "assignmentId" | "reason" | "startAt" | "endAt" | "status" | "processStatus" | "processToken" | "createdAt" | "updatedAt", ExtArgs["result"]["permission"]>
+export type permissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "mentorId" | "assignmentId" | "reason" | "startAt" | "endAt" | "status" | "processStatus" | "processToken" | "idempotencyKey" | "idempotencyPayloadHash" | "createdAt" | "updatedAt", ExtArgs["result"]["permission"]>
 export type permissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assignment?: boolean | Prisma.permission$assignmentArgs<ExtArgs>
   mentor?: boolean | Prisma.mentorDefaultArgs<ExtArgs>
@@ -1141,6 +1237,8 @@ export type $permissionPayload<ExtArgs extends runtime.Types.Extensions.Internal
     status: $Enums.permission_status
     processStatus: $Enums.permission_process_status
     processToken: string | null
+    idempotencyKey: string | null
+    idempotencyPayloadHash: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["permission"]>
@@ -1525,6 +1623,8 @@ export interface permissionFieldRefs {
   readonly status: Prisma.FieldRef<"permission", 'permission_status'>
   readonly processStatus: Prisma.FieldRef<"permission", 'permission_process_status'>
   readonly processToken: Prisma.FieldRef<"permission", 'String'>
+  readonly idempotencyKey: Prisma.FieldRef<"permission", 'String'>
+  readonly idempotencyPayloadHash: Prisma.FieldRef<"permission", 'String'>
   readonly createdAt: Prisma.FieldRef<"permission", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"permission", 'DateTime'>
 }

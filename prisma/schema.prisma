@@ -48,6 +48,7 @@ model assignment {
   @@unique([classScheduleId, occurrenceDate], map: "Assignment_classScheduleId_occurrenceDate_key")
   @@index([mentorId, startAt], map: "Assignment_mentorId_startAt_idx")
   @@index([studentId, startAt], map: "Assignment_studentId_startAt_idx")
+  @@map("Assignment")
 }
 
 // ==========================================
@@ -61,6 +62,7 @@ model attendance {
   notes        String?  @db.Text
 
   assignment assignment @relation(fields: [assignmentId], references: [id], map: "Attendance_assignmentId_fkey")
+  @@map("Attendance")
 }
 
 // ==========================================
@@ -99,6 +101,7 @@ model classschedule {
 
   @@index([userId, dayOfWeek], map: "ClassSchedule_userId_dayOfWeek_idx")
   @@index([semesterId, userId])
+  @@map("ClassSchedule")
 }
 
 // ==========================================
@@ -121,6 +124,7 @@ model mentor {
   replacementCandidateSnapshots ReplacementProcessCandidate[]
 
   user user @relation(fields: [userId], references: [id], map: "Mentor_userId_fkey")
+  @@map("Mentor")
 }
 
 // ==========================================
@@ -144,6 +148,7 @@ model notification {
   // eventId nullable agar notifikasi lama tetap kompatibel.
   @@unique([eventId, userId], map: "Notification_eventId_userId_key")
   @@index([userId, readAt], map: "Notification_userId_readAt_idx")
+  @@map("Notification")
 }
 
 // ==========================================
@@ -151,25 +156,29 @@ model notification {
 // ==========================================
 
 model permission {
-  id           Int                       @id @default(autoincrement())
-  mentorId     Int
-  assignmentId Int?
-  reason       String                    @db.Text
-  startAt      DateTime
-  endAt        DateTime
-  status       permission_status         @default(PENDING)
-  processStatus permission_process_status @default(CHECKING)
-  processToken String?                   @db.VarChar(36)
-  createdAt    DateTime                  @default(now())
-  updatedAt    DateTime                  @default(now()) @updatedAt
+  id                     Int                       @id @default(autoincrement())
+  mentorId               Int
+  assignmentId           Int?
+  reason                 String                    @db.Text
+  startAt                DateTime
+  endAt                  DateTime
+  status                 permission_status         @default(PENDING)
+  processStatus          permission_process_status @default(CHECKING)
+  processToken           String?                    @db.VarChar(36)
+  idempotencyKey         String?                    @db.VarChar(64)
+  idempotencyPayloadHash String?                    @db.VarChar(64)
+  createdAt              DateTime                   @default(now())
+  updatedAt              DateTime                   @default(now()) @updatedAt
 
-  assignment          assignment?          @relation(fields: [assignmentId], references: [id], map: "Permission_assignmentId_fkey", onDelete: SetNull, onUpdate: Cascade)
-  mentor              mentor               @relation(fields: [mentorId], references: [id], map: "Permission_mentorId_fkey", onDelete: Restrict, onUpdate: Cascade)
-  replacementAttempts replacementattempt[]
+  assignment           assignment?          @relation(fields: [assignmentId], references: [id], map: "Permission_assignmentId_fkey", onDelete: SetNull, onUpdate: Cascade)
+  mentor               mentor               @relation(fields: [mentorId], references: [id], map: "Permission_mentorId_fkey", onDelete: Restrict, onUpdate: Cascade)
+  replacementAttempts  replacementattempt[]
   replacementProcesses ReplacementProcess[]
 
+  @@unique([mentorId, idempotencyKey], map: "Permission_mentorId_idempotencyKey_key")
   @@index([assignmentId, status], map: "Permission_assignmentId_status_idx")
   @@index([mentorId], map: "Permission_mentorId_fkey")
+  @@map("Permission")
 }
 
 // ==========================================
@@ -187,6 +196,7 @@ model student {
   assignment assignment[]
 
   user user @relation(fields: [userId], references: [id], map: "Student_userId_fkey")
+  @@map("Student")
 }
 
 // ==========================================
@@ -209,6 +219,7 @@ model user {
   notification        notification[]
   student             student?
   passwordResetTokens PasswordResetToken[]
+  @@map("User")
 }
 
 // ==========================================
@@ -236,6 +247,7 @@ model replacementattempt {
   @@index([assignmentId, status], map: "ReplacementAttempt_assignmentId_status_idx")
   @@index([mentorId, status], map: "ReplacementAttempt_mentorId_status_idx")
   @@index([replacementProcessId])
+  @@map("ReplacementAttempt")
 }
 
 // ==========================================
@@ -254,6 +266,7 @@ model PasswordResetToken {
 
   @@index([userId])
   @@index([expiresAt])
+
 }
 
 // ==========================================
@@ -285,6 +298,7 @@ enum assignment_status {
 
 enum permission_status {
   PENDING
+  REPLACEMENT_PENDING
   APPROVED
   APPROVED_NO_REPLACEMENT
 }
@@ -330,6 +344,7 @@ enum outbox_status {
   PROCESSING
   RETRY_WAIT
   COMPLETED
+  CANCELLED
   FAILED
 }
 
@@ -470,7 +485,8 @@ model OutboxEvent {
   eventId      String        @unique @db.VarChar(100)
   eventType    String        @db.VarChar(60)
   payload      Json
-  status       outbox_status @default(PENDING)
+  status       outbox_status @default(PENDING)
+  scheduledAt DateTime?
 
   claimToken   String?   @db.VarChar(36)
   claimUntil   DateTime?
@@ -486,3 +502,4 @@ model OutboxEvent {
   @@index([claimUntil])
   @@index([createdAt])
 }
+
