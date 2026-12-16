@@ -5,6 +5,7 @@ import { authenticate } from "../../middleware/authGuard";
 
 import {
   getMyNotifications,
+  getUnreadCount,
   markMyNotificationAsRead,
   markMyNotificationAsUnread,
 } from "./notifications.controller";
@@ -16,6 +17,7 @@ router.use(authenticate);
 
 // API 1: Daftar notifikasi
 router.get("/", getMyNotifications);
+router.get("/unread-count", getUnreadCount);
 
 // API 2: Tandai sudah dibaca
 router.patch(

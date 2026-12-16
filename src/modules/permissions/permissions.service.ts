@@ -1,4 +1,4 @@
-
+﻿
 import { Prisma } from "../../generated/prisma/client";
 import { prisma } from "../../config/prisma";
 import { createNotification } from "../notifications/notifications.service";
@@ -53,6 +53,26 @@ export async function createPermission(
           if (!assignment) {
             throw new Error(
               "Penugasan tidak ditemukan atau bukan milik pendamping tersebut"
+            );
+          }
+
+          // Validasi bahwa izin hanya dapat diajukan sebelum jadwal dimulai.
+          const now = new Date();
+
+          if (assignment.startAt <= now) {
+            throw new Error(
+              "Pengajuan izin hanya dapat dilakukan sebelum jadwal dimulai"
+            );
+          }
+
+          // Pendamping yang sudah menyetujui penugasan tidak dapat
+          // menggunakan mekanisme pengajuan izin biasa.
+          if (
+            assignment.status !== "PENDING" ||
+            assignment.mentorAcceptedAt !== null
+          ) {
+            throw new Error(
+              "Pengajuan izin tidak dapat dilakukan setelah penugasan disetujui"
             );
           }
 

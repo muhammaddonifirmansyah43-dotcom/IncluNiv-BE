@@ -6,14 +6,19 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:notifications": "node --import tsx --test src/modules/notifications/notification.pipeline.test.ts src/modules/notifications/notification.retry.test.ts src/modules/notifications/notification.error-classifier.test.ts src/modules/notifications/notification.templates.test.ts src/modules/notifications/notification.validator.strictness.test.ts src/modules/notifications/notification.validator.recipient-rules.test.ts src/modules/notifications/notification.dispatcher.rendering.test.ts src/modules/notifications/notification.worker.test.ts src/modules/notifications/notification.scheduler.test.ts",
+    "test:scheduling": "node --import tsx --test src/modules/scheduling/matcher/__tests__/matcher.test.ts src/modules/scheduling/occurrences/__tests__/occurrence-generator.test.ts src/modules/scheduling/schedulers/weekly-scheduling.scheduler.test.ts src/modules/scheduling/schedulers/weekly-scheduling.time.test.ts src/modules/scheduling/workers/__tests__/weekly-scheduling.worker.test.ts src/modules/scheduling/workers/__tests__/initial-matching.worker.test.ts",
+    "test:all": "npm run test && npm run test:notifications && npm run test:scheduling"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@openai/agents": "^0.22.0",
+    "@openai/agents": "0.23.2",
     "@prisma/adapter-mariadb": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "bcryptjs": "^3.0.3",
@@ -35,7 +40,12 @@
     "@types/nodemailer": "^8.0.2",
     "prisma": "^7.10.1",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.2",
+    "effect": "3.22.1"
   },
   "allowScripts": {
     "@prisma/engines@7.10.1": true,
