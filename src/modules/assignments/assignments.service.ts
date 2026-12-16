@@ -1,4 +1,4 @@
-
+﻿
 import { prisma } from "../../config/prisma";
 import { Prisma } from "../../generated/prisma/client";
 import { createNotification } from "../notifications/notifications.service";
@@ -291,6 +291,9 @@ export async function getMyAssignments(
     return prisma.assignment.findMany({
       where: {
         studentId: student.id,
+        status: {
+          not: "UNFULFILLED",
+        },
       },
       include: includeDetails,
       orderBy: {
@@ -311,6 +314,9 @@ export async function getMyAssignments(
   return prisma.assignment.findMany({
     where: {
       mentorId: mentor.id,
+      status: {
+        not: "UNFULFILLED",
+      },
     },
     include: includeDetails,
     orderBy: {
@@ -507,6 +513,7 @@ export async function acceptAssignment(
     },
   });
 
+
   if (!assignment) {
     throw new Error("Penugasan tidak ditemukan atau bukan milik Anda");
   }
@@ -537,4 +544,6 @@ export async function acceptAssignment(
       id: assignmentId,
     },
   });
+
 }
+
