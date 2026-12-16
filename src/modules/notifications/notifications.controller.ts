@@ -8,6 +8,7 @@ import { parsePagination } from "../../utils/pagination";
 
 import {
   listNotificationsByUserId,
+  countUnreadNotifications,
   markNotificationAsRead,
   markNotificationAsUnread,
 } from "./notifications.service";
@@ -56,6 +57,21 @@ export async function getMyNotifications(
     res,
     result,
     "Daftar notifikasi berhasil diambil"
+  );
+}
+
+// Controller jumlah notifikasi belum dibaca
+export async function getUnreadCount(
+  req: Request,
+  res: Response
+) {
+  const user = getAuthUser(req);
+  const result = await countUnreadNotifications(user.id);
+
+  return sendSuccess(
+    res,
+    result,
+    "Jumlah notifikasi belum dibaca berhasil diambil"
   );
 }
 

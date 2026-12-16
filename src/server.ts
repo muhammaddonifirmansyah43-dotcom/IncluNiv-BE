@@ -1,4 +1,4 @@
-﻿import "dotenv/config";
+import "dotenv/config";
 
 process.env.TZ = "Asia/Jakarta";
 
@@ -6,8 +6,8 @@ async function startServer() {
   const appModule = await import("./app.js");
   const app = appModule.default as unknown as import("express").Express;
 
-  const schedulerModule = await import("./modules/permissions/permission-process.scheduler.js");
-  schedulerModule.startPermissionProcessScheduler();
+  const assignmentExpiryModule = await import("./modules/assignments/assignment-expiry.scheduler.js");
+  assignmentExpiryModule.startAssignmentExpiryScheduler();
   const PORT = process.env.PORT || 3000;
 
   app.listen(PORT, () => {

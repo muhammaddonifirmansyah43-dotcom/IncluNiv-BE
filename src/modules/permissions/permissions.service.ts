@@ -1,3 +1,4 @@
+
 import { prisma } from "../../config/prisma";
 import { createPermissionWithReplacementProcess } from "./permission.persistence";
 

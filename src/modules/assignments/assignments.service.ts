@@ -3,10 +3,13 @@ import { prisma } from "../../config/prisma";
 import { Prisma } from "../../generated/prisma/client";
 import { createNotification } from "../notifications/notifications.service";
 import {
-  getJakartaDateTimeParts,
   getJakartaDayOfWeek,
   getJakartaMinutesOfDay,
 } from "../../utils/dateTime";
+
+// ======================================================
+// DATA MAHASISWA DAN PENDAMPING
+// ======================================================
 
 export async function getStudentsForAssignment() {
   return prisma.student.findMany({
@@ -38,6 +41,10 @@ export async function getMentorsForAssignment() {
   });
 }
 
+// ======================================================
+// PEMERIKSAAN KETERSEDIAAN PENDAMPING
+// ======================================================
+
 export async function getMentorAvailability(
   mentorId: number,
   startAt: Date,
@@ -68,14 +75,14 @@ export async function getMentorAvailability(
 
   const dayOfWeek = getJakartaDayOfWeek(startAt);
 
+  const requestedStart = getJakartaMinutesOfDay(startAt);
+  const requestedEnd = getJakartaMinutesOfDay(endAt);
+
   const classScheduleConflict =
     mentor.user.classschedule.some((schedule) => {
       if (schedule.dayOfWeek !== dayOfWeek) {
         return false;
       }
-
-      const requestedStart = getJakartaMinutesOfDay(startAt);
-      const requestedEnd = getJakartaMinutesOfDay(endAt);
 
       const classStart = schedule.startTime.split(":").map(Number);
       const classEnd = schedule.endTime.split(":").map(Number);
@@ -140,6 +147,10 @@ export async function getMentorAvailability(
   };
 }
 
+// ======================================================
+// KANDIDAT PENDAMPING PENGGANTI
+// ======================================================
+
 export async function getEligibleMentorsForStudent(permissionId: number) {
   if (!Number.isInteger(permissionId) || permissionId <= 0) {
     throw new Error("ID pengajuan izin tidak valid");
@@ -192,7 +203,6 @@ export async function getEligibleMentorsForStudent(permissionId: number) {
     throw new Error("Assignment sudah tidak dapat diproses");
   }
 
-
   const student = assignment.student;
 
   const attemptedMentorIds = permission.replacementAttempts.map(
@@ -243,7 +253,10 @@ export async function getEligibleMentorsForStudent(permissionId: number) {
   };
 }
 
-// Mengambil penugasan milik mahasiswa atau pendamping yang login
+// ======================================================
+// PENUGASAN MAHASISWA DAN PENDAMPING
+// ======================================================
+
 export async function getMyAssignments(
   userId: number,
   role: "STUDENT" | "MENTOR"
@@ -291,6 +304,9 @@ export async function getMyAssignments(
     return prisma.assignment.findMany({
       where: {
         studentId: student.id,
+        status: {
+          not: "UNFULFILLED",
+        },
       },
       include: includeDetails,
       orderBy: {
@@ -311,6 +327,9 @@ export async function getMyAssignments(
   return prisma.assignment.findMany({
     where: {
       mentorId: mentor.id,
+      status: {
+        not: "UNFULFILLED",
+      },
     },
     include: includeDetails,
     orderBy: {
@@ -318,6 +337,10 @@ export async function getMyAssignments(
     },
   });
 }
+
+// ======================================================
+// MONITORING PENUGASAN ADMIN
+// ======================================================
 
 export async function getAssignmentsForMonitoring() {
   return prisma.assignment.findMany({
@@ -353,13 +376,10 @@ export async function getAssignmentsForMonitoring() {
   });
 }
 
+// ======================================================
+// DAFTAR PENUGASAN MILIK PENDAMPING
+// ======================================================
 
-
-  // ==========================================
-  // DAFTAR PENUGASAN MILIK PENDAMPING
-  // ==========================================
-
-// Mengambil penugasan Pendamping selain jadwal yang tidak terpenuhi.
 export async function getAssignmentsForMentor(userId: number) {
   const mentor = await prisma.mentor.findUnique({
     where: { userId },
@@ -401,7 +421,10 @@ export async function getAssignmentsForMentor(userId: number) {
   });
 }
 
-// Mengambil detail penugasan Pendamping tanpa membocorkan status izin.
+// ======================================================
+// DETAIL PENUGASAN PENDAMPING
+// ======================================================
+
 export async function getAssignmentDetailForMentor(
   assignmentId: number,
   userId: number
@@ -446,9 +469,9 @@ export async function getAssignmentDetailForMentor(
   });
 }
 
-// ==========================================
+// ======================================================
 // RIWAYAT PENUGASAN MAHASISWA UNTUK ADMIN
-// ==========================================
+// ======================================================
 
 export async function getStudentAssignmentHistory(studentId: number) {
   const student = await prisma.student.findUnique({
@@ -481,11 +504,10 @@ export async function getStudentAssignmentHistory(studentId: number) {
   });
 }
 
-// ==========================================
+// ======================================================
 // PENDAMPING MENERIMA PENUGASAN
-// ==========================================
+// ======================================================
 
-// Pendamping mengonfirmasi dimulainya pelaksanaan penugasan.
 export async function acceptAssignment(
   assignmentId: number,
   userId: number
@@ -575,6 +597,7 @@ export function selectRandomEligibleMentor<T>(
 
   return candidates[randomIndex] ?? null;
 }
+
 // ======================================================
 // LEGACY PERMISSION TRANSFER
 // Khusus Permission berstatus PENDING
